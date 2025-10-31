@@ -1,5 +1,6 @@
 /** @type {import('tailwindcss').Config} */
 module.exports = {
+  darkMode: 'class', // 다크 모드 활성화
   content: [
     "./src/**/*.{js,jsx,ts,tsx}",
   ],
@@ -68,6 +69,49 @@ module.exports = {
             900: "hsl(134, 15%, 5%)",
           },
         },
+        // Kids Mode 색상 시스템
+        kids: {
+          // 그라데이션 색상
+          gradient: {
+            from: '#f0fdf4', // green-50
+            via: '#ecfdf5',  // emerald-50
+            to: '#f0fdfa',   // teal-50
+          },
+          // 악센트 컬러
+          accent: {
+            primary: '#66ec71',  // 메인 악센트
+            yellow: '#fbbf24',   // 노란색
+            orange: '#fb923c',   // 오렌지
+            pink: '#f472b6',     // 핑크
+            purple: '#a78bfa',   // 보라
+            blue: '#60a5fa',     // 파란색
+          },
+          // 배지 그라데이션
+          badge: {
+            gradient: {
+              start: '#86efac', // green-300
+              end: '#34d399',   // emerald-400
+            },
+            success: '#22c55e', // green-500
+            warning: '#eab308', // yellow-500
+            info: '#3b82f6',    // blue-500
+            danger: '#ef4444',  // red-500
+          },
+          // 다크 모드 색상
+          dark: {
+            gradient: {
+              from: '#064e3b', // green-900
+              via: '#065f46',  // emerald-900
+              to: '#134e4a',   // teal-900
+            },
+            badge: {
+              gradient: {
+                start: '#166534', // green-800
+                end: '#047857',   // emerald-700
+              },
+            },
+          },
+        },
       },
       borderRadius: {
         DEFAULT: '0.5rem',
@@ -104,6 +148,13 @@ module.exports = {
       boxShadow: {
         'soft': '0 2px 8px rgba(0, 0, 0, 0.05)',
         'pressed': 'inset 0 1px 2px rgba(0, 0, 0, 0.1)',
+      },
+      backgroundImage: {
+        // Kids Mode 그라데이션
+        'kids-gradient': 'linear-gradient(to bottom, #f0fdf4, #ecfdf5, #f0fdfa)',
+        'kids-gradient-dark': 'linear-gradient(to bottom, #064e3b, #065f46, #134e4a)',
+        'kids-badge-gradient': 'linear-gradient(135deg, #86efac, #34d399)',
+        'kids-badge-gradient-dark': 'linear-gradient(135deg, #166534, #047857)',
       },
     },
   },
