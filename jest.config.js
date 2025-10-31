@@ -88,13 +88,6 @@ module.exports = {
   // 캐시 디렉토리
   cacheDirectory: '<rootDir>/.jest-cache',
 
-  // 전역 설정
-  globals: {
-    'ts-jest': {
-      isolatedModules: true,
-    },
-  },
-
   // 워치 모드 무시 패턴
   watchPathIgnorePatterns: [
     '<rootDir>/node_modules/',
