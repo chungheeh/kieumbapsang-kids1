@@ -2,6 +2,7 @@
  * 메인 App 컴포넌트
  * - 라우팅 설정 및 전역 상태 관리 제공
  * - Google OAuth, React Query, 사용자 정보 관리 제공
+ * - Kids Mode와 Default Mode 지원
  */
 
 import React, { useState } from 'react';
@@ -10,6 +11,9 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { GoogleOAuthProvider } from '@react-oauth/google';
 import { AddMealModal } from './features/meals/components/AddMealModal';
 import { UserProvider } from './contexts/UserContext';
+import { useModeStore } from './stores/useModeStore';
+
+// Default Mode Pages
 import { StartPage } from './pages/Start';
 import { DashboardPage } from './pages/Dashboard';
 import { LoginPage } from './pages/Login';
@@ -21,14 +25,50 @@ import { SettingsPage } from './pages/Settings';
 import { MealsPage } from './pages/Meals';
 import { StorePage } from './pages/Store';
 
+// Kids Mode Pages
+import { HomePage } from './pages/HomePage';
+import { GrowthPage } from './pages/GrowthPage';
+import { StorePage as KidsStorePage } from './pages/StorePage';
+import { ProfilePage } from './pages/ProfilePage';
+
+// Kids Mode Components
+import { ChildHeader } from './components/ChildHeader';
+import { ChildBottomNav } from './components/ChildBottomNav';
+
 /**
- * 레이아웃 컴포넌트
+ * Kids Mode 레이아웃 컴포넌트
+ * - ChildHeader와 ChildBottomNav 사용
+ * - 키즈 친화적인 UI/UX
+ */
+const KidsLayout = ({ children }) => {
+  const location = useLocation();
+
+  return (
+    <div className="min-h-screen flex flex-col bg-gradient-to-b from-green-50 to-blue-50">
+      {/* Kids Mode 헤더 */}
+      <ChildHeader />
+
+      {/* 메인 콘텐츠 영역 */}
+      <main className="flex-grow pt-20 pb-24 px-4">
+        <div className="max-w-lg mx-auto">
+          {children}
+        </div>
+      </main>
+
+      {/* Kids Mode 하단 네비게이션 */}
+      <ChildBottomNav currentPath={location.pathname} />
+    </div>
+  );
+};
+
+/**
+ * Default Mode 레이아웃 컴포넌트
  * - 상단 헤더와 하단 네비게이션 바를 포함
  * - 모든 메인 페이지에 공통 적용
  */
-const Layout = ({ children }) => {
-  const [isMealModalOpen, setIsMealModalOpen] = useState(false); // 식사 추가 모달 상태
-  const location = useLocation(); // 현재 페이지 경로
+const DefaultLayout = ({ children }) => {
+  const [isMealModalOpen, setIsMealModalOpen] = useState(false);
+  const location = useLocation();
 
   // 하단 네비게이션 바 아이템 정의
   const navItems = [
@@ -153,6 +193,28 @@ const Layout = ({ children }) => {
   );
 };
 
+/**
+ * 모드별 라우트 래퍼 컴포넌트
+ * useModeStore를 사용해서 Kids Mode일 때와 Default Mode일 때 다른 페이지 렌더링
+ */
+const ModeAwareRoute = ({ kidsComponent: KidsComponent, defaultComponent: DefaultComponent }) => {
+  const { isKidsMode } = useModeStore();
+
+  if (isKidsMode) {
+    return (
+      <KidsLayout>
+        <KidsComponent />
+      </KidsLayout>
+    );
+  }
+
+  return (
+    <DefaultLayout>
+      <DefaultComponent />
+    </DefaultLayout>
+  );
+};
+
 // React Query 클라이언트 생성
 const queryClient = new QueryClient();
 
@@ -174,14 +236,37 @@ function App() {
               <Route path="/login" element={<LoginPage />} />
               {/* 추가 정보 입력 페이지 */}
               <Route path="/additional-info" element={<AdditionalInfoPage />} />
-              {/* 레이아웃 적용 페이지들 */}
-              <Route path="/home" element={<Layout><DashboardPage /></Layout>} />
-              <Route path="/meals" element={<Layout><MealsPage /></Layout>} />
-              <Route path="/stats" element={<Layout><NutritionAnalysisPage /></Layout>} />
-              <Route path="/calendar" element={<Layout><CalendarPage /></Layout>} />
-              <Route path="/stores" element={<Layout><StorePage /></Layout>} />
-              <Route path="/mypage" element={<Layout><MyPage /></Layout>} />
-              <Route path="/settings" element={<Layout><SettingsPage /></Layout>} />
+
+              {/* 모드별 라우팅 - 홈 페이지 */}
+              <Route
+                path="/home"
+                element={<ModeAwareRoute kidsComponent={HomePage} defaultComponent={DashboardPage} />}
+              />
+
+              {/* 모드별 라우팅 - 성장/영양분석 페이지 */}
+              <Route
+                path="/stats"
+                element={<ModeAwareRoute kidsComponent={GrowthPage} defaultComponent={NutritionAnalysisPage} />}
+              />
+
+              {/* 모드별 라우팅 - 가맹점 찾기 페이지 */}
+              <Route
+                path="/stores"
+                element={<ModeAwareRoute kidsComponent={KidsStorePage} defaultComponent={StorePage} />}
+              />
+
+              {/* 모드별 라우팅 - 내정보 페이지 */}
+              <Route
+                path="/mypage"
+                element={<ModeAwareRoute kidsComponent={ProfilePage} defaultComponent={MyPage} />}
+              />
+
+              {/* Default Mode 전용 페이지 */}
+              <Route path="/meals" element={<DefaultLayout><MealsPage /></DefaultLayout>} />
+              <Route path="/calendar" element={<DefaultLayout><CalendarPage /></DefaultLayout>} />
+
+              {/* 설정 페이지 (양쪽 모드 공통, 하지만 Default Layout 사용) */}
+              <Route path="/settings" element={<DefaultLayout><SettingsPage /></DefaultLayout>} />
             </Routes>
           </BrowserRouter>
         </UserProvider>

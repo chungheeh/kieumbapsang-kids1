@@ -50,27 +50,28 @@ describe('ChildHeader', () => {
   });
 
   describe('인사말', () => {
-    it('사용자 이름이 포함된 인사말이 표시되어야 한다', () => {
+    it('사용자 이름이 "이름야" 형식으로 표시되어야 한다', () => {
       render(<ChildHeader userName="철수" />);
 
-      const greeting = screen.getByText(/철수/i);
+      // 시안: "철수야" (님 제거)
+      const greeting = screen.getByText(/철수야/i);
       expect(greeting).toBeInTheDocument();
     });
 
-    it('친근한 인사말 텍스트가 표시되어야 한다', () => {
+    it('고정된 인사말 "안녕! 👋"이 표시되어야 한다', () => {
       render(<ChildHeader userName="철수" />);
 
-      // "안녕", "반가워" 등의 친근한 인사말 (이모지 포함)
-      const greeting = screen.getByText(/안녕|반가워|좋은 하루|화이팅|오늘도 힘내/i);
+      // 시안: 랜덤이 아닌 고정된 "안녕! 👋"
+      const greeting = screen.getByText(/안녕!/i);
       expect(greeting).toBeInTheDocument();
     });
 
-    it('이모지가 포함되어야 한다', () => {
+    it('이모지 👋가 포함되어야 한다', () => {
       render(<ChildHeader userName="철수" />);
 
-      // 이모지는 텍스트로 검색 가능
+      // 시안: 👋 이모지만 사용
       const container = screen.getByRole('banner');
-      expect(container.textContent).toMatch(/[👋🌟✨💚🎉]/);
+      expect(container.textContent).toContain('👋');
     });
   });
 
@@ -94,39 +95,43 @@ describe('ChildHeader', () => {
   });
 
   describe('그라데이션 배경', () => {
-    it('Kids Mode 그라데이션 배경 클래스가 적용되어야 한다', () => {
+    it('시안의 그라데이션 배경이 적용되어야 한다', () => {
       render(<ChildHeader userName="철수" />);
 
       const header = screen.getByRole('banner');
-      expect(header).toHaveClass('bg-kids-gradient');
+      // 시안: bg-gradient-to-r from-green-400 via-emerald-400 to-teal-400
+      expect(header.className).toMatch(/bg-gradient-to-r/);
+      expect(header.className).toMatch(/from-green-400/);
+      expect(header.className).toMatch(/via-emerald-400/);
+      expect(header.className).toMatch(/to-teal-400/);
     });
 
-    it('헤더가 최상단에 고정되어야 한다', () => {
+    it('헤더가 고정되지 않아야 한다 (시안에는 fixed 없음)', () => {
       render(<ChildHeader userName="철수" />);
 
       const header = screen.getByRole('banner');
-      expect(header).toHaveClass('fixed', 'top-0');
+      // 시안: fixed 클래스가 없음
+      expect(header.className).not.toMatch(/fixed/);
     });
   });
 
   describe('타이포그래피', () => {
-    it('인사말 텍스트가 큰 폰트 크기를 가져야 한다', () => {
+    it('사용자 이름이 h2 요소로 렌더링되어야 한다 (시안)', () => {
       render(<ChildHeader userName="철수" />);
 
-      const greeting = screen.getByText(/철수/i);
-      const parentElement = greeting.closest('p');
-
-      // text-xl, text-2xl 등의 큰 폰트 클래스
-      expect(parentElement?.className).toMatch(/text-(xl|2xl|3xl|lg)/);
+      // 시안: <h2>철수야</h2>
+      const nameElement = screen.getByRole('heading', { level: 2 });
+      expect(nameElement).toBeInTheDocument();
+      expect(nameElement.textContent).toContain('철수야');
     });
 
-    it('텍스트가 굵은 폰트 웨이트를 가져야 한다', () => {
+    it('인사말이 작은 폰트 크기를 가져야 한다 (시안: text-sm)', () => {
       render(<ChildHeader userName="철수" />);
 
-      const greeting = screen.getByText(/철수/i);
-      const parentElement = greeting.closest('p');
+      const greeting = screen.getByText(/안녕!/i);
 
-      expect(parentElement?.className).toMatch(/font-(bold|semibold)/);
+      // 시안: text-sm
+      expect(greeting.className).toMatch(/text-sm/);
     });
   });
 
@@ -141,14 +146,24 @@ describe('ChildHeader', () => {
       expect(container?.className).toMatch(/max-w/);
     });
 
-    it('아바타가 적절한 크기를 가져야 한다', () => {
+    it('아바타가 시안의 크기를 가져야 한다 (w-12 h-12)', () => {
       render(<ChildHeader userName="철수" />);
 
       const avatar = screen.getByRole('img', { name: /아바타|avatar/i });
 
-      // w-12, w-16 등의 크기 클래스
-      expect(avatar.className).toMatch(/w-(10|12|16|20)/);
-      expect(avatar.className).toMatch(/h-(10|12|16|20)/);
+      // 시안: w-12 h-12 (48x48px)
+      expect(avatar.className).toMatch(/w-12/);
+      expect(avatar.className).toMatch(/h-12/);
+    });
+
+    it('아바타가 흰색 테두리를 가져야 한다', () => {
+      render(<ChildHeader userName="철수" />);
+
+      const avatar = screen.getByRole('img', { name: /아바타|avatar/i });
+
+      // 시안: border-4 border-white
+      expect(avatar.className).toMatch(/border-4/);
+      expect(avatar.className).toMatch(/border-white/);
     });
   });
 

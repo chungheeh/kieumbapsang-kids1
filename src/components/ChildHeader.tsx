@@ -1,11 +1,17 @@
 /**
- * TDD GREEN 단계: ChildHeader 컴포넌트
+ * ChildHeader 컴포넌트 (시안 기반)
  *
  * Kids Mode 전용 헤더 컴포넌트
- * Dicebear 아바타, 친근한 인사말, 모드 전환 버튼, 그라데이션 배경 포함
+ *
+ * **시안 디자인 스펙:**
+ * - 그라데이션 배경: from-green-400 via-emerald-400 to-teal-400
+ * - 아바타: w-12 h-12 border-4 border-white
+ * - 인사말: "안녕! 👋" (고정)
+ * - 이름: "사용자명야" (님 제거)
+ * - 모드 전환 버튼: LayoutGrid 아이콘
  */
 
-import React, { useState, useCallback, useMemo } from 'react';
+import React, { useState, useCallback } from 'react';
 import { useModeStore } from '@/stores/useModeStore';
 import { ConfirmDialog } from './ui/ConfirmDialog';
 
@@ -31,28 +37,15 @@ export interface ChildHeaderProps {
  * @returns Dicebear 아바타 이미지 URL
  */
 const generateAvatarUrl = (userName: string): string => {
-  // Dicebear API - thumbs 스타일 사용
+  // 시안: adventurer 스타일 사용
   const encodedName = encodeURIComponent(userName);
-  return `https://api.dicebear.com/7.x/thumbs/svg?seed=${encodedName}&backgroundColor=b6e3f4,c0aede,d1d4f9`;
+  return `https://api.dicebear.com/7.x/adventurer/svg?seed=${encodedName}`;
 };
 
 /**
- * 친근한 인사말 배열
+ * 고정 인사말 (시안 기준)
  */
-const GREETINGS = [
-  '안녕! 👋',
-  '반가워! 🌟',
-  '좋은 하루! ✨',
-  '화이팅! 💚',
-  '오늘도 힘내! 🎉',
-] as const;
-
-/**
- * 랜덤 인사말 선택
- */
-const getRandomGreeting = (): string => {
-  return GREETINGS[Math.floor(Math.random() * GREETINGS.length)];
-};
+const GREETING = '안녕! 👋';
 
 /**
  * ChildHeader 컴포넌트
@@ -78,12 +71,7 @@ export const ChildHeader: React.FC<ChildHeaderProps> = ({ userName, className })
   /**
    * 아바타 URL (userName 기반)
    */
-  const avatarUrl = useMemo(() => generateAvatarUrl(userName), [userName]);
-
-  /**
-   * 랜덤 인사말 (컴포넌트 마운트 시 한 번만 선택)
-   */
-  const greeting = useMemo(() => getRandomGreeting(), []);
+  const avatarUrl = generateAvatarUrl(userName);
 
   /**
    * 모드 전환 버튼 클릭 핸들러
@@ -107,37 +95,51 @@ export const ChildHeader: React.FC<ChildHeaderProps> = ({ userName, className })
   }, []);
 
   return (
-    <header
-      className={`fixed top-0 left-0 right-0 bg-kids-gradient z-50 ${className || ''}`}
-      role="banner"
-    >
-      <div className="px-4 py-4 flex items-center justify-between max-w-6xl mx-auto">
-        {/* 아바타 + 인사말 */}
-        <div className="flex items-center gap-3">
-          <img
-            src={avatarUrl}
-            alt={`${userName} 아바타`}
-            className="w-16 h-16 rounded-full bg-white shadow-md"
-          />
-          <div>
-            <p className="text-xl font-bold text-neutral-900">
-              {greeting}
-            </p>
-            <p className="text-2xl font-bold text-kids-accent-primary">
-              {userName}님
-            </p>
+    <>
+      <header
+        className={`bg-gradient-to-r from-green-400 via-emerald-400 to-teal-400 p-4 text-white ${className || ''}`}
+        role="banner"
+      >
+        <div className="max-w-6xl mx-auto">
+          <div className="flex items-center justify-between">
+            {/* 아바타 + 인사말 */}
+            <div className="flex items-center gap-3">
+              <img
+                src={avatarUrl}
+                alt={`${userName} 아바타`}
+                className="w-12 h-12 rounded-full border-4 border-white"
+              />
+              <div>
+                <p className="text-white/90 text-sm">{GREETING}</p>
+                <h2 className="text-white">{userName}야</h2>
+              </div>
+            </div>
+
+            {/* 모드 전환 아이콘 버튼 */}
+            <button
+              onClick={handleSwitchMode}
+              className="p-2 text-white hover:bg-white/20 rounded-lg transition-colors"
+              type="button"
+              aria-label="모드 전환"
+            >
+              <svg
+                className="w-5 h-5"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+                aria-hidden="true"
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth={2}
+                  d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"
+                />
+              </svg>
+            </button>
           </div>
         </div>
-
-        {/* 기본 모드로 전환 버튼 */}
-        <button
-          onClick={handleSwitchMode}
-          className="px-4 py-2 bg-white rounded-xl shadow-md hover:shadow-lg transition-all font-semibold text-neutral-900"
-          type="button"
-        >
-          기본 모드로
-        </button>
-      </div>
+      </header>
 
       {/* 모드 전환 확인 다이얼로그 */}
       <ConfirmDialog
@@ -150,6 +152,6 @@ export const ChildHeader: React.FC<ChildHeaderProps> = ({ userName, className })
         confirmText="변경"
         cancelText="취소"
       />
-    </header>
+    </>
   );
 };

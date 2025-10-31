@@ -1,13 +1,15 @@
 /**
- * TDD REFACTOR 단계: ChildBottomNav 컴포넌트
+ * TDD REFACTOR 단계: ChildBottomNav 컴포넌트 (시안 기반)
  *
  * Kids Mode 전용 Bottom Navigation Bar
  *
- * **특징:**
- * - 4개 탭 (Home, Growth, Store, Profile)
- * - 큰 아이콘 (w-8 h-8 = 32x32px)
+ * **시안 디자인 스펙:**
+ * - 4개 탭 (홈, 성장기록, 가맹점, 내정보)
+ * - 아이콘 크기: w-6 h-6 (24x24px)
+ * - 라벨 크기: text-xs
+ * - 활성 탭: bg-green-100 text-green-700
+ * - 비활성 탭: text-gray-700
  * - 큰 터치 영역 (min-h-16 = 64px)
- * - Kids Mode 그라데이션 배경 (활성 탭)
  * - 완전한 접근성 지원 (ARIA labels, aria-current)
  * - 반응형 레이아웃 (grid-cols-4, max-w-lg)
  *
@@ -58,17 +60,17 @@ interface NavItem {
 }
 
 /**
- * 아이콘 크기 상수
+ * 아이콘 크기 상수 (시안 기준)
  */
-const ICON_SIZE = 'w-8 h-8'; // 32x32px
+const ICON_SIZE = 'w-6 h-6'; // 24x24px
 
 /**
- * 네비게이션 아이템 배열 (4개 탭)
+ * 네비게이션 아이템 배열 (4개 탭) - 시안 기준
  *
- * Home: 메인 대시보드
- * Growth: 성장 기록 및 통계
- * Store: 가게 찾기
- * Profile: 사용자 프로필
+ * 홈: 메인 대시보드
+ * 성장기록: 성장 기록 및 통계
+ * 가맹점: 가게 찾기
+ * 내정보: 사용자 프로필
  */
 const NAV_ITEMS: NavItem[] = [
   {
@@ -79,15 +81,15 @@ const NAV_ITEMS: NavItem[] = [
   },
   {
     path: '/growth',
-    label: '성장',
+    label: '성장기록',
     Icon: TrendingUp,
-    ariaLabel: '성장',
+    ariaLabel: '성장기록',
   },
   {
     path: '/stores',
-    label: '가게',
+    label: '가맹점',
     Icon: Store,
-    ariaLabel: '가게',
+    ariaLabel: '가맹점',
   },
   {
     path: '/mypage',
@@ -98,14 +100,16 @@ const NAV_ITEMS: NavItem[] = [
 ];
 
 /**
- * ChildBottomNav 컴포넌트
+ * ChildBottomNav 컴포넌트 (시안 기반)
  *
  * Kids Mode에서 사용되는 Bottom Navigation Bar로 다음 특징을 가집니다:
- * - 4개 탭: Home, Growth, Store, Profile
- * - 큰 아이콘 (w-8 h-8 = 32x32px)
+ * - 4개 탭: 홈, 성장기록, 가맹점, 내정보
+ * - 아이콘 크기: w-6 h-6 (24x24px)
+ * - 라벨 크기: text-xs
  * - 큰 터치 영역 (min-h-16 = 64px)
  * - 라운드 코너 및 간격
- * - Kids Mode 악센트 컬러 (활성 탭)
+ * - 활성 탭: bg-green-100 text-green-700
+ * - 비활성 탭: text-gray-700
  * - 완전한 접근성 지원
  *
  * @param {ChildBottomNavProps} props - 컴포넌트 속성
@@ -130,15 +134,15 @@ export const ChildBottomNav: React.FC<ChildBottomNavProps> = ({ className }) => 
   };
 
   /**
-   * 탭 스타일 생성
+   * 탭 스타일 생성 (시안 기준)
    *
    * @param active - 활성 상태
    * @returns Tailwind CSS 클래스 문자열
    */
   const getTabClassName = (active: boolean): string => {
     const baseClasses = 'flex flex-col items-center justify-center gap-1 min-h-16 rounded-xl transition-all duration-200';
-    const activeClasses = 'text-kids-accent-primary bg-kids-gradient shadow-md scale-105';
-    const inactiveClasses = 'text-neutral-600 hover:text-kids-accent-primary hover:bg-neutral-50 hover:scale-105';
+    const activeClasses = 'bg-green-100 text-green-700 shadow-md scale-105';
+    const inactiveClasses = 'text-gray-700 hover:text-green-600 hover:bg-green-50 hover:scale-105';
 
     return `${baseClasses} ${active ? activeClasses : inactiveClasses}`;
   };
@@ -161,7 +165,7 @@ export const ChildBottomNav: React.FC<ChildBottomNavProps> = ({ className }) => 
             aria-current={active ? 'page' : undefined}
           >
             <Icon className={ICON_SIZE} aria-hidden="true" />
-            <span className="text-sm font-semibold">{item.label}</span>
+            <span className="text-xs font-semibold">{item.label}</span>
           </Link>
         );
       }),

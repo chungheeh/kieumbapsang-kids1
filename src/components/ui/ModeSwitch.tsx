@@ -101,6 +101,7 @@ export const ModeSwitch: React.FC<ModeSwitchProps> = ({ className }) => {
       setKidsMode(pendingMode);
     }
     setPendingMode(null);
+    setIsDialogOpen(false);
   }, [pendingMode, setKidsMode]);
 
   /**
@@ -109,6 +110,7 @@ export const ModeSwitch: React.FC<ModeSwitchProps> = ({ className }) => {
    */
   const handleCancel = useCallback(() => {
     setPendingMode(null);
+    setIsDialogOpen(false);
   }, []);
 
   /**

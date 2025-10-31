@@ -30,20 +30,20 @@ describe('ChildBottomNav', () => {
     it('4개의 네비게이션 탭이 렌더링되어야 한다', () => {
       renderWithRouter(<ChildBottomNav />);
 
-      // Home, Growth, Store, Profile 탭
-      expect(screen.getByRole('link', { name: /홈|home/i })).toBeInTheDocument();
-      expect(screen.getByRole('link', { name: /성장|growth/i })).toBeInTheDocument();
-      expect(screen.getByRole('link', { name: /가게|store/i })).toBeInTheDocument();
-      expect(screen.getByRole('link', { name: /내정보|profile|my/i })).toBeInTheDocument();
+      // 시안: Home, 성장기록, 가맹점, Profile 탭
+      expect(screen.getByRole('link', { name: /홈/i })).toBeInTheDocument();
+      expect(screen.getByRole('link', { name: /성장기록/i })).toBeInTheDocument();
+      expect(screen.getByRole('link', { name: /가맹점/i })).toBeInTheDocument();
+      expect(screen.getByRole('link', { name: /내정보/i })).toBeInTheDocument();
     });
 
     it('각 탭에 아이콘이 렌더링되어야 한다', () => {
       renderWithRouter(<ChildBottomNav />);
 
-      const homeLink = screen.getByRole('link', { name: /홈|home/i });
-      const growthLink = screen.getByRole('link', { name: /성장|growth/i });
-      const storeLink = screen.getByRole('link', { name: /가게|store/i });
-      const profileLink = screen.getByRole('link', { name: /내정보|profile|my/i });
+      const homeLink = screen.getByRole('link', { name: /홈/i });
+      const growthLink = screen.getByRole('link', { name: /성장기록/i });
+      const storeLink = screen.getByRole('link', { name: /가맹점/i });
+      const profileLink = screen.getByRole('link', { name: /내정보/i });
 
       // 각 링크가 SVG 아이콘을 포함하는지 확인
       expect(homeLink.querySelector('svg')).toBeInTheDocument();
@@ -55,33 +55,34 @@ describe('ChildBottomNav', () => {
     it('각 탭에 텍스트 라벨이 표시되어야 한다', () => {
       renderWithRouter(<ChildBottomNav />);
 
-      expect(screen.getByText(/홈|home/i)).toBeInTheDocument();
-      expect(screen.getByText(/성장|growth/i)).toBeInTheDocument();
-      expect(screen.getByText(/가게|store/i)).toBeInTheDocument();
-      expect(screen.getByText(/내정보|my/i)).toBeInTheDocument();
+      // 시안: 홈, 성장기록, 가맹점, 내정보
+      expect(screen.getByText(/홈/i)).toBeInTheDocument();
+      expect(screen.getByText(/성장기록/i)).toBeInTheDocument();
+      expect(screen.getByText(/가맹점/i)).toBeInTheDocument();
+      expect(screen.getByText(/내정보/i)).toBeInTheDocument();
     });
   });
 
-  describe('큰 아이콘 및 터치 영역', () => {
-    it('아이콘이 큰 크기를 가져야 한다 (w-8 h-8 이상)', () => {
+  describe('아이콘 및 터치 영역', () => {
+    it('아이콘이 시안 크기를 가져야 한다 (w-6 h-6)', () => {
       renderWithRouter(<ChildBottomNav />);
 
-      const homeLink = screen.getByRole('link', { name: /홈|home/i });
+      const homeLink = screen.getByRole('link', { name: /홈/i });
       const icon = homeLink.querySelector('svg');
 
-      // w-8 h-8 = 32px x 32px
+      // 시안: w-6 h-6 = 24px x 24px
       const classStr = icon?.getAttribute('class') || '';
-      expect(classStr).toMatch(/w-(8|10|12|14|16)/);
-      expect(classStr).toMatch(/h-(8|10|12|14|16)/);
+      expect(classStr).toMatch(/w-6/);
+      expect(classStr).toMatch(/h-6/);
     });
 
-    it('탭이 충분한 터치 영역을 가져야 한다 (min 48x48px)', () => {
+    it('라벨이 작은 폰트 크기를 가져야 한다 (text-xs)', () => {
       renderWithRouter(<ChildBottomNav />);
 
-      const homeLink = screen.getByRole('link', { name: /홈|home/i });
+      const homeLabel = screen.getByText(/홈/i);
 
-      // min-h-12 = 48px (Tailwind)
-      expect(homeLink.className).toMatch(/min-h-(12|14|16)/);
+      // 시안: text-xs
+      expect(homeLabel.className).toMatch(/text-xs/);
     });
 
     it('탭 간 충분한 간격이 있어야 한다', () => {
@@ -110,19 +111,20 @@ describe('ChildBottomNav', () => {
     it('현재 경로와 일치하는 탭이 하이라이트되어야 한다', () => {
       renderWithRouter(<ChildBottomNav />, { route: '/home' });
 
-      const homeLink = screen.getByRole('link', { name: /홈|home/i });
+      const homeLink = screen.getByRole('link', { name: /홈/i });
 
-      // 활성 탭은 Kids Mode 색상 (text-kids-accent-primary 또는 bg-kids-accent-primary)
-      expect(homeLink.className).toMatch(/kids-accent|primary|emerald|green/);
+      // 시안: bg-green-100 text-green-700
+      expect(homeLink.className).toMatch(/bg-green-100/);
+      expect(homeLink.className).toMatch(/text-green-700/);
     });
 
     it('비활성 탭은 기본 색상을 가져야 한다', () => {
       renderWithRouter(<ChildBottomNav />, { route: '/home' });
 
-      const growthLink = screen.getByRole('link', { name: /성장|growth/i });
+      const growthLink = screen.getByRole('link', { name: /성장기록/i });
 
-      // 비활성 탭은 neutral 색상
-      expect(growthLink.className).toMatch(/neutral|gray/);
+      // 시안: text-gray-700
+      expect(growthLink.className).toMatch(/text-gray-700/);
     });
 
     it('탭 클릭 시 활성 상태가 변경되어야 한다', async () => {
@@ -168,8 +170,8 @@ describe('ChildBottomNav', () => {
       renderWithRouter(<ChildBottomNav />);
 
       const homeLink = screen.getByRole('link', { name: /홈|home/i });
-      const growthLink = screen.getByRole('link', { name: /성장|growth/i });
-      const storeLink = screen.getByRole('link', { name: /가게|store/i });
+      const growthLink = screen.getByRole('link', { name: /성장기록|growth/i });
+      const storeLink = screen.getByRole('link', { name: /가맹점|store/i });
       const profileLink = screen.getByRole('link', { name: /내정보|profile|my/i });
 
       expect(homeLink).toHaveAccessibleName();
@@ -259,28 +261,28 @@ describe('ChildBottomNav', () => {
     it('Home 탭이 /home으로 링크되어야 한다', () => {
       renderWithRouter(<ChildBottomNav />);
 
-      const homeLink = screen.getByRole('link', { name: /홈|home/i });
+      const homeLink = screen.getByRole('link', { name: /홈/i });
       expect(homeLink).toHaveAttribute('href', '/home');
     });
 
-    it('Growth 탭이 /growth로 링크되어야 한다', () => {
+    it('성장기록 탭이 /growth로 링크되어야 한다', () => {
       renderWithRouter(<ChildBottomNav />);
 
-      const growthLink = screen.getByRole('link', { name: /성장|growth/i });
+      const growthLink = screen.getByRole('link', { name: /성장기록/i });
       expect(growthLink).toHaveAttribute('href', '/growth');
     });
 
-    it('Store 탭이 /stores로 링크되어야 한다', () => {
+    it('가맹점 탭이 /stores로 링크되어야 한다', () => {
       renderWithRouter(<ChildBottomNav />);
 
-      const storeLink = screen.getByRole('link', { name: /가게|store/i });
+      const storeLink = screen.getByRole('link', { name: /가맹점/i });
       expect(storeLink).toHaveAttribute('href', '/stores');
     });
 
-    it('Profile 탭이 /mypage로 링크되어야 한다', () => {
+    it('내정보 탭이 /mypage로 링크되어야 한다', () => {
       renderWithRouter(<ChildBottomNav />);
 
-      const profileLink = screen.getByRole('link', { name: /내정보|profile|my/i });
+      const profileLink = screen.getByRole('link', { name: /내정보/i });
       expect(profileLink).toHaveAttribute('href', '/mypage');
     });
   });
