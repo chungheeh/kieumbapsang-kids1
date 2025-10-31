@@ -1,0 +1,82 @@
+fec1e1e2d11a101b5ebafa76a368a819
+"use strict";
+var __assign = (this && this.__assign) || function () {
+    __assign = Object.assign || function(t) {
+        for (var s, i = 1, n = arguments.length; i < n; i++) {
+            s = arguments[i];
+            for (var p in s) if (Object.prototype.hasOwnProperty.call(s, p))
+                t[p] = s[p];
+        }
+        return t;
+    };
+    return __assign.apply(this, arguments);
+};
+var __createBinding = (this && this.__createBinding) || (Object.create ? (function(o, m, k, k2) {
+    if (k2 === undefined) k2 = k;
+    var desc = Object.getOwnPropertyDescriptor(m, k);
+    if (!desc || ("get" in desc ? !m.__esModule : desc.writable || desc.configurable)) {
+      desc = { enumerable: true, get: function() { return m[k]; } };
+    }
+    Object.defineProperty(o, k2, desc);
+}) : (function(o, m, k, k2) {
+    if (k2 === undefined) k2 = k;
+    o[k2] = m[k];
+}));
+var __setModuleDefault = (this && this.__setModuleDefault) || (Object.create ? (function(o, v) {
+    Object.defineProperty(o, "default", { enumerable: true, value: v });
+}) : function(o, v) {
+    o["default"] = v;
+});
+var __importStar = (this && this.__importStar) || function (mod) {
+    if (mod && mod.__esModule) return mod;
+    var result = {};
+    if (mod != null) for (var k in mod) if (k !== "default" && Object.prototype.hasOwnProperty.call(mod, k)) __createBinding(result, mod, k);
+    __setModuleDefault(result, mod);
+    return result;
+};
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.useUser = exports.UserProvider = void 0;
+var jsx_runtime_1 = require("react/jsx-runtime");
+/**
+ * 사용자 정보 관리 Context
+ * - 전역적으로 사용자 정보(키, 몸무게, 나이, 거주지 등) 관리
+ * - 로그인 후 추가 정보 입력 시 저장되며 앱 전체에서 사용
+ */
+var react_1 = __importStar(require("react"));
+// 기본 사용자 정보
+var defaultUserInfo = {
+    name: '',
+    email: '',
+    height: '',
+    weight: '',
+    age: '',
+    birthDate: '',
+    address: ''
+};
+// Context 생성
+var UserContext = (0, react_1.createContext)(undefined);
+// Provider 컴포넌트
+var UserProvider = function (_a) {
+    var children = _a.children;
+    var _b = (0, react_1.useState)(defaultUserInfo), userInfo = _b[0], setUserInfoState = _b[1];
+    // 부분 업데이트 함수
+    var updateUserInfo = function (info) {
+        setUserInfoState(function (prev) { return (__assign(__assign({}, prev), info)); });
+    };
+    // 전체 설정 함수
+    var setUserInfo = function (info) {
+        setUserInfoState(info);
+    };
+    return ((0, jsx_runtime_1.jsx)(UserContext.Provider, __assign({ value: { userInfo: userInfo, updateUserInfo: updateUserInfo, setUserInfo: setUserInfo } }, { children: children })));
+};
+exports.UserProvider = UserProvider;
+// useUser 훅 - 컴포넌트에서 사용자 정보 접근
+var useUser = function () {
+    var context = (0, react_1.useContext)(UserContext);
+    if (!context) {
+        throw new Error('useUser must be used within a UserProvider');
+    }
+    return context;
+};
+exports.useUser = useUser;
+//# sourceMappingURL=data:application/json;charset=utf-8;base64,eyJmaWxlIjoiL1VzZXJzL2NodW5naGVlaGFuL0Rvd25sb2Fkcy95b29uc2Vvbi1tYWluL3NyYy9jb250ZXh0cy9Vc2VyQ29udGV4dC50c3giLCJtYXBwaW5ncyI6Ijs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7QUFBQTs7OztHQUlHO0FBRUgsNkNBQThFO0FBNEI5RSxZQUFZO0FBQ1osSUFBTSxlQUFlLEdBQWE7SUFDaEMsSUFBSSxFQUFFLEVBQUU7SUFDUixLQUFLLEVBQUUsRUFBRTtJQUNULE1BQU0sRUFBRSxFQUFFO0lBQ1YsTUFBTSxFQUFFLEVBQUU7SUFDVixHQUFHLEVBQUUsRUFBRTtJQUNQLFNBQVMsRUFBRSxFQUFFO0lBQ2IsT0FBTyxFQUFFLEVBQUU7Q0FDWixDQUFDO0FBRUYsYUFBYTtBQUNiLElBQU0sV0FBVyxHQUFHLElBQUEscUJBQWEsRUFBOEIsU0FBUyxDQUFDLENBQUM7QUFFMUUsZ0JBQWdCO0FBQ1QsSUFBTSxZQUFZLEdBQXNDLFVBQUMsRUFBWTtRQUFWLFFBQVEsY0FBQTtJQUNsRSxJQUFBLEtBQStCLElBQUEsZ0JBQVEsRUFBVyxlQUFlLENBQUMsRUFBakUsUUFBUSxRQUFBLEVBQUUsZ0JBQWdCLFFBQXVDLENBQUM7SUFFekUsYUFBYTtJQUNiLElBQU0sY0FBYyxHQUFHLFVBQUMsSUFBdUI7UUFDN0MsZ0JBQWdCLENBQUMsVUFBQSxJQUFJLElBQUksT0FBQSx1QkFBTSxJQUFJLEdBQUssSUFBSSxFQUFHLEVBQXRCLENBQXNCLENBQUMsQ0FBQztJQUNuRCxDQUFDLENBQUM7SUFFRixXQUFXO0lBQ1gsSUFBTSxXQUFXLEdBQUcsVUFBQyxJQUFjO1FBQ2pDLGdCQUFnQixDQUFDLElBQUksQ0FBQyxDQUFDO0lBQ3pCLENBQUMsQ0FBQztJQUVGLE9BQU8sQ0FDTCx1QkFBQyxXQUFXLENBQUMsUUFBUSxhQUFDLEtBQUssRUFBRSxFQUFFLFFBQVEsVUFBQSxFQUFFLGNBQWMsZ0JBQUEsRUFBRSxXQUFXLGFBQUEsRUFBRSxnQkFDbkUsUUFBUSxJQUNZLENBQ3hCLENBQUM7QUFDSixDQUFDLENBQUM7QUFsQlcsUUFBQSxZQUFZLGdCQWtCdkI7QUFFRiwrQkFBK0I7QUFDeEIsSUFBTSxPQUFPLEdBQUc7SUFDckIsSUFBTSxPQUFPLEdBQUcsSUFBQSxrQkFBVSxFQUFDLFdBQVcsQ0FBQyxDQUFDO0lBQ3hDLElBQUksQ0FBQyxPQUFPLEVBQUU7UUFDWixNQUFNLElBQUksS0FBSyxDQUFDLDRDQUE0QyxDQUFDLENBQUM7S0FDL0Q7SUFDRCxPQUFPLE9BQU8sQ0FBQztBQUNqQixDQUFDLENBQUM7QUFOVyxRQUFBLE9BQU8sV0FNbEIiLCJuYW1lcyI6W10sInNvdXJjZXMiOlsiL1VzZXJzL2NodW5naGVlaGFuL0Rvd25sb2Fkcy95b29uc2Vvbi1tYWluL3NyYy9jb250ZXh0cy9Vc2VyQ29udGV4dC50c3giXSwic291cmNlc0NvbnRlbnQiOlsiLyoqXHJcbiAqIOyCrOyaqeyekCDsoJXrs7Qg6rSA66asIENvbnRleHRcclxuICogLSDsoITsl63soIHsnLzroZwg7IKs7Jqp7J6QIOygleuztCjtgqQsIOuquOustOqyjCwg64KY7J20LCDqsbDso7zsp4Ag65OxKSDqtIDrpqxcclxuICogLSDroZzqt7jsnbgg7ZuEIOy2lOqwgCDsoJXrs7Qg7J6F66ClIOyLnCDsoIDsnqXrkJjrqbAg7JWxIOyghOyytOyXkOyEnCDsgqzsmqlcclxuICovXHJcblxyXG5pbXBvcnQgUmVhY3QsIHsgY3JlYXRlQ29udGV4dCwgdXNlQ29udGV4dCwgdXNlU3RhdGUsIFJlYWN0Tm9kZSB9IGZyb20gJ3JlYWN0JztcclxuXHJcbi8vIOuztO2YuOyekCDsoJXrs7Qg7YOA7J6FXHJcbmludGVyZmFjZSBHdWFyZGlhbkluZm8ge1xyXG4gIG5hbWU6IHN0cmluZzsgICAgICAgICAgLy8g67O07Zi47J6QIOydtOumhFxyXG4gIHBob25lOiBzdHJpbmc7ICAgICAgICAgLy8g67O07Zi47J6QIOyXsOudveyymFxyXG4gIHJlbGF0aW9uc2hpcDogc3RyaW5nOyAgLy8g6rSA6rOEICjrtoDrqqgsIOyhsOu2gOuqqCDrk7EpXHJcbn1cclxuXHJcbi8vIOyCrOyaqeyekCDsoJXrs7Qg7YOA7J6FXHJcbmludGVyZmFjZSBVc2VySW5mbyB7XHJcbiAgbmFtZTogc3RyaW5nOyAgICAgICAgICAvLyDsgqzsmqnsnpAg7J2066aEXHJcbiAgZW1haWw6IHN0cmluZzsgICAgICAgICAvLyDsnbTrqZTsnbxcclxuICBoZWlnaHQ6IHN0cmluZzsgICAgICAgIC8vIO2CpCAoY20pXHJcbiAgd2VpZ2h0OiBzdHJpbmc7ICAgICAgICAvLyDrqrjrrLTqsowgKGtnKVxyXG4gIGFnZTogc3RyaW5nOyAgICAgICAgICAgLy8g64KY7J20XHJcbiAgYmlydGhEYXRlOiBzdHJpbmc7ICAgICAvLyDsg53rhYTsm5TsnbwgKFlZWVktTU0tREQpXHJcbiAgYWRkcmVzczogc3RyaW5nOyAgICAgICAvLyDqsbDso7zsp4AgKOyYiDog7ISc7Jq47IucIOuniO2PrOq1rClcclxuICBndWFyZGlhbj86IEd1YXJkaWFuSW5mbzsgLy8g67O07Zi47J6QIOygleuztCAo7ISg7YOd7IKs7ZWtKVxyXG59XHJcblxyXG4vLyBDb250ZXh0IO2DgOyehVxyXG5pbnRlcmZhY2UgVXNlckNvbnRleHRUeXBlIHtcclxuICB1c2VySW5mbzogVXNlckluZm87XHJcbiAgdXBkYXRlVXNlckluZm86IChpbmZvOiBQYXJ0aWFsPFVzZXJJbmZvPikgPT4gdm9pZDsgLy8g67aA67aEIOyXheuNsOydtO2KuFxyXG4gIHNldFVzZXJJbmZvOiAoaW5mbzogVXNlckluZm8pID0+IHZvaWQ7ICAgICAgICAgICAgICAvLyDsoITssrQg7ISk7KCVXHJcbn1cclxuXHJcbi8vIOq4sOuzuCDsgqzsmqnsnpAg7KCV67O0XHJcbmNvbnN0IGRlZmF1bHRVc2VySW5mbzogVXNlckluZm8gPSB7XHJcbiAgbmFtZTogJycsXHJcbiAgZW1haWw6ICcnLFxyXG4gIGhlaWdodDogJycsXHJcbiAgd2VpZ2h0OiAnJyxcclxuICBhZ2U6ICcnLFxyXG4gIGJpcnRoRGF0ZTogJycsXHJcbiAgYWRkcmVzczogJydcclxufTtcclxuXHJcbi8vIENvbnRleHQg7IOd7ISxXHJcbmNvbnN0IFVzZXJDb250ZXh0ID0gY3JlYXRlQ29udGV4dDxVc2VyQ29udGV4dFR5cGUgfCB1bmRlZmluZWQ+KHVuZGVmaW5lZCk7XHJcblxyXG4vLyBQcm92aWRlciDsu7Ttj6zrhIztirhcclxuZXhwb3J0IGNvbnN0IFVzZXJQcm92aWRlcjogUmVhY3QuRkM8eyBjaGlsZHJlbjogUmVhY3ROb2RlIH0+ID0gKHsgY2hpbGRyZW4gfSkgPT4ge1xyXG4gIGNvbnN0IFt1c2VySW5mbywgc2V0VXNlckluZm9TdGF0ZV0gPSB1c2VTdGF0ZTxVc2VySW5mbz4oZGVmYXVsdFVzZXJJbmZvKTtcclxuXHJcbiAgLy8g67aA67aEIOyXheuNsOydtO2KuCDtlajsiJhcclxuICBjb25zdCB1cGRhdGVVc2VySW5mbyA9IChpbmZvOiBQYXJ0aWFsPFVzZXJJbmZvPikgPT4ge1xyXG4gICAgc2V0VXNlckluZm9TdGF0ZShwcmV2ID0+ICh7IC4uLnByZXYsIC4uLmluZm8gfSkpO1xyXG4gIH07XHJcblxyXG4gIC8vIOyghOyytCDshKTsoJUg7ZWo7IiYXHJcbiAgY29uc3Qgc2V0VXNlckluZm8gPSAoaW5mbzogVXNlckluZm8pID0+IHtcclxuICAgIHNldFVzZXJJbmZvU3RhdGUoaW5mbyk7XHJcbiAgfTtcclxuXHJcbiAgcmV0dXJuIChcclxuICAgIDxVc2VyQ29udGV4dC5Qcm92aWRlciB2YWx1ZT17eyB1c2VySW5mbywgdXBkYXRlVXNlckluZm8sIHNldFVzZXJJbmZvIH19PlxyXG4gICAgICB7Y2hpbGRyZW59XHJcbiAgICA8L1VzZXJDb250ZXh0LlByb3ZpZGVyPlxyXG4gICk7XHJcbn07XHJcblxyXG4vLyB1c2VVc2VyIO2bhSAtIOy7tO2PrOuEjO2KuOyXkOyEnCDsgqzsmqnsnpAg7KCV67O0IOygkeq3vFxyXG5leHBvcnQgY29uc3QgdXNlVXNlciA9ICgpID0+IHtcclxuICBjb25zdCBjb250ZXh0ID0gdXNlQ29udGV4dChVc2VyQ29udGV4dCk7XHJcbiAgaWYgKCFjb250ZXh0KSB7XHJcbiAgICB0aHJvdyBuZXcgRXJyb3IoJ3VzZVVzZXIgbXVzdCBiZSB1c2VkIHdpdGhpbiBhIFVzZXJQcm92aWRlcicpO1xyXG4gIH1cclxuICByZXR1cm4gY29udGV4dDtcclxufTsiXSwidmVyc2lvbiI6M30=

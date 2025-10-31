@@ -9,7 +9,7 @@
         "testStrategy": "Unit test store/context logic for correct state transitions and localStorage sync. Mock localStorage in tests.",
         "priority": "high",
         "dependencies": [],
-        "status": "pending",
+        "status": "done",
         "subtasks": [
           {
             "id": 1,
@@ -39,7 +39,7 @@
               2
             ],
             "details": "Refactor the store for clarity, maintainability, and performance (e.g., memoization, error handling). Strengthen TypeScript types if used. Add tests for edge cases (e.g., corrupted localStorage, rapid mode switching), and verify integration with React Query and UserContext. Ensure code adheres to best practices.",
-            "status": "pending",
+            "status": "done",
             "testStrategy": "All tests must remain green. Add new tests for edge cases and integration. Use code coverage tools to verify completeness."
           }
         ]

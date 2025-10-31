@@ -1,6 +1,13 @@
 // Jest 테스트 환경 전역 설정 파일
 import '@testing-library/jest-dom';
 
+// TextEncoder/TextDecoder polyfill for Jest environment
+if (typeof global.TextEncoder === 'undefined') {
+  const { TextEncoder, TextDecoder } = require('util');
+  global.TextEncoder = TextEncoder;
+  global.TextDecoder = TextDecoder as any;
+}
+
 // localStorage Mock
 const localStorageMock = {
   getItem: jest.fn(),
