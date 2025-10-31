@@ -118,7 +118,7 @@ export const ChildHeader: React.FC<ChildHeaderProps> = ({ userName, className })
             {/* 모드 전환 아이콘 버튼 */}
             <button
               onClick={handleSwitchMode}
-              className="p-2 text-white hover:bg-white/20 rounded-lg transition-colors"
+              className="p-2 text-white hover:bg-white/20 rounded-lg transition-colors focus:outline-none focus:ring-2 focus:ring-white focus:ring-offset-2 focus:ring-offset-emerald-400"
               type="button"
               aria-label="모드 전환"
             >

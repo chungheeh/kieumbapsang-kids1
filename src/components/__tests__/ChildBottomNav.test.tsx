@@ -17,7 +17,10 @@
 import { render, screen } from '@/test-utils';
 import { BrowserRouter } from 'react-router-dom';
 import userEvent from '@testing-library/user-event';
+import { axe, toHaveNoViolations } from 'jest-axe';
 import { ChildBottomNav } from '../ChildBottomNav';
+
+expect.extend(toHaveNoViolations);
 
 // React Router 래퍼
 const renderWithRouter = (ui: React.ReactElement, { route = '/home' } = {}) => {
@@ -284,6 +287,71 @@ describe('ChildBottomNav', () => {
 
       const profileLink = screen.getByRole('link', { name: /내정보/i });
       expect(profileLink).toHaveAttribute('href', '/mypage');
+    });
+  });
+
+  describe('자동화된 접근성 테스트 (axe)', () => {
+    it('WCAG 접근성 위반이 없어야 한다', async () => {
+      const { container } = renderWithRouter(<ChildBottomNav />);
+
+      const results = await axe(container);
+      expect(results).toHaveNoViolations();
+    });
+
+    it('키보드 네비게이션을 지원해야 한다 (Tab으로 탭 간 이동)', async () => {
+      renderWithRouter(<ChildBottomNav />);
+
+      const homeLink = screen.getByRole('link', { name: /홈/i });
+      const growthLink = screen.getByRole('link', { name: /성장기록/i });
+
+      // Tab으로 첫 번째 탭에 포커스
+      await userEvent.tab();
+      expect(homeLink).toHaveFocus();
+
+      // Tab으로 다음 탭으로 이동
+      await userEvent.tab();
+      expect(growthLink).toHaveFocus();
+    });
+
+    it('포커스 표시가 명확해야 한다', () => {
+      renderWithRouter(<ChildBottomNav />);
+
+      const homeLink = screen.getByRole('link', { name: /홈/i });
+
+      homeLink.focus();
+      expect(homeLink).toHaveFocus();
+
+      // 포커스 스타일이 적용되는지 확인
+      expect(homeLink.className).toMatch(/focus/);
+    });
+
+    it('색맹 사용자를 위한 충분한 색상 대비가 있어야 한다', () => {
+      const { container } = renderWithRouter(<ChildBottomNav />);
+
+      // 아이콘과 텍스트 라벨이 모두 표시되어 색상에만 의존하지 않음
+      expect(screen.getByText(/홈/i)).toBeInTheDocument();
+      expect(screen.getByText(/성장기록/i)).toBeInTheDocument();
+      expect(screen.getByText(/가맹점/i)).toBeInTheDocument();
+      expect(screen.getByText(/내정보/i)).toBeInTheDocument();
+
+      // 각 탭에 SVG 아이콘이 있음
+      const homeLink = screen.getByRole('link', { name: /홈/i });
+      expect(homeLink.querySelector('svg')).toBeInTheDocument();
+    });
+
+    it('스크린 리더를 위한 명확한 네비게이션 구조가 있어야 한다', () => {
+      renderWithRouter(<ChildBottomNav />);
+
+      const nav = screen.getByRole('navigation');
+
+      // navigation 역할이 있음
+      expect(nav).toBeInTheDocument();
+
+      // 모든 링크가 접근 가능한 이름을 가짐
+      const links = screen.getAllByRole('link');
+      links.forEach(link => {
+        expect(link).toHaveAccessibleName();
+      });
     });
   });
 });

@@ -141,10 +141,11 @@ export const ChildBottomNav: React.FC<ChildBottomNavProps> = ({ className }) => 
    */
   const getTabClassName = (active: boolean): string => {
     const baseClasses = 'flex flex-col items-center justify-center gap-1 min-h-16 rounded-xl transition-all duration-200';
+    const focusClasses = 'focus:outline-none focus:ring-2 focus:ring-green-500 focus:ring-offset-2';
     const activeClasses = 'bg-green-100 text-green-700 shadow-md scale-105';
     const inactiveClasses = 'text-gray-700 hover:text-green-600 hover:bg-green-50 hover:scale-105';
 
-    return `${baseClasses} ${active ? activeClasses : inactiveClasses}`;
+    return `${baseClasses} ${focusClasses} ${active ? activeClasses : inactiveClasses}`;
   };
 
   /**

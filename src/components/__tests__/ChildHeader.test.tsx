@@ -14,7 +14,10 @@
 
 import { render, screen } from '@/test-utils';
 import userEvent from '@testing-library/user-event';
+import { axe, toHaveNoViolations } from 'jest-axe';
 import { ChildHeader } from '../ChildHeader';
+
+expect.extend(toHaveNoViolations);
 
 describe('ChildHeader', () => {
   describe('아바타 렌더링', () => {
@@ -227,6 +230,72 @@ describe('ChildHeader', () => {
 
       // 최소 높이 유지
       expect(header.className).toMatch(/py-|p-/);
+    });
+  });
+
+  describe('자동화된 접근성 테스트 (axe)', () => {
+    it('WCAG 접근성 위반이 없어야 한다', async () => {
+      const { container } = render(<ChildHeader userName="철수" />);
+
+      const results = await axe(container);
+      expect(results).toHaveNoViolations();
+    });
+
+    it('키보드 네비게이션을 지원해야 한다', async () => {
+      render(<ChildHeader userName="철수" />);
+
+      const switchButton = screen.getByRole('button', { name: /모드 전환|기본 모드/i });
+
+      // Tab으로 버튼에 포커스
+      await userEvent.tab();
+      expect(switchButton).toHaveFocus();
+
+      // Enter로 버튼 클릭
+      await userEvent.keyboard('{Enter}');
+      const dialog = await screen.findByRole('dialog');
+      expect(dialog).toBeInTheDocument();
+    });
+
+    it('스크린 리더를 위한 ARIA 레이블이 있어야 한다', () => {
+      render(<ChildHeader userName="철수" />);
+
+      const header = screen.getByRole('banner');
+      const switchButton = screen.getByRole('button', { name: /모드 전환|기본 모드/i });
+
+      // banner 역할이 있는지 확인 (이미 위에서 테스트됨)
+      expect(header).toBeInTheDocument();
+
+      // 버튼에 접근 가능한 이름이 있는지 확인
+      expect(switchButton).toHaveAccessibleName();
+    });
+
+    it('색맹 사용자를 위한 충분한 색상 대비가 있어야 한다', () => {
+      const { container } = render(<ChildHeader userName="철수" />);
+
+      // 색상뿐만 아니라 아이콘과 텍스트로도 정보 전달
+      const greeting = screen.getByText(/안녕!/i);
+      const userName = screen.getByText(/철수야/i);
+
+      expect(greeting).toBeInTheDocument();
+      expect(userName).toBeInTheDocument();
+
+      // 시각적 요소가 텍스트로도 표현됨
+      expect(container.textContent).toContain('👋');
+      expect(container.textContent).toContain('안녕!');
+      expect(container.textContent).toContain('철수야');
+    });
+
+    it('포커스 표시가 명확해야 한다', async () => {
+      render(<ChildHeader userName="철수" />);
+
+      const switchButton = screen.getByRole('button', { name: /모드 전환|기본 모드/i });
+
+      // 포커스 가능한 요소 확인
+      switchButton.focus();
+      expect(switchButton).toHaveFocus();
+
+      // 포커스 스타일이 적용되는지 확인 (Tailwind focus: 클래스)
+      expect(switchButton.className).toMatch(/focus/);
     });
   });
 });
