@@ -1,0 +1,61 @@
+dd39fe17a95c1d0683510b2fe71c8d90
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.useGoogleAuth = void 0;
+var react_1 = require("react");
+var useGoogleAuth = function () {
+    var _a = (0, react_1.useState)({}), userInfo = _a[0], setUserInfo = _a[1];
+    // const [isLoading, setIsLoading] = useState(false);
+    (0, react_1.useEffect)(function () {
+        // localStorage에서 Google 토큰 확인
+        var googleCredential = localStorage.getItem('google_credential');
+        if (googleCredential) {
+            try {
+                // JWT 토큰을 디코딩하여 사용자 정보 추출 (UTF-8 지원)
+                var base64Payload = googleCredential.split('.')[1];
+                // base64 패딩 추가 (필요시)
+                var paddedBase64 = base64Payload + '='.repeat((4 - base64Payload.length % 4) % 4);
+                // UTF-8 디코딩을 위한 방법
+                var binaryString = atob(paddedBase64);
+                var bytes = new Uint8Array(binaryString.length);
+                for (var i = 0; i < binaryString.length; i++) {
+                    bytes[i] = binaryString.charCodeAt(i);
+                }
+                var decodedString = new TextDecoder('utf-8').decode(bytes);
+                var payload = JSON.parse(decodedString);
+                console.log('디코딩된 Google 사용자 정보:', payload);
+                setUserInfo({
+                    name: payload.name,
+                    email: payload.email,
+                    picture: payload.picture
+                });
+            }
+            catch (error) {
+                console.error('Google 토큰 디코딩 실패:', error);
+                // 토큰이 유효하지 않은 경우 기본값 설정
+                setUserInfo({
+                    name: '홍길동',
+                    email: 'hongkildong@gmail.com'
+                });
+            }
+        }
+        else {
+            // 토큰이 없는 경우 기본값 설정
+            setUserInfo({
+                name: '홍길동',
+                email: 'hongkildong@gmail.com'
+            });
+        }
+    }, []);
+    var logout = function () {
+        // localStorage에서 Google 토큰 제거
+        localStorage.removeItem('google_credential');
+        // 사용자 정보 초기화
+        setUserInfo({});
+        // 로그인 페이지로 리다이렉트
+        window.location.href = '/login';
+    };
+    return { userInfo: userInfo, logout: logout };
+};
+exports.useGoogleAuth = useGoogleAuth;
+//# sourceMappingURL=data:application/json;charset=utf-8;base64,eyJmaWxlIjoiL1VzZXJzL2NodW5naGVlaGFuL0Rvd25sb2Fkcy95b29uc2Vvbi1tYWluL3NyYy9ob29rcy91c2VHb29nbGVBdXRoLnRzIiwibWFwcGluZ3MiOiI7OztBQUFBLCtCQUE0QztBQVFyQyxJQUFNLGFBQWEsR0FBRztJQUNyQixJQUFBLEtBQTBCLElBQUEsZ0JBQVEsRUFBaUIsRUFBRSxDQUFDLEVBQXJELFFBQVEsUUFBQSxFQUFFLFdBQVcsUUFBZ0MsQ0FBQztJQUM3RCxxREFBcUQ7SUFFckQsSUFBQSxpQkFBUyxFQUFDO1FBQ1IsOEJBQThCO1FBQzlCLElBQU0sZ0JBQWdCLEdBQUcsWUFBWSxDQUFDLE9BQU8sQ0FBQyxtQkFBbUIsQ0FBQyxDQUFDO1FBQ25FLElBQUksZ0JBQWdCLEVBQUU7WUFDcEIsSUFBSTtnQkFDRixxQ0FBcUM7Z0JBQ3JDLElBQU0sYUFBYSxHQUFHLGdCQUFnQixDQUFDLEtBQUssQ0FBQyxHQUFHLENBQUMsQ0FBQyxDQUFDLENBQUMsQ0FBQztnQkFDckQscUJBQXFCO2dCQUNyQixJQUFNLFlBQVksR0FBRyxhQUFhLEdBQUcsR0FBRyxDQUFDLE1BQU0sQ0FBQyxDQUFDLENBQUMsR0FBRyxhQUFhLENBQUMsTUFBTSxHQUFHLENBQUMsQ0FBQyxHQUFHLENBQUMsQ0FBQyxDQUFDO2dCQUNwRixtQkFBbUI7Z0JBQ25CLElBQU0sWUFBWSxHQUFHLElBQUksQ0FBQyxZQUFZLENBQUMsQ0FBQztnQkFDeEMsSUFBTSxLQUFLLEdBQUcsSUFBSSxVQUFVLENBQUMsWUFBWSxDQUFDLE1BQU0sQ0FBQyxDQUFDO2dCQUNsRCxLQUFLLElBQUksQ0FBQyxHQUFHLENBQUMsRUFBRSxDQUFDLEdBQUcsWUFBWSxDQUFDLE1BQU0sRUFBRSxDQUFDLEVBQUUsRUFBRTtvQkFDNUMsS0FBSyxDQUFDLENBQUMsQ0FBQyxHQUFHLFlBQVksQ0FBQyxVQUFVLENBQUMsQ0FBQyxDQUFDLENBQUM7aUJBQ3ZDO2dCQUNELElBQU0sYUFBYSxHQUFHLElBQUksV0FBVyxDQUFDLE9BQU8sQ0FBQyxDQUFDLE1BQU0sQ0FBQyxLQUFLLENBQUMsQ0FBQztnQkFDN0QsSUFBTSxPQUFPLEdBQUcsSUFBSSxDQUFDLEtBQUssQ0FBQyxhQUFhLENBQUMsQ0FBQztnQkFFMUMsT0FBTyxDQUFDLEdBQUcsQ0FBQyxxQkFBcUIsRUFBRSxPQUFPLENBQUMsQ0FBQztnQkFFNUMsV0FBVyxDQUFDO29CQUNWLElBQUksRUFBRSxPQUFPLENBQUMsSUFBSTtvQkFDbEIsS0FBSyxFQUFFLE9BQU8sQ0FBQyxLQUFLO29CQUNwQixPQUFPLEVBQUUsT0FBTyxDQUFDLE9BQU87aUJBQ3pCLENBQUMsQ0FBQzthQUNKO1lBQUMsT0FBTyxLQUFLLEVBQUU7Z0JBQ2QsT0FBTyxDQUFDLEtBQUssQ0FBQyxtQkFBbUIsRUFBRSxLQUFLLENBQUMsQ0FBQztnQkFDMUMsd0JBQXdCO2dCQUN4QixXQUFXLENBQUM7b0JBQ1YsSUFBSSxFQUFFLEtBQUs7b0JBQ1gsS0FBSyxFQUFFLHVCQUF1QjtpQkFDL0IsQ0FBQyxDQUFDO2FBQ0o7U0FDRjthQUFNO1lBQ0wsbUJBQW1CO1lBQ25CLFdBQVcsQ0FBQztnQkFDVixJQUFJLEVBQUUsS0FBSztnQkFDWCxLQUFLLEVBQUUsdUJBQXVCO2FBQy9CLENBQUMsQ0FBQztTQUNKO0lBQ0gsQ0FBQyxFQUFFLEVBQUUsQ0FBQyxDQUFDO0lBRVAsSUFBTSxNQUFNLEdBQUc7UUFDYiw4QkFBOEI7UUFDOUIsWUFBWSxDQUFDLFVBQVUsQ0FBQyxtQkFBbUIsQ0FBQyxDQUFDO1FBQzdDLGFBQWE7UUFDYixXQUFXLENBQUMsRUFBRSxDQUFDLENBQUM7UUFDaEIsaUJBQWlCO1FBQ2pCLE1BQU0sQ0FBQyxRQUFRLENBQUMsSUFBSSxHQUFHLFFBQVEsQ0FBQztJQUNsQyxDQUFDLENBQUM7SUFFRixPQUFPLEVBQUUsUUFBUSxVQUFBLEVBQUUsTUFBTSxRQUFBLEVBQUUsQ0FBQztBQUM5QixDQUFDLENBQUM7QUF4RFcsUUFBQSxhQUFhLGlCQXdEeEIiLCJuYW1lcyI6W10sInNvdXJjZXMiOlsiL1VzZXJzL2NodW5naGVlaGFuL0Rvd25sb2Fkcy95b29uc2Vvbi1tYWluL3NyYy9ob29rcy91c2VHb29nbGVBdXRoLnRzIl0sInNvdXJjZXNDb250ZW50IjpbImltcG9ydCB7IHVzZVN0YXRlLCB1c2VFZmZlY3QgfSBmcm9tICdyZWFjdCc7XHJcblxyXG5pbnRlcmZhY2UgR29vZ2xlVXNlckluZm8ge1xyXG4gIG5hbWU/OiBzdHJpbmc7XHJcbiAgZW1haWw/OiBzdHJpbmc7XHJcbiAgcGljdHVyZT86IHN0cmluZztcclxufVxyXG5cclxuZXhwb3J0IGNvbnN0IHVzZUdvb2dsZUF1dGggPSAoKSA9PiB7XHJcbiAgY29uc3QgW3VzZXJJbmZvLCBzZXRVc2VySW5mb10gPSB1c2VTdGF0ZTxHb29nbGVVc2VySW5mbz4oe30pO1xyXG4gIC8vIGNvbnN0IFtpc0xvYWRpbmcsIHNldElzTG9hZGluZ10gPSB1c2VTdGF0ZShmYWxzZSk7XHJcblxyXG4gIHVzZUVmZmVjdCgoKSA9PiB7XHJcbiAgICAvLyBsb2NhbFN0b3JhZ2Xsl5DshJwgR29vZ2xlIO2GoO2BsCDtmZXsnbhcclxuICAgIGNvbnN0IGdvb2dsZUNyZWRlbnRpYWwgPSBsb2NhbFN0b3JhZ2UuZ2V0SXRlbSgnZ29vZ2xlX2NyZWRlbnRpYWwnKTtcclxuICAgIGlmIChnb29nbGVDcmVkZW50aWFsKSB7XHJcbiAgICAgIHRyeSB7XHJcbiAgICAgICAgLy8gSldUIO2GoO2BsOydhCDrlJTsvZTrlKntlZjsl6wg7IKs7Jqp7J6QIOygleuztCDstpTstpwgKFVURi04IOyngOybkClcclxuICAgICAgICBjb25zdCBiYXNlNjRQYXlsb2FkID0gZ29vZ2xlQ3JlZGVudGlhbC5zcGxpdCgnLicpWzFdO1xyXG4gICAgICAgIC8vIGJhc2U2NCDtjKjrlKkg7LaU6rCAICjtlYTsmpTsi5wpXHJcbiAgICAgICAgY29uc3QgcGFkZGVkQmFzZTY0ID0gYmFzZTY0UGF5bG9hZCArICc9Jy5yZXBlYXQoKDQgLSBiYXNlNjRQYXlsb2FkLmxlbmd0aCAlIDQpICUgNCk7XHJcbiAgICAgICAgLy8gVVRGLTgg65SU7L2U65Sp7J2EIOychO2VnCDrsKnrspVcclxuICAgICAgICBjb25zdCBiaW5hcnlTdHJpbmcgPSBhdG9iKHBhZGRlZEJhc2U2NCk7XHJcbiAgICAgICAgY29uc3QgYnl0ZXMgPSBuZXcgVWludDhBcnJheShiaW5hcnlTdHJpbmcubGVuZ3RoKTtcclxuICAgICAgICBmb3IgKGxldCBpID0gMDsgaSA8IGJpbmFyeVN0cmluZy5sZW5ndGg7IGkrKykge1xyXG4gICAgICAgICAgYnl0ZXNbaV0gPSBiaW5hcnlTdHJpbmcuY2hhckNvZGVBdChpKTtcclxuICAgICAgICB9XHJcbiAgICAgICAgY29uc3QgZGVjb2RlZFN0cmluZyA9IG5ldyBUZXh0RGVjb2RlcigndXRmLTgnKS5kZWNvZGUoYnl0ZXMpO1xyXG4gICAgICAgIGNvbnN0IHBheWxvYWQgPSBKU09OLnBhcnNlKGRlY29kZWRTdHJpbmcpO1xyXG5cclxuICAgICAgICBjb25zb2xlLmxvZygn65SU7L2U65Sp65CcIEdvb2dsZSDsgqzsmqnsnpAg7KCV67O0OicsIHBheWxvYWQpO1xyXG5cclxuICAgICAgICBzZXRVc2VySW5mbyh7XHJcbiAgICAgICAgICBuYW1lOiBwYXlsb2FkLm5hbWUsXHJcbiAgICAgICAgICBlbWFpbDogcGF5bG9hZC5lbWFpbCxcclxuICAgICAgICAgIHBpY3R1cmU6IHBheWxvYWQucGljdHVyZVxyXG4gICAgICAgIH0pO1xyXG4gICAgICB9IGNhdGNoIChlcnJvcikge1xyXG4gICAgICAgIGNvbnNvbGUuZXJyb3IoJ0dvb2dsZSDthqDtgbAg65SU7L2U65SpIOyLpO2MqDonLCBlcnJvcik7XHJcbiAgICAgICAgLy8g7Yag7YGw7J20IOycoO2aqO2VmOyngCDslYrsnYAg6rK97JqwIOq4sOuzuOqwkiDshKTsoJVcclxuICAgICAgICBzZXRVc2VySW5mbyh7XHJcbiAgICAgICAgICBuYW1lOiAn7ZmN6ri464+ZJyxcclxuICAgICAgICAgIGVtYWlsOiAnaG9uZ2tpbGRvbmdAZ21haWwuY29tJ1xyXG4gICAgICAgIH0pO1xyXG4gICAgICB9XHJcbiAgICB9IGVsc2Uge1xyXG4gICAgICAvLyDthqDtgbDsnbQg7JeG64qUIOqyveyasCDquLDrs7jqsJIg7ISk7KCVXHJcbiAgICAgIHNldFVzZXJJbmZvKHtcclxuICAgICAgICBuYW1lOiAn7ZmN6ri464+ZJyxcclxuICAgICAgICBlbWFpbDogJ2hvbmdraWxkb25nQGdtYWlsLmNvbSdcclxuICAgICAgfSk7XHJcbiAgICB9XHJcbiAgfSwgW10pO1xyXG5cclxuICBjb25zdCBsb2dvdXQgPSAoKSA9PiB7XHJcbiAgICAvLyBsb2NhbFN0b3JhZ2Xsl5DshJwgR29vZ2xlIO2GoO2BsCDsoJzqsbBcclxuICAgIGxvY2FsU3RvcmFnZS5yZW1vdmVJdGVtKCdnb29nbGVfY3JlZGVudGlhbCcpO1xyXG4gICAgLy8g7IKs7Jqp7J6QIOygleuztCDstIjquLDtmZRcclxuICAgIHNldFVzZXJJbmZvKHt9KTtcclxuICAgIC8vIOuhnOq3uOyduCDtjpjsnbTsp4DroZwg66as64uk7J2066CJ7Yq4XHJcbiAgICB3aW5kb3cubG9jYXRpb24uaHJlZiA9ICcvbG9naW4nO1xyXG4gIH07XHJcblxyXG4gIHJldHVybiB7IHVzZXJJbmZvLCBsb2dvdXQgfTtcclxufTsiXSwidmVyc2lvbiI6M30=

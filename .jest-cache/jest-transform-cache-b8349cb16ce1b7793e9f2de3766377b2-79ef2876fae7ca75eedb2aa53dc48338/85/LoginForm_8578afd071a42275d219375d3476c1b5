@@ -1,0 +1,139 @@
+5393c3fe00db3e1a854a3799b0970061
+"use strict";
+var __assign = (this && this.__assign) || function () {
+    __assign = Object.assign || function(t) {
+        for (var s, i = 1, n = arguments.length; i < n; i++) {
+            s = arguments[i];
+            for (var p in s) if (Object.prototype.hasOwnProperty.call(s, p))
+                t[p] = s[p];
+        }
+        return t;
+    };
+    return __assign.apply(this, arguments);
+};
+var __createBinding = (this && this.__createBinding) || (Object.create ? (function(o, m, k, k2) {
+    if (k2 === undefined) k2 = k;
+    var desc = Object.getOwnPropertyDescriptor(m, k);
+    if (!desc || ("get" in desc ? !m.__esModule : desc.writable || desc.configurable)) {
+      desc = { enumerable: true, get: function() { return m[k]; } };
+    }
+    Object.defineProperty(o, k2, desc);
+}) : (function(o, m, k, k2) {
+    if (k2 === undefined) k2 = k;
+    o[k2] = m[k];
+}));
+var __setModuleDefault = (this && this.__setModuleDefault) || (Object.create ? (function(o, v) {
+    Object.defineProperty(o, "default", { enumerable: true, value: v });
+}) : function(o, v) {
+    o["default"] = v;
+});
+var __importStar = (this && this.__importStar) || function (mod) {
+    if (mod && mod.__esModule) return mod;
+    var result = {};
+    if (mod != null) for (var k in mod) if (k !== "default" && Object.prototype.hasOwnProperty.call(mod, k)) __createBinding(result, mod, k);
+    __setModuleDefault(result, mod);
+    return result;
+};
+var __awaiter = (this && this.__awaiter) || function (thisArg, _arguments, P, generator) {
+    function adopt(value) { return value instanceof P ? value : new P(function (resolve) { resolve(value); }); }
+    return new (P || (P = Promise))(function (resolve, reject) {
+        function fulfilled(value) { try { step(generator.next(value)); } catch (e) { reject(e); } }
+        function rejected(value) { try { step(generator["throw"](value)); } catch (e) { reject(e); } }
+        function step(result) { result.done ? resolve(result.value) : adopt(result.value).then(fulfilled, rejected); }
+        step((generator = generator.apply(thisArg, _arguments || [])).next());
+    });
+};
+var __generator = (this && this.__generator) || function (thisArg, body) {
+    var _ = { label: 0, sent: function() { if (t[0] & 1) throw t[1]; return t[1]; }, trys: [], ops: [] }, f, y, t, g;
+    return g = { next: verb(0), "throw": verb(1), "return": verb(2) }, typeof Symbol === "function" && (g[Symbol.iterator] = function() { return this; }), g;
+    function verb(n) { return function (v) { return step([n, v]); }; }
+    function step(op) {
+        if (f) throw new TypeError("Generator is already executing.");
+        while (g && (g = 0, op[0] && (_ = 0)), _) try {
+            if (f = 1, y && (t = op[0] & 2 ? y["return"] : op[0] ? y["throw"] || ((t = y["return"]) && t.call(y), 0) : y.next) && !(t = t.call(y, op[1])).done) return t;
+            if (y = 0, t) op = [op[0] & 2, t.value];
+            switch (op[0]) {
+                case 0: case 1: t = op; break;
+                case 4: _.label++; return { value: op[1], done: false };
+                case 5: _.label++; y = op[1]; op = [0]; continue;
+                case 7: op = _.ops.pop(); _.trys.pop(); continue;
+                default:
+                    if (!(t = _.trys, t = t.length > 0 && t[t.length - 1]) && (op[0] === 6 || op[0] === 2)) { _ = 0; continue; }
+                    if (op[0] === 3 && (!t || (op[1] > t[0] && op[1] < t[3]))) { _.label = op[1]; break; }
+                    if (op[0] === 6 && _.label < t[1]) { _.label = t[1]; t = op; break; }
+                    if (t && _.label < t[2]) { _.label = t[2]; _.ops.push(op); break; }
+                    if (t[2]) _.ops.pop();
+                    _.trys.pop(); continue;
+            }
+            op = body.call(thisArg, _);
+        } catch (e) { op = [6, e]; y = 0; } finally { f = t = 0; }
+        if (op[0] & 5) throw op[1]; return { value: op[0] ? op[1] : void 0, done: true };
+    }
+};
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.LoginForm = void 0;
+var jsx_runtime_1 = require("react/jsx-runtime");
+var react_1 = __importStar(require("react"));
+var framer_motion_1 = require("framer-motion");
+var react_router_dom_1 = require("react-router-dom");
+var google_1 = require("@react-oauth/google");
+// const formVariants = {
+//   hidden: { opacity: 0, y: 20 },
+//   visible: {
+//     opacity: 1,
+//     y: 0
+//   },
+//   transition: {
+//     duration: 0.5
+//   }
+// };
+// const inputVariants = {
+//   hidden: { opacity: 0, x: -20 },
+//   visible: {
+//     opacity: 1,
+//     x: 0
+//   },
+//   transition: {
+//     duration: 0.3
+//   }
+// };
+var LoginForm = function () {
+    var navigate = (0, react_router_dom_1.useNavigate)();
+    var _a = (0, react_1.useState)(null), error = _a[0], setError = _a[1];
+    var _b = (0, react_1.useState)(false), isLoading = _b[0], setIsLoading = _b[1];
+    var handleGoogleSuccess = function (credentialResponse) { return __awaiter(void 0, void 0, void 0, function () {
+        return __generator(this, function (_a) {
+            console.log('Google 로그인 성공:', credentialResponse);
+            setIsLoading(true);
+            setError(null);
+            try {
+                // Google 토큰을 localStorage에 저장
+                if (credentialResponse.credential) {
+                    localStorage.setItem('google_credential', credentialResponse.credential);
+                    localStorage.setItem('isLoggedIn', 'true');
+                }
+                // TODO: 백엔드로 토큰을 전송하고 사용자 정보를 받아오는 API 호출
+                // const response = await api.post('/auth/google', { credential: credentialResponse.credential });
+                // 새로운 사용자인 경우 추가 정보 입력 페이지로 이동
+                navigate('/additional-info');
+                // 기존 사용자인 경우 홈으로 이동
+                // navigate('/home');
+            }
+            catch (error) {
+                console.error('Google 로그인 처리 실패:', error);
+                setError('로그인 처리 중 오류가 발생했습니다. 다시 시도해주세요.');
+            }
+            finally {
+                setIsLoading(false);
+            }
+            return [2 /*return*/];
+        });
+    }); };
+    var handleGoogleError = function () {
+        console.log('Google 로그인 실패');
+        setError('구글 로그인 실패. 구글 계정이 없거나 로그인에 실패했습니다.');
+    };
+    return ((0, jsx_runtime_1.jsxs)(framer_motion_1.motion.div, __assign({ className: "w-full", initial: { opacity: 0, y: 20 }, animate: { opacity: 1, y: 0 }, transition: { duration: 0.5 } }, { children: [error && ((0, jsx_runtime_1.jsx)(framer_motion_1.motion.div, __assign({ initial: { opacity: 0, y: -10 }, animate: { opacity: 1, y: 0 }, className: "mb-4 p-3 bg-red-50 border border-red-200 rounded-lg" }, { children: (0, jsx_runtime_1.jsx)("p", __assign({ className: "text-sm text-red-600 text-center" }, { children: error })) }))), isLoading && ((0, jsx_runtime_1.jsx)(framer_motion_1.motion.div, __assign({ initial: { opacity: 0 }, animate: { opacity: 1 }, className: "mb-4 text-center" }, { children: (0, jsx_runtime_1.jsxs)("div", __assign({ className: "inline-flex items-center px-4 py-2 text-sm text-gray-600" }, { children: [(0, jsx_runtime_1.jsxs)("svg", __assign({ className: "animate-spin -ml-1 mr-3 h-4 w-4 text-gray-600", xmlns: "http://www.w3.org/2000/svg", fill: "none", viewBox: "0 0 24 24" }, { children: [(0, jsx_runtime_1.jsx)("circle", { className: "opacity-25", cx: "12", cy: "12", r: "10", stroke: "currentColor", strokeWidth: "4" }), (0, jsx_runtime_1.jsx)("path", { className: "opacity-75", fill: "currentColor", d: "M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z" })] })), "\uB85C\uADF8\uC778 \uCC98\uB9AC \uC911..."] })) }))), (0, jsx_runtime_1.jsx)(framer_motion_1.motion.div, __assign({ initial: { opacity: 0, y: 20 }, animate: { opacity: 1, y: 0 }, transition: { delay: 0.2, duration: 0.5 }, className: "flex justify-center" }, { children: (0, jsx_runtime_1.jsx)(google_1.GoogleLogin, { onSuccess: handleGoogleSuccess, onError: handleGoogleError, theme: "outline", size: "large", text: "signin_with", locale: "ko" }) }))] })));
+};
+exports.LoginForm = LoginForm;
+//# sourceMappingURL=data:application/json;charset=utf-8;base64,eyJmaWxlIjoiL1VzZXJzL2NodW5naGVlaGFuL0Rvd25sb2Fkcy95b29uc2Vvbi1tYWluL3NyYy9mZWF0dXJlcy9hdXRoL2NvbXBvbmVudHMvTG9naW5Gb3JtLnRzeCIsIm1hcHBpbmdzIjoiOzs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7OztBQUFBLDZDQUF3QztBQUN4QywrQ0FBdUM7QUFDdkMscURBQStDO0FBQy9DLDhDQUFrRDtBQUVsRCx5QkFBeUI7QUFDekIsbUNBQW1DO0FBQ25DLGVBQWU7QUFDZixrQkFBa0I7QUFDbEIsV0FBVztBQUNYLE9BQU87QUFDUCxrQkFBa0I7QUFDbEIsb0JBQW9CO0FBQ3BCLE1BQU07QUFDTixLQUFLO0FBRUwsMEJBQTBCO0FBQzFCLG9DQUFvQztBQUNwQyxlQUFlO0FBQ2Ysa0JBQWtCO0FBQ2xCLFdBQVc7QUFDWCxPQUFPO0FBQ1Asa0JBQWtCO0FBQ2xCLG9CQUFvQjtBQUNwQixNQUFNO0FBQ04sS0FBSztBQUVFLElBQU0sU0FBUyxHQUFhO0lBQ2pDLElBQU0sUUFBUSxHQUFHLElBQUEsOEJBQVcsR0FBRSxDQUFDO0lBQ3pCLElBQUEsS0FBb0IsSUFBQSxnQkFBUSxFQUFnQixJQUFJLENBQUMsRUFBaEQsS0FBSyxRQUFBLEVBQUUsUUFBUSxRQUFpQyxDQUFDO0lBQ2xELElBQUEsS0FBNEIsSUFBQSxnQkFBUSxFQUFDLEtBQUssQ0FBQyxFQUExQyxTQUFTLFFBQUEsRUFBRSxZQUFZLFFBQW1CLENBQUM7SUFFbEQsSUFBTSxtQkFBbUIsR0FBRyxVQUFPLGtCQUF1Qjs7WUFDeEQsT0FBTyxDQUFDLEdBQUcsQ0FBQyxnQkFBZ0IsRUFBRSxrQkFBa0IsQ0FBQyxDQUFDO1lBQ2xELFlBQVksQ0FBQyxJQUFJLENBQUMsQ0FBQztZQUNuQixRQUFRLENBQUMsSUFBSSxDQUFDLENBQUM7WUFFZixJQUFJO2dCQUNGLDhCQUE4QjtnQkFDOUIsSUFBSSxrQkFBa0IsQ0FBQyxVQUFVLEVBQUU7b0JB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SUFBSSxFQUFDLE9BQU8sRUFDWixJQUFJLEVBQUMsYUFBYSxFQUNsQixNQUFNLEVBQUMsSUFBSSxHQUNYLElBQ1MsS0FDRixDQUNkLENBQUM7QUFDSixDQUFDLENBQUM7QUF6RlcsUUFBQSxTQUFTLGFBeUZwQiIsIm5hbWVzIjpbXSwic291cmNlcyI6WyIvVXNlcnMvY2h1bmdoZWVoYW4vRG93bmxvYWRzL3lvb25zZW9uLW1haW4vc3JjL2ZlYXR1cmVzL2F1dGgvY29tcG9uZW50cy9Mb2dpbkZvcm0udHN4Il0sInNvdXJjZXNDb250ZW50IjpbImltcG9ydCBSZWFjdCwgeyB1c2VTdGF0ZSB9IGZyb20gJ3JlYWN0JztcbmltcG9ydCB7IG1vdGlvbiB9IGZyb20gJ2ZyYW1lci1tb3Rpb24nO1xuaW1wb3J0IHsgdXNlTmF2aWdhdGUgfSBmcm9tICdyZWFjdC1yb3V0ZXItZG9tJztcbmltcG9ydCB7IEdvb2dsZUxvZ2luIH0gZnJvbSAnQHJlYWN0LW9hdXRoL2dvb2dsZSc7XG5cbi8vIGNvbnN0IGZvcm1WYXJpYW50cyA9IHtcbi8vICAgaGlkZGVuOiB7IG9wYWNpdHk6IDAsIHk6IDIwIH0sXG4vLyAgIHZpc2libGU6IHtcbi8vICAgICBvcGFjaXR5OiAxLFxuLy8gICAgIHk6IDBcbi8vICAgfSxcbi8vICAgdHJhbnNpdGlvbjoge1xuLy8gICAgIGR1cmF0aW9uOiAwLjVcbi8vICAgfVxuLy8gfTtcblxuLy8gY29uc3QgaW5wdXRWYXJpYW50cyA9IHtcbi8vICAgaGlkZGVuOiB7IG9wYWNpdHk6IDAsIHg6IC0yMCB9LFxuLy8gICB2aXNpYmxlOiB7XG4vLyAgICAgb3BhY2l0eTogMSxcbi8vICAgICB4OiAwXG4vLyAgIH0sXG4vLyAgIHRyYW5zaXRpb246IHtcbi8vICAgICBkdXJhdGlvbjogMC4zXG4vLyAgIH1cbi8vIH07XG5cbmV4cG9ydCBjb25zdCBMb2dpbkZvcm06IFJlYWN0LkZDID0gKCkgPT4ge1xuICBjb25zdCBuYXZpZ2F0ZSA9IHVzZU5hdmlnYXRlKCk7XG4gIGNvbnN0IFtlcnJvciwgc2V0RXJyb3JdID0gdXNlU3RhdGU8c3RyaW5nIHwgbnVsbD4obnVsbCk7XG4gIGNvbnN0IFtpc0xvYWRpbmcsIHNldElzTG9hZGluZ10gPSB1c2VTdGF0ZShmYWxzZSk7XG5cbiAgY29uc3QgaGFuZGxlR29vZ2xlU3VjY2VzcyA9IGFzeW5jIChjcmVkZW50aWFsUmVzcG9uc2U6IGFueSkgPT4ge1xuICAgIGNvbnNvbGUubG9nKCdHb29nbGUg66Gc6re47J24IOyEseqztTonLCBjcmVkZW50aWFsUmVzcG9uc2UpO1xuICAgIHNldElzTG9hZGluZyh0cnVlKTtcbiAgICBzZXRFcnJvcihudWxsKTtcblxuICAgIHRyeSB7XG4gICAgICAvLyBHb29nbGUg7Yag7YGw7J2EIGxvY2FsU3RvcmFnZeyXkCDsoIDsnqVcbiAgICAgIGlmIChjcmVkZW50aWFsUmVzcG9uc2UuY3JlZGVudGlhbCkge1xuICAgICAgICBsb2NhbFN0b3JhZ2Uuc2V0SXRlbSgnZ29vZ2xlX2NyZWRlbnRpYWwnLCBjcmVkZW50aWFsUmVzcG9uc2UuY3JlZGVudGlhbCk7XG4gICAgICAgIGxvY2FsU3RvcmFnZS5zZXRJdGVtKCdpc0xvZ2dlZEluJywgJ3RydWUnKTtcbiAgICAgIH1cblxuICAgICAgLy8gVE9ETzog67Cx7JeU65Oc66GcIO2GoO2BsOydhCDsoITshqHtlZjqs6Ag7IKs7Jqp7J6QIOygleuztOulvCDrsJvslYTsmKTripQgQVBJIO2YuOy2nFxuICAgICAgLy8gY29uc3QgcmVzcG9uc2UgPSBhd2FpdCBhcGkucG9zdCgnL2F1dGgvZ29vZ2xlJywgeyBjcmVkZW50aWFsOiBjcmVkZW50aWFsUmVzcG9uc2UuY3JlZGVudGlhbCB9KTtcblxuICAgICAgLy8g7IOI66Gc7Jq0IOyCrOyaqeyekOyduCDqsr3smrAg7LaU6rCAIOygleuztCDsnoXroKUg7Y6Y7J207KeA66GcIOydtOuPmVxuICAgICAgbmF2aWdhdGUoJy9hZGRpdGlvbmFsLWluZm8nKTtcblxuICAgICAgLy8g6riw7KG0IOyCrOyaqeyekOyduCDqsr3smrAg7ZmI7Jy866GcIOydtOuPmVxuICAgICAgLy8gbmF2aWdhdGUoJy9ob21lJyk7XG4gICAgfSBjYXRjaCAoZXJyb3IpIHtcbiAgICAgIGNvbnNvbGUuZXJyb3IoJ0dvb2dsZSDroZzqt7jsnbgg7LKY66asIOyLpO2MqDonLCBlcnJvcik7XG4gICAgICBzZXRFcnJvcign66Gc6re47J24IOyymOumrCDspJEg7Jik66WY6rCAIOuwnOyDne2WiOyKteuLiOuLpC4g64uk7IucIOyLnOuPhO2VtOyjvOyEuOyalC4nKTtcbiAgICB9IGZpbmFsbHkge1xuICAgICAgc2V0SXNMb2FkaW5nKGZhbHNlKTtcbiAgICB9XG4gIH07XG5cbiAgY29uc3QgaGFuZGxlR29vZ2xlRXJyb3IgPSAoKSA9PiB7XG4gICAgY29uc29sZS5sb2coJ0dvb2dsZSDroZzqt7jsnbgg7Iuk7YyoJyk7XG4gICAgc2V0RXJyb3IoJ+q1rOq4gCDroZzqt7jsnbgg7Iuk7YyoLiDqtazquIAg6rOE7KCV7J20IOyXhuqxsOuCmCDroZzqt7jsnbjsl5Ag7Iuk7Yyo7ZaI7Iq164uI64ukLicpO1xuICB9O1xuICByZXR1cm4gKFxuICAgIDxtb3Rpb24uZGl2XG4gICAgICBjbGFzc05hbWU9XCJ3LWZ1bGxcIlxuICAgICAgaW5pdGlhbD17eyBvcGFjaXR5OiAwLCB5OiAyMCB9fVxuICAgICAgYW5pbWF0ZT17eyBvcGFjaXR5OiAxLCB5OiAwIH19XG4gICAgICB0cmFuc2l0aW9uPXt7IGR1cmF0aW9uOiAwLjUgfX1cbiAgICA+XG4gICAgICB7Lyog7JeQ65+sIOuplOyLnOyngCAqL31cbiAgICAgIHtlcnJvciAmJiAoXG4gICAgICAgIDxtb3Rpb24uZGl2XG4gICAgICAgICAgaW5pdGlhbD17eyBvcGFjaXR5OiAwLCB5OiAtMTAgfX1cbiAgICAgICAgICBhbmltYXRlPXt7IG9wYWNpdHk6IDEsIHk6IDAgfX1cbiAgICAgICAgICBjbGFzc05hbWU9XCJtYi00IHAtMyBiZy1yZWQtNTAgYm9yZGVyIGJvcmRlci1yZWQtMjAwIHJvdW5kZWQtbGdcIlxuICAgICAgICA+XG4gICAgICAgICAgPHAgY2xhc3NOYW1lPVwidGV4dC1zbSB0ZXh0LXJlZC02MDAgdGV4dC1jZW50ZXJcIj57ZXJyb3J9PC9wPlxuICAgICAgICA8L21vdGlvbi5kaXY+XG4gICAgICApfVxuXG4gICAgICB7Lyog66Gc65SpIOyDge2DnCAqL31cbiAgICAgIHtpc0xvYWRpbmcgJiYgKFxuICAgICAgICA8bW90aW9uLmRpdlxuICAgICAgICAgIGluaXRpYWw9e3sgb3BhY2l0eTogMCB9fVxuICAgICAgICAgIGFuaW1hdGU9e3sgb3BhY2l0eTogMSB9fVxuICAgICAgICAgIGNsYXNzTmFtZT1cIm1iLTQgdGV4dC1jZW50ZXJcIlxuICAgICAgICA+XG4gICAgICAgICAgPGRpdiBjbGFzc05hbWU9XCJpbmxpbmUtZmxleCBpdGVtcy1jZW50ZXIgcHgtNCBweS0yIHRleHQtc20gdGV4dC1ncmF5LTYwMFwiPlxuICAgICAgICAgICAgPHN2ZyBjbGFzc05hbWU9XCJhbmltYXRlLXNwaW4gLW1sLTEgbXItMyBoLTQgdy00IHRleHQtZ3JheS02MDBcIiB4bWxucz1cImh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnXCIgZmlsbD1cIm5vbmVcIiB2aWV3Qm94PVwiMCAwIDI0IDI0XCI+XG4gICAgICAgICAgICAgIDxjaXJjbGUgY2xhc3NOYW1lPVwib3BhY2l0eS0yNVwiIGN4PVwiMTJcIiBjeT1cIjEyXCIgcj1cIjEwXCIgc3Ryb2tlPVwiY3VycmVudENvbG9yXCIgc3Ryb2tlV2lkdGg9XCI0XCI+PC9jaXJjbGU+XG4gICAgICAgICAgICAgIDxwYXRoIGNsYXNzTmFtZT1cIm9wYWNpdHktNzVcIiBmaWxsPVwiY3VycmVudENvbG9yXCIgZD1cIk00IDEyYTggOCAwIDAxOC04VjBDNS4zNzMgMCAwIDUuMzczIDAgMTJoNHptMiA1LjI5MUE3Ljk2MiA3Ljk2MiAwIDAxNCAxMkgwYzAgMy4wNDIgMS4xMzUgNS44MjQgMyA3LjkzOGwzLTIuNjQ3elwiPjwvcGF0aD5cbiAgICAgICAgICAgIDwvc3ZnPlxuICAgICAgICAgICAg66Gc6re47J24IOyymOumrCDspJEuLi5cbiAgICAgICAgICA8L2Rpdj5cbiAgICAgICAgPC9tb3Rpb24uZGl2PlxuICAgICAgKX1cblxuICAgICAgPG1vdGlvbi5kaXZcbiAgICAgICAgaW5pdGlhbD17eyBvcGFjaXR5OiAwLCB5OiAyMCB9fVxuICAgICAgICBhbmltYXRlPXt7IG9wYWNpdHk6IDEsIHk6IDAgfX1cbiAgICAgICAgdHJhbnNpdGlvbj17eyBkZWxheTogMC4yLCBkdXJhdGlvbjogMC41IH19XG4gICAgICAgIGNsYXNzTmFtZT1cImZsZXgganVzdGlmeS1jZW50ZXJcIlxuICAgICAgPlxuICAgICAgICA8R29vZ2xlTG9naW5cbiAgICAgICAgICBvblN1Y2Nlc3M9e2hhbmRsZUdvb2dsZVN1Y2Nlc3N9XG4gICAgICAgICAgb25FcnJvcj17aGFuZGxlR29vZ2xlRXJyb3J9XG4gICAgICAgICAgdGhlbWU9XCJvdXRsaW5lXCJcbiAgICAgICAgICBzaXplPVwibGFyZ2VcIlxuICAgICAgICAgIHRleHQ9XCJzaWduaW5fd2l0aFwiXG4gICAgICAgICAgbG9jYWxlPVwia29cIlxuICAgICAgICAvPlxuICAgICAgPC9tb3Rpb24uZGl2PlxuICAgIDwvbW90aW9uLmRpdj5cbiAgKTtcbn07Il0sInZlcnNpb24iOjN9

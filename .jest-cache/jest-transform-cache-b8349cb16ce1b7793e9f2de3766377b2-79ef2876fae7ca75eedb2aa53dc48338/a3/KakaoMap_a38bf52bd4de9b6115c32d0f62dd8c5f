@@ -1,0 +1,44 @@
+d9c0ed3662ab0108f42976ea50996e18
+"use strict";
+var __assign = (this && this.__assign) || function () {
+    __assign = Object.assign || function(t) {
+        for (var s, i = 1, n = arguments.length; i < n; i++) {
+            s = arguments[i];
+            for (var p in s) if (Object.prototype.hasOwnProperty.call(s, p))
+                t[p] = s[p];
+        }
+        return t;
+    };
+    return __assign.apply(this, arguments);
+};
+var __importDefault = (this && this.__importDefault) || function (mod) {
+    return (mod && mod.__esModule) ? mod : { "default": mod };
+};
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.KakaoMap = void 0;
+var jsx_runtime_1 = require("react/jsx-runtime");
+var react_1 = __importDefault(require("react"));
+var KakaoMap = function (_a) {
+    var city = _a.city, districts = _a.districts;
+    var getMapUrl = function (city) {
+        var coordinates = {
+            '서울특별시': '37.5665,126.9780',
+            '부산광역시': '35.1796,129.0756',
+            '대구광역시': '35.8714,128.6014',
+            '인천광역시': '37.4563,126.7052',
+            '광주광역시': '35.1595,126.8526',
+            '대전광역시': '36.3504,127.3845',
+            '울산광역시': '35.5384,129.3114',
+            '세종특별자치시': '36.4800,127.2890',
+            '경기도': '37.4138,127.5183',
+            '강원도': '37.8228,128.1555',
+            '충청북도': '36.6357,127.4917',
+            '충청남도': '36.5184,126.8000'
+        };
+        var coord = coordinates[city] || coordinates['서울특별시'];
+        return "https://map.kakao.com/link/map/".concat(city, ",").concat(coord);
+    };
+    return ((0, jsx_runtime_1.jsx)("div", __assign({ className: "w-full bg-white rounded-lg shadow-sm border border-gray-200 overflow-hidden" }, { children: (0, jsx_runtime_1.jsx)("div", __assign({ className: "relative" }, { children: (0, jsx_runtime_1.jsx)("iframe", { src: "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3162.835!2d126.9780!3d37.5665!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMzfCsDMzJzU5LjQiTiAxMjbCsDU4JzQwLjgiRQ!5e0!3m2!1sko!2skr!4v1640000000000!5m2!1sko!2skr", width: "100%", height: "350", style: { border: 0 }, allowFullScreen: true, loading: "lazy", referrerPolicy: "no-referrer-when-downgrade", title: "".concat(city, " \uC9C0\uB3C4") }) })) })));
+};
+exports.KakaoMap = KakaoMap;
+//# sourceMappingURL=data:application/json;charset=utf-8;base64,eyJmaWxlIjoiL1VzZXJzL2NodW5naGVlaGFuL0Rvd25sb2Fkcy95b29uc2Vvbi1tYWluL3NyYy9jb21wb25lbnRzL0tha2FvTWFwLnRzeCIsIm1hcHBpbmdzIjoiOzs7Ozs7Ozs7Ozs7Ozs7Ozs7QUFBQSxnREFBMEI7QUFPbkIsSUFBTSxRQUFRLEdBQTRCLFVBQUMsRUFBbUI7UUFBakIsSUFBSSxVQUFBLEVBQUUsU0FBUyxlQUFBO0lBQ2pFLElBQU0sU0FBUyxHQUFHLFVBQUMsSUFBWTtRQUM3QixJQUFNLFdBQVcsR0FBMkI7WUFDMUMsT0FBTyxFQUFFLGtCQUFrQjtZQUMzQixPQUFPLEVBQUUsa0JBQWtCO1lBQzNCLE9BQU8sRUFBRSxrQkFBa0I7WUFDM0IsT0FBTyxFQUFFLGtCQUFrQjtZQUMzQixPQUFPLEVBQUUsa0JBQWtCO1lBQzNCLE9BQU8sRUFBRSxrQkFBa0I7WUFDM0IsT0FBTyxFQUFFLGtCQUFrQjtZQUMzQixTQUFTLEVBQUUsa0JBQWtCO1lBQzdCLEtBQUssRUFBRSxrQkFBa0I7WUFDekIsS0FBSyxFQUFFLGtCQUFrQjtZQUN6QixNQUFNLEVBQUUsa0JBQWtCO1lBQzFCLE1BQU0sRUFBRSxrQkFBa0I7U0FDM0IsQ0FBQztRQUVGLElBQU0sS0FBSyxHQUFHLFdBQVcsQ0FBQyxJQUFJLENBQUMsSUFBSSxXQUFXLENBQUMsT0FBTyxDQUFDLENBQUM7UUFDeEQsT0FBTyx5Q0FBa0MsSUFBSSxjQUFJLEtBQUssQ0FBRSxDQUFDO0lBQzNELENBQUMsQ0FBQztJQUVGLE9BQU8sQ0FDTCx5Q0FBSyxTQUFTLEVBQUMsNkVBQTZFLGdCQUMxRix5Q0FBSyxTQUFTLEVBQUMsVUFBVSxnQkFDdkIsbUNBQ0UsR0FBRyxFQUFFLDBPQUEwTyxFQUMvTyxLQUFLLEVBQUMsTUFBTSxFQUNaLE1BQU0sRUFBQyxLQUFLLEVBQ1osS0FBSyxFQUFFLEVBQUUsTUFBTSxFQUFFLENBQUMsRUFBRSxFQUNwQixlQUFlLEVBQUUsSUFBSSxFQUNyQixPQUFPLEVBQUMsTUFBTSxFQUNkLGNBQWMsRUFBQyw0QkFBNEIsRUFDM0MsS0FBSyxFQUFFLFVBQUcsSUFBSSxrQkFBSyxHQUNuQixJQUNFLElBQ0YsQ0FDUCxDQUFDO0FBQ0osQ0FBQyxDQUFDO0FBckNXLFFBQUEsUUFBUSxZQXFDbkIiLCJuYW1lcyI6W10sInNvdXJjZXMiOlsiL1VzZXJzL2NodW5naGVlaGFuL0Rvd25sb2Fkcy95b29uc2Vvbi1tYWluL3NyYy9jb21wb25lbnRzL0tha2FvTWFwLnRzeCJdLCJzb3VyY2VzQ29udGVudCI6WyJpbXBvcnQgUmVhY3QgZnJvbSAncmVhY3QnO1xyXG5cclxudHlwZSBLYWthb01hcFByb3BzID0ge1xyXG4gIGNpdHk6IHN0cmluZztcclxuICBkaXN0cmljdHM6IHN0cmluZ1tdO1xyXG59O1xyXG5cclxuZXhwb3J0IGNvbnN0IEtha2FvTWFwOiBSZWFjdC5GQzxLYWthb01hcFByb3BzPiA9ICh7IGNpdHksIGRpc3RyaWN0cyB9KSA9PiB7XHJcbiAgY29uc3QgZ2V0TWFwVXJsID0gKGNpdHk6IHN0cmluZykgPT4ge1xyXG4gICAgY29uc3QgY29vcmRpbmF0ZXM6IFJlY29yZDxzdHJpbmcsIHN0cmluZz4gPSB7XHJcbiAgICAgICfshJzsmrjtirnrs4Tsi5wnOiAnMzcuNTY2NSwxMjYuOTc4MCcsXHJcbiAgICAgICfrtoDsgrDqtJHsl63si5wnOiAnMzUuMTc5NiwxMjkuMDc1NicsXHJcbiAgICAgICfrjIDqtazqtJHsl63si5wnOiAnMzUuODcxNCwxMjguNjAxNCcsXHJcbiAgICAgICfsnbjsspzqtJHsl63si5wnOiAnMzcuNDU2MywxMjYuNzA1MicsXHJcbiAgICAgICfqtJHso7zqtJHsl63si5wnOiAnMzUuMTU5NSwxMjYuODUyNicsXHJcbiAgICAgICfrjIDsoITqtJHsl63si5wnOiAnMzYuMzUwNCwxMjcuMzg0NScsXHJcbiAgICAgICfsmrjsgrDqtJHsl63si5wnOiAnMzUuNTM4NCwxMjkuMzExNCcsXHJcbiAgICAgICfshLjsooXtirnrs4TsnpDsuZjsi5wnOiAnMzYuNDgwMCwxMjcuMjg5MCcsXHJcbiAgICAgICfqsr3quLDrj4QnOiAnMzcuNDEzOCwxMjcuNTE4MycsXHJcbiAgICAgICfqsJXsm5Drj4QnOiAnMzcuODIyOCwxMjguMTU1NScsXHJcbiAgICAgICfstqnssq3rtoHrj4QnOiAnMzYuNjM1NywxMjcuNDkxNycsXHJcbiAgICAgICfstqnssq3rgqjrj4QnOiAnMzYuNTE4NCwxMjYuODAwMCdcclxuICAgIH07XHJcblxyXG4gICAgY29uc3QgY29vcmQgPSBjb29yZGluYXRlc1tjaXR5XSB8fCBjb29yZGluYXRlc1sn7ISc7Jq47Yq567OE7IucJ107XHJcbiAgICByZXR1cm4gYGh0dHBzOi8vbWFwLmtha2FvLmNvbS9saW5rL21hcC8ke2NpdHl9LCR7Y29vcmR9YDtcclxuICB9O1xyXG5cclxuICByZXR1cm4gKFxyXG4gICAgPGRpdiBjbGFzc05hbWU9XCJ3LWZ1bGwgYmctd2hpdGUgcm91bmRlZC1sZyBzaGFkb3ctc20gYm9yZGVyIGJvcmRlci1ncmF5LTIwMCBvdmVyZmxvdy1oaWRkZW5cIj5cclxuICAgICAgPGRpdiBjbGFzc05hbWU9XCJyZWxhdGl2ZVwiPlxyXG4gICAgICAgIDxpZnJhbWVcclxuICAgICAgICAgIHNyYz17YGh0dHBzOi8vd3d3Lmdvb2dsZS5jb20vbWFwcy9lbWJlZD9wYj0hMW0xOCExbTEyITFtMyExZDMxNjIuODM1ITJkMTI2Ljk3ODAhM2QzNy41NjY1ITJtMyExZjAhMmYwITNmMCEzbTIhMWkxMDI0ITJpNzY4ITRmMTMuMSEzbTMhMW0yITFzMHgwJTNBMHgwITJ6TXpmQ3NETXpKelU1TGpRaVRpQXhNamJDc0RVNEp6UXdMamdpUlEhNWUwITNtMiExc2tvITJza3IhNHYxNjQwMDAwMDAwMDAwITVtMiExc2tvITJza3JgfVxyXG4gICAgICAgICAgd2lkdGg9XCIxMDAlXCJcclxuICAgICAgICAgIGhlaWdodD1cIjM1MFwiXHJcbiAgICAgICAgICBzdHlsZT17eyBib3JkZXI6IDAgfX1cclxuICAgICAgICAgIGFsbG93RnVsbFNjcmVlbj17dHJ1ZX1cclxuICAgICAgICAgIGxvYWRpbmc9XCJsYXp5XCJcclxuICAgICAgICAgIHJlZmVycmVyUG9saWN5PVwibm8tcmVmZXJyZXItd2hlbi1kb3duZ3JhZGVcIlxyXG4gICAgICAgICAgdGl0bGU9e2Ake2NpdHl9IOyngOuPhGB9XHJcbiAgICAgICAgLz5cclxuICAgICAgPC9kaXY+XHJcbiAgICA8L2Rpdj5cclxuICApO1xyXG59OyJdLCJ2ZXJzaW9uIjozfQ==

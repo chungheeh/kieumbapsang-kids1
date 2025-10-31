@@ -54,7 +54,7 @@
         "dependencies": [
           1
         ],
-        "status": "pending",
+        "status": "done",
         "subtasks": [
           {
             "id": 1,
@@ -62,7 +62,7 @@
             "description": "Create failing tests for the Mode Switch UI component covering toggle behavior, confirmation dialog, and localStorage persistence.",
             "dependencies": [],
             "details": "Use React Testing Library to write tests that verify: (1) the toggle switch renders and changes state, (2) a confirmation dialog appears on toggle, (3) the selected mode persists in localStorage and is restored on reload. Ensure tests fail before implementation.",
-            "status": "pending",
+            "status": "done",
             "testStrategy": "Tests should fail initially, confirming that the Mode Switch UI, dialog, and persistence are not yet implemented."
           },
           {
@@ -73,7 +73,7 @@
               1
             ],
             "details": "Integrate @radix-ui/switch for accessible toggle. On switch, trigger setKidsMode and display a confirmation dialog. On confirmation, update localStorage with the selected mode and refresh the UI. Ensure keyboard and screen reader accessibility per Radix UI best practices[1][4][5].",
-            "status": "pending",
+            "status": "done",
             "testStrategy": "Run the previously written tests; all should now pass, confirming correct UI, dialog, and persistence behavior."
           },
           {
@@ -84,7 +84,7 @@
               2
             ],
             "details": "Review and enhance accessibility (ARIA roles, focus management), add smooth animations to the switch and dialog, and write additional tests for edge cases (e.g., rapid toggling, dialog dismissal). Ensure compliance with accessibility guidelines and robust user experience[1][3][4].",
-            "status": "pending",
+            "status": "done",
             "testStrategy": "Accessibility audit (manual and automated), animation visual check, and run all tests including new edge case scenarios."
           }
         ]
