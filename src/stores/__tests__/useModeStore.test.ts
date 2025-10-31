@@ -240,4 +240,129 @@ describe('useModeStore', () => {
       });
     });
   });
+
+  describe('엣지 케이스 (REFACTOR 단계)', () => {
+    it('localStorage에 잘못된 타입의 isKidsMode가 저장된 경우 기본값을 사용해야 한다', () => {
+      // 숫자 타입으로 저장된 경우
+      localStorage.setItem('mode', JSON.stringify({ isKidsMode: 1 }));
+
+      const { result } = renderHook(() => useModeStore());
+
+      // 잘못된 타입이므로 기본값(false) 사용
+      expect(result.current.isKidsMode).toBe(false);
+
+      // 문자열 타입으로 저장된 경우
+      localStorage.clear();
+      localStorage.setItem('mode', JSON.stringify({ isKidsMode: 'true' }));
+
+      const { result: result2 } = renderHook(() => useModeStore());
+      expect(result2.current.isKidsMode).toBe(false);
+    });
+
+    it('빠른 연속 모드 전환이 안전하게 처리되어야 한다', () => {
+      const { result } = renderHook(() => useModeStore());
+
+      // 빠른 연속 토글 (10회)
+      act(() => {
+        for (let i = 0; i < 10; i++) {
+          result.current.toggleMode();
+        }
+      });
+
+      // 10번 토글 후 최종 상태는 false (짝수번)
+      expect(result.current.isKidsMode).toBe(false);
+
+      // localStorage에도 올바르게 저장되어야 함
+      const savedData = localStorage.getItem('mode');
+      expect(savedData).toBeTruthy();
+      expect(JSON.parse(savedData!).isKidsMode).toBe(false);
+    });
+
+    it('동시에 여러 업데이트가 발생해도 일관성을 유지해야 한다', () => {
+      const { result } = renderHook(() => useModeStore());
+
+      // 동시에 setKidsMode와 toggleMode 호출
+      act(() => {
+        result.current.setKidsMode(true);
+        result.current.toggleMode();
+        result.current.setKidsMode(false);
+      });
+
+      // 마지막 setKidsMode(false) 호출이 최종 상태
+      expect(result.current.isKidsMode).toBe(false);
+
+      // localStorage와 동기화되어야 함
+      const savedData = localStorage.getItem('mode');
+      expect(JSON.parse(savedData!).isKidsMode).toBe(false);
+    });
+
+    it('localStorage가 비어있는 경우 기본값을 사용해야 한다', () => {
+      localStorage.clear();
+
+      const { result } = renderHook(() => useModeStore());
+
+      expect(result.current.isKidsMode).toBe(false);
+    });
+
+    it('localStorage에 빈 객체가 저장된 경우 기본값을 사용해야 한다', () => {
+      localStorage.setItem('mode', JSON.stringify({}));
+
+      const { result } = renderHook(() => useModeStore());
+
+      // isKidsMode 필드가 없으므로 undefined -> false로 처리
+      expect(result.current.isKidsMode).toBe(false);
+    });
+
+    it('localStorage에 null이 저장된 경우 기본값을 사용해야 한다', () => {
+      localStorage.setItem('mode', JSON.stringify({ isKidsMode: null }));
+
+      const { result } = renderHook(() => useModeStore());
+
+      // null은 boolean이 아니므로 기본값 사용
+      expect(result.current.isKidsMode).toBe(false);
+    });
+
+    it('localStorage.setItem이 여러 번 실패해도 상태는 정상적으로 업데이트되어야 한다', () => {
+      const setItemSpy = jest.spyOn(Storage.prototype, 'setItem');
+      setItemSpy.mockImplementation(() => {
+        throw new Error('QuotaExceededError');
+      });
+
+      const { result } = renderHook(() => useModeStore());
+
+      // 여러 번 상태 변경
+      act(() => {
+        result.current.setKidsMode(true);
+        result.current.toggleMode();
+        result.current.setKidsMode(false);
+        result.current.toggleMode();
+      });
+
+      // localStorage 저장은 실패했지만, 상태는 정상적으로 업데이트됨
+      expect(result.current.isKidsMode).toBe(true);
+
+      setItemSpy.mockRestore();
+    });
+
+    it('Store 초기화 후 즉시 상태 변경이 가능해야 한다', () => {
+      const { result } = renderHook(() => useModeStore());
+
+      // 초기화 직후 바로 상태 변경
+      act(() => {
+        result.current.setKidsMode(true);
+      });
+
+      expect(result.current.isKidsMode).toBe(true);
+
+      // 다시 초기화 후 바로 toggleMode
+      const { result: result2 } = renderHook(() => useModeStore());
+
+      act(() => {
+        result2.current.toggleMode();
+      });
+
+      // 이전 상태(true)를 토글하므로 false
+      expect(result2.current.isKidsMode).toBe(false);
+    });
+  });
 });
