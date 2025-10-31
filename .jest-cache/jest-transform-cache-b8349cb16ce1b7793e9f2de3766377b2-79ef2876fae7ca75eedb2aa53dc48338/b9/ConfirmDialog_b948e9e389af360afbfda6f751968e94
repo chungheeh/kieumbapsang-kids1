@@ -1,0 +1,119 @@
+2cedf02b138ea556db1418c1877eb8a5
+"use strict";
+var __assign = (this && this.__assign) || function () {
+    __assign = Object.assign || function(t) {
+        for (var s, i = 1, n = arguments.length; i < n; i++) {
+            s = arguments[i];
+            for (var p in s) if (Object.prototype.hasOwnProperty.call(s, p))
+                t[p] = s[p];
+        }
+        return t;
+    };
+    return __assign.apply(this, arguments);
+};
+var __createBinding = (this && this.__createBinding) || (Object.create ? (function(o, m, k, k2) {
+    if (k2 === undefined) k2 = k;
+    var desc = Object.getOwnPropertyDescriptor(m, k);
+    if (!desc || ("get" in desc ? !m.__esModule : desc.writable || desc.configurable)) {
+      desc = { enumerable: true, get: function() { return m[k]; } };
+    }
+    Object.defineProperty(o, k2, desc);
+}) : (function(o, m, k, k2) {
+    if (k2 === undefined) k2 = k;
+    o[k2] = m[k];
+}));
+var __setModuleDefault = (this && this.__setModuleDefault) || (Object.create ? (function(o, v) {
+    Object.defineProperty(o, "default", { enumerable: true, value: v });
+}) : function(o, v) {
+    o["default"] = v;
+});
+var __importStar = (this && this.__importStar) || function (mod) {
+    if (mod && mod.__esModule) return mod;
+    var result = {};
+    if (mod != null) for (var k in mod) if (k !== "default" && Object.prototype.hasOwnProperty.call(mod, k)) __createBinding(result, mod, k);
+    __setModuleDefault(result, mod);
+    return result;
+};
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.ConfirmDialog = void 0;
+var jsx_runtime_1 = require("react/jsx-runtime");
+/**
+ * TDD REFACTOR 단계: Confirmation Dialog 컴포넌트
+ *
+ * @radix-ui/react-dialog 기반 확인 다이얼로그
+ * 사용자 액션에 대한 확인을 요청하는 재사용 가능한 모달 다이얼로그입니다.
+ */
+var react_1 = __importStar(require("react"));
+var Dialog = __importStar(require("@radix-ui/react-dialog"));
+/** 기본 버튼 텍스트 상수 */
+var DEFAULT_BUTTON_TEXT = {
+    CONFIRM: '확인',
+    CANCEL: '취소',
+};
+/**
+ * Confirmation Dialog 컴포넌트
+ *
+ * 사용자의 중요한 액션에 대해 확인을 요청하는 모달 다이얼로그입니다.
+ * Radix UI Dialog를 기반으로 하여 접근성과 키보드 네비게이션을 지원합니다.
+ *
+ * **주요 기능:**
+ * - ESC 키로 다이얼로그 닫기 (취소 동작 실행)
+ * - 오버레이 클릭으로 닫기
+ * - 포커스 트랩 (다이얼로그 내부에 포커스 유지)
+ * - 포커스 복원 (닫힐 때 원래 요소로 포커스 복귀)
+ *
+ * **접근성:**
+ * - ARIA role="dialog" 지원
+ * - Dialog.Title과 Dialog.Description으로 스크린 리더 지원
+ * - 키보드 네비게이션 지원 (Tab, ESC)
+ *
+ * @param {ConfirmDialogProps} props - 컴포넌트 속성
+ * @returns {React.ReactElement} Confirmation Dialog UI
+ *
+ * @example
+ * ```tsx
+ * // 기본 사용
+ * <ConfirmDialog
+ *   open={isOpen}
+ *   onOpenChange={setIsOpen}
+ *   title="삭제 확인"
+ *   description="정말 삭제하시겠습니까?"
+ *   onConfirm={handleDelete}
+ *   onCancel={() => console.log('취소됨')}
+ * />
+ *
+ * // 커스텀 버튼 텍스트
+ * <ConfirmDialog
+ *   open={isOpen}
+ *   onOpenChange={setIsOpen}
+ *   title="모드 변경"
+ *   description="정말 모드를 변경하시겠습니까?"
+ *   onConfirm={handleConfirm}
+ *   onCancel={handleCancel}
+ *   confirmText="변경"
+ *   cancelText="유지"
+ * />
+ * ```
+ */
+var ConfirmDialog = function (_a) {
+    var open = _a.open, onOpenChange = _a.onOpenChange, title = _a.title, description = _a.description, onConfirm = _a.onConfirm, onCancel = _a.onCancel, _b = _a.confirmText, confirmText = _b === void 0 ? DEFAULT_BUTTON_TEXT.CONFIRM : _b, _c = _a.cancelText, cancelText = _c === void 0 ? DEFAULT_BUTTON_TEXT.CANCEL : _c;
+    /**
+     * 확인 버튼 클릭 핸들러
+     * 사용자 제공 onConfirm 콜백을 실행하고 다이얼로그를 닫습니다.
+     */
+    var handleConfirm = (0, react_1.useCallback)(function () {
+        onConfirm();
+        onOpenChange(false);
+    }, [onConfirm, onOpenChange]);
+    /**
+     * 취소 버튼 클릭 핸들러
+     * 사용자 제공 onCancel 콜백을 실행하고 다이얼로그를 닫습니다.
+     */
+    var handleCancel = (0, react_1.useCallback)(function () {
+        onCancel();
+        onOpenChange(false);
+    }, [onCancel, onOpenChange]);
+    return ((0, jsx_runtime_1.jsx)(Dialog.Root, __assign({ open: open, onOpenChange: onOpenChange }, { children: (0, jsx_runtime_1.jsxs)(Dialog.Portal, { children: [(0, jsx_runtime_1.jsx)(Dialog.Overlay, { className: "fixed inset-0 bg-black/50 z-40" }), (0, jsx_runtime_1.jsxs)(Dialog.Content, __assign({ className: "fixed top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 bg-white rounded-2xl p-6 shadow-lg z-50 max-w-md w-full mx-4", onEscapeKeyDown: handleCancel }, { children: [(0, jsx_runtime_1.jsx)(Dialog.Title, __assign({ className: "text-xl font-semibold mb-3" }, { children: title })), (0, jsx_runtime_1.jsx)(Dialog.Description, __assign({ className: "text-gray-600 mb-6" }, { children: description })), (0, jsx_runtime_1.jsxs)("div", __assign({ className: "flex gap-3 justify-end" }, { children: [(0, jsx_runtime_1.jsx)("button", __assign({ type: "button", onClick: handleCancel, className: "px-5 py-2 rounded-xl bg-gray-100 hover:bg-gray-200 text-gray-700 font-medium transition-colors" }, { children: cancelText })), (0, jsx_runtime_1.jsx)("button", __assign({ type: "button", onClick: handleConfirm, className: "px-5 py-2 rounded-xl bg-primary hover:bg-primary/90 text-white font-medium transition-colors" }, { children: confirmText }))] }))] }))] }) })));
+};
+exports.ConfirmDialog = ConfirmDialog;
+//# sourceMappingURL=data:application/json;charset=utf-8;base64,eyJmaWxlIjoiL1VzZXJzL2NodW5naGVlaGFuL0Rvd25sb2Fkcy95b29uc2Vvbi1tYWluL3NyYy9jb21wb25lbnRzL3VpL0NvbmZpcm1EaWFsb2cudHN4IiwibWFwcGluZ3MiOiI7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7O0FBQUE7Ozs7O0dBS0c7QUFFSCw2Q0FBMkM7QUFDM0MsNkRBQWlEO0FBRWpELG1CQUFtQjtBQUNuQixJQUFNLG1CQUFtQixHQUFHO0lBQzFCLE9BQU8sRUFBRSxJQUFJO0lBQ2IsTUFBTSxFQUFFLElBQUk7Q0FDSixDQUFDO0FBb0RYOzs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7OztHQTRDRztBQUNJLElBQU0sYUFBYSxHQUFpQyxVQUFDLEVBUzNEO1FBUkMsSUFBSSxVQUFBLEVBQ0osWUFBWSxrQkFBQSxFQUNaLEtBQUssV0FBQSxFQUNMLFdBQVcsaUJBQUEsRUFDWCxTQUFTLGVBQUEsRUFDVCxRQUFRLGNBQUEsRUFDUixtQkFBeUMsRUFBekMsV0FBVyxtQkFBRyxtQkFBbUIsQ0FBQyxPQUFPLEtBQUEsRUFDekMsa0JBQXVDLEVBQXZDLFVBQVUsbUJBQUcsbUJBQW1CLENBQUMsTUFBTSxLQUFBO0lBRXZDOzs7T0FHRztJQUNILElBQU0sYUFBYSxHQUFHLElBQUEsbUJBQVcsRUFBQztRQUNoQyxTQUFTLEVBQUUsQ0FBQztRQUNaLFlBQVksQ0FBQyxLQUFLLENBQUMsQ0FBQztJQUN0QixDQUFDLEVBQUUsQ0FBQyxTQUFTLEVBQUUsWUFBWSxDQUFDLENBQUMsQ0FBQztJQUU5Qjs7O09BR0c7SUFDSCxJQUFNLFlBQVksR0FBRyxJQUFBLG1CQUFXLEVBQUM7UUFDL0IsUUFBUSxFQUFFLENBQUM7UUFDWCxZQUFZLENBQUMsS0FBSyxDQUFDLENBQUM7SUFDdEIsQ0FBQyxFQUFFLENBQUMsUUFBUSxFQUFFLFlBQVksQ0FBQyxDQUFDLENBQUM7SUFFN0IsT0FBTyxDQUNMLHVCQUFDLE1BQU0sQ0FBQyxJQUFJLGFBQUMsSUFBSSxFQUFFLElBQUksRUFBRSxZQUFZLEVBQUUsWUFBWSxnQkFDakQsd0JBQUMsTUFBTSxDQUFDLE1BQU0sZUFDWix1QkFBQyxNQUFNLENBQUMsT0FBTyxJQUFDLFNBQVMsRUFBQyxnQ0FBZ0MsR0FBRyxFQUM3RCx3QkFBQyxNQUFNLENBQUMsT0FBTyxhQUNiLFNBQVMsRUFBQyxpSUFBaUksRUFDM0ksZUFBZSxFQUFFLFlBQVksaUJBRTdCLHVCQUFDLE1BQU0sQ0FBQyxLQUFLLGFBQUMsU0FBUyxFQUFDLDRCQUE0QixnQkFDakQsS0FBSyxJQUNPLEVBQ2YsdUJBQUMsTUFBTSxDQUFDLFdBQVcsYUFBQyxTQUFTLEVBQUMsb0JBQW9CLGdCQUMvQyxXQUFXLElBQ08sRUFFckIsMENBQUssU0FBUyxFQUFDLHdCQUF3QixpQkFDckMsNENBQ0UsSUFBSSxFQUFDLFFBQVEsRUFDYixPQUFPLEVBQUUsWUFBWSxFQUNyQixTQUFTLEVBQUMsZ0dBQWdHLGdCQUV6RyxVQUFVLElBQ0osRUFDVCw0Q0FDRSxJQUFJLEVBQUMsUUFBUSxFQUNiLE9BQU8sRUFBRSxhQUFhLEVBQ3RCLFNBQVMsRUFBQyw4RkFBOEYsZ0JBRXZHLFdBQVcsSUFDTCxLQUNMLEtBQ1MsSUFDSCxJQUNKLENBQ2YsQ0FBQztBQUNKLENBQUMsQ0FBQztBQS9EVyxRQUFBLGFBQWEsaUJBK0R4QiIsIm5hbWVzIjpbXSwic291cmNlcyI6WyIvVXNlcnMvY2h1bmdoZWVoYW4vRG93bmxvYWRzL3lvb25zZW9uLW1haW4vc3JjL2NvbXBvbmVudHMvdWkvQ29uZmlybURpYWxvZy50c3giXSwic291cmNlc0NvbnRlbnQiOlsiLyoqXHJcbiAqIFRERCBSRUZBQ1RPUiDri6jqs4Q6IENvbmZpcm1hdGlvbiBEaWFsb2cg7Lu07Y+s64SM7Yq4XHJcbiAqXHJcbiAqIEByYWRpeC11aS9yZWFjdC1kaWFsb2cg6riw67CYIO2ZleyduCDri6TsnbTslrzroZzqt7hcclxuICog7IKs7Jqp7J6QIOyVoeyFmOyXkCDrjIDtlZwg7ZmV7J247J2EIOyalOyyre2VmOuKlCDsnqzsgqzsmqkg6rCA64ql7ZWcIOuqqOuLrCDri6TsnbTslrzroZzqt7jsnoXri4jri6QuXHJcbiAqL1xyXG5cclxuaW1wb3J0IFJlYWN0LCB7IHVzZUNhbGxiYWNrIH0gZnJvbSAncmVhY3QnO1xyXG5pbXBvcnQgKiBhcyBEaWFsb2cgZnJvbSAnQHJhZGl4LXVpL3JlYWN0LWRpYWxvZyc7XHJcblxyXG4vKiog6riw67O4IOuyhO2KvCDthY3siqTtirgg7IOB7IiYICovXHJcbmNvbnN0IERFRkFVTFRfQlVUVE9OX1RFWFQgPSB7XHJcbiAgQ09ORklSTTogJ+2ZleyduCcsXHJcbiAgQ0FOQ0VMOiAn7Leo7IaMJyxcclxufSBhcyBjb25zdDtcclxuXHJcbi8qKlxyXG4gKiBDb25maXJtRGlhbG9nIOy7tO2PrOuEjO2KuOydmCBQcm9wcyDsnbjthLDtjpjsnbTsiqRcclxuICovXHJcbmV4cG9ydCBpbnRlcmZhY2UgQ29uZmlybURpYWxvZ1Byb3BzIHtcclxuICAvKipcclxuICAgKiDri6TsnbTslrzroZzqt7gg7Je066a8IOyDge2DnFxyXG4gICAqL1xyXG4gIG9wZW46IGJvb2xlYW47XHJcblxyXG4gIC8qKlxyXG4gICAqIOyXtOumvCDsg4Htg5wg67OA6rK9IO2VuOuTpOufrFxyXG4gICAqIEBwYXJhbSB7Ym9vbGVhbn0gb3BlbiAtIOyDiOuhnOyatCDsl7Trprwg7IOB7YOcXHJcbiAgICovXHJcbiAgb25PcGVuQ2hhbmdlOiAob3BlbjogYm9vbGVhbikgPT4gdm9pZDtcclxuXHJcbiAgLyoqXHJcbiAgICog64uk7J207Ja866Gc6re4IOygnOuqqVxyXG4gICAqL1xyXG4gIHRpdGxlOiBzdHJpbmc7XHJcblxyXG4gIC8qKlxyXG4gICAqIOuLpOydtOyWvOuhnOq3uCDshKTrqoUg7YWN7Iqk7Yq4XHJcbiAgICovXHJcbiAgZGVzY3JpcHRpb246IHN0cmluZztcclxuXHJcbiAgLyoqXHJcbiAgICog7ZmV7J24IOuyhO2KvCDtgbTrpq0g7ZW465Ok65+sXHJcbiAgICog64uk7J207Ja866Gc6re464qUIOyekOuPmeycvOuhnCDri6vtnpnri4jri6QuXHJcbiAgICovXHJcbiAgb25Db25maXJtOiAoKSA9PiB2b2lkO1xyXG5cclxuICAvKipcclxuICAgKiDst6jshowg67KE7Yq8IO2BtOumrSDtlbjrk6Trn6xcclxuICAgKiDri6TsnbTslrzroZzqt7jripQg7J6Q64+Z7Jy866GcIOuLq+2emeuLiOuLpC5cclxuICAgKi9cclxuICBvbkNhbmNlbDogKCkgPT4gdm9pZDtcclxuXHJcbiAgLyoqXHJcbiAgICog7ZmV7J24IOuyhO2KvCDthY3siqTtirggKOyEoO2DneyggSlcclxuICAgKiBAZGVmYXVsdCBcIu2ZleyduFwiXHJcbiAgICovXHJcbiAgY29uZmlybVRleHQ/OiBzdHJpbmc7XHJcblxyXG4gIC8qKlxyXG4gICAqIOy3qOyGjCDrsoTtirwg7YWN7Iqk7Yq4ICjshKDtg53soIEpXHJcbiAgICogQGRlZmF1bHQgXCLst6jshoxcIlxyXG4gICAqL1xyXG4gIGNhbmNlbFRleHQ/OiBzdHJpbmc7XHJcbn1cclxuXHJcbi8qKlxyXG4gKiBDb25maXJtYXRpb24gRGlhbG9nIOy7tO2PrOuEjO2KuFxyXG4gKlxyXG4gKiDsgqzsmqnsnpDsnZgg7KSR7JqU7ZWcIOyVoeyFmOyXkCDrjIDtlbQg7ZmV7J247J2EIOyalOyyre2VmOuKlCDrqqjri6wg64uk7J207Ja866Gc6re47J6F64uI64ukLlxyXG4gKiBSYWRpeCBVSSBEaWFsb2frpbwg6riw67CY7Jy866GcIO2VmOyXrCDsoJHqt7zshLHqs7wg7YKk67O065OcIOuEpOu5hOqyjOydtOyFmOydhCDsp4Dsm5Dtlanri4jri6QuXHJcbiAqXHJcbiAqICoq7KO87JqUIOq4sOuKpToqKlxyXG4gKiAtIEVTQyDtgqTroZwg64uk7J207Ja866Gc6re4IOuLq+q4sCAo7Leo7IaMIOuPmeyekSDsi6TtlokpXHJcbiAqIC0g7Jik67KE66CI7J20IO2BtOumreycvOuhnCDri6vquLBcclxuICogLSDtj6zsu6TsiqQg7Yq4656pICjri6TsnbTslrzroZzqt7gg64K067aA7JeQIO2PrOy7pOyKpCDsnKDsp4ApXHJcbiAqIC0g7Y+s7Luk7IqkIOuzteybkCAo64ur7Z6QIOuVjCDsm5Drnpgg7JqU7IaM66GcIO2PrOy7pOyKpCDrs7Xqt4ApXHJcbiAqXHJcbiAqICoq7KCR6re87ISxOioqXHJcbiAqIC0gQVJJQSByb2xlPVwiZGlhbG9nXCIg7KeA7JuQXHJcbiAqIC0gRGlhbG9nLlRpdGxl6rO8IERpYWxvZy5EZXNjcmlwdGlvbuycvOuhnCDsiqTtgazrprAg66as642UIOyngOybkFxyXG4gKiAtIO2CpOuztOuTnCDrhKTruYTqsozsnbTshZgg7KeA7JuQIChUYWIsIEVTQylcclxuICpcclxuICogQHBhcmFtIHtDb25maXJtRGlhbG9nUHJvcHN9IHByb3BzIC0g7Lu07Y+s64SM7Yq4IOyGjeyEsVxyXG4gKiBAcmV0dXJucyB7UmVhY3QuUmVhY3RFbGVtZW50fSBDb25maXJtYXRpb24gRGlhbG9nIFVJXHJcbiAqXHJcbiAqIEBleGFtcGxlXHJcbiAqIGBgYHRzeFxyXG4gKiAvLyDquLDrs7gg7IKs7JqpXHJcbiAqIDxDb25maXJtRGlhbG9nXHJcbiAqICAgb3Blbj17aXNPcGVufVxyXG4gKiAgIG9uT3BlbkNoYW5nZT17c2V0SXNPcGVufVxyXG4gKiAgIHRpdGxlPVwi7IKt7KCcIO2ZleyduFwiXHJcbiAqICAgZGVzY3JpcHRpb249XCLsoJXrp5Ag7IKt7KCc7ZWY7Iuc6rKg7Iq164uI6rmMP1wiXHJcbiAqICAgb25Db25maXJtPXtoYW5kbGVEZWxldGV9XHJcbiAqICAgb25DYW5jZWw9eygpID0+IGNvbnNvbGUubG9nKCfst6jshozrkKgnKX1cclxuICogLz5cclxuICpcclxuICogLy8g7Luk7Iqk7YWAIOuyhO2KvCDthY3siqTtirhcclxuICogPENvbmZpcm1EaWFsb2dcclxuICogICBvcGVuPXtpc09wZW59XHJcbiAqICAgb25PcGVuQ2hhbmdlPXtzZXRJc09wZW59XHJcbiAqICAgdGl0bGU9XCLrqqjrk5wg67OA6rK9XCJcclxuICogICBkZXNjcmlwdGlvbj1cIuygleunkCDrqqjrk5zrpbwg67OA6rK97ZWY7Iuc6rKg7Iq164uI6rmMP1wiXHJcbiAqICAgb25Db25maXJtPXtoYW5kbGVDb25maXJtfVxyXG4gKiAgIG9uQ2FuY2VsPXtoYW5kbGVDYW5jZWx9XHJcbiAqICAgY29uZmlybVRleHQ9XCLrs4Dqsr1cIlxyXG4gKiAgIGNhbmNlbFRleHQ9XCLsnKDsp4BcIlxyXG4gKiAvPlxyXG4gKiBgYGBcclxuICovXHJcbmV4cG9ydCBjb25zdCBDb25maXJtRGlhbG9nOiBSZWFjdC5GQzxDb25maXJtRGlhbG9nUHJvcHM+ID0gKHtcclxuICBvcGVuLFxyXG4gIG9uT3BlbkNoYW5nZSxcclxuICB0aXRsZSxcclxuICBkZXNjcmlwdGlvbixcclxuICBvbkNvbmZpcm0sXHJcbiAgb25DYW5jZWwsXHJcbiAgY29uZmlybVRleHQgPSBERUZBVUxUX0JVVFRPTl9URVhULkNPTkZJUk0sXHJcbiAgY2FuY2VsVGV4dCA9IERFRkFVTFRfQlVUVE9OX1RFWFQuQ0FOQ0VMLFxyXG59KSA9PiB7XHJcbiAgLyoqXHJcbiAgICog7ZmV7J24IOuyhO2KvCDtgbTrpq0g7ZW465Ok65+sXHJcbiAgICog7IKs7Jqp7J6QIOygnOqztSBvbkNvbmZpcm0g7L2c67Cx7J2EIOyLpO2Wie2VmOqzoCDri6TsnbTslrzroZzqt7jrpbwg64ur7Iq164uI64ukLlxyXG4gICAqL1xyXG4gIGNvbnN0IGhhbmRsZUNvbmZpcm0gPSB1c2VDYWxsYmFjaygoKSA9PiB7XHJcbiAgICBvbkNvbmZpcm0oKTtcclxuICAgIG9uT3BlbkNoYW5nZShmYWxzZSk7XHJcbiAgfSwgW29uQ29uZmlybSwgb25PcGVuQ2hhbmdlXSk7XHJcblxyXG4gIC8qKlxyXG4gICAqIOy3qOyGjCDrsoTtirwg7YG066atIO2VuOuTpOufrFxyXG4gICAqIOyCrOyaqeyekCDsoJzqs7Ugb25DYW5jZWwg7L2c67Cx7J2EIOyLpO2Wie2VmOqzoCDri6TsnbTslrzroZzqt7jrpbwg64ur7Iq164uI64ukLlxyXG4gICAqL1xyXG4gIGNvbnN0IGhhbmRsZUNhbmNlbCA9IHVzZUNhbGxiYWNrKCgpID0+IHtcclxuICAgIG9uQ2FuY2VsKCk7XHJcbiAgICBvbk9wZW5DaGFuZ2UoZmFsc2UpO1xyXG4gIH0sIFtvbkNhbmNlbCwgb25PcGVuQ2hhbmdlXSk7XHJcblxyXG4gIHJldHVybiAoXHJcbiAgICA8RGlhbG9nLlJvb3Qgb3Blbj17b3Blbn0gb25PcGVuQ2hhbmdlPXtvbk9wZW5DaGFuZ2V9PlxyXG4gICAgICA8RGlhbG9nLlBvcnRhbD5cclxuICAgICAgICA8RGlhbG9nLk92ZXJsYXkgY2xhc3NOYW1lPVwiZml4ZWQgaW5zZXQtMCBiZy1ibGFjay81MCB6LTQwXCIgLz5cclxuICAgICAgICA8RGlhbG9nLkNvbnRlbnRcclxuICAgICAgICAgIGNsYXNzTmFtZT1cImZpeGVkIHRvcC0xLzIgbGVmdC0xLzIgdHJhbnNmb3JtIC10cmFuc2xhdGUteC0xLzIgLXRyYW5zbGF0ZS15LTEvMiBiZy13aGl0ZSByb3VuZGVkLTJ4bCBwLTYgc2hhZG93LWxnIHotNTAgbWF4LXctbWQgdy1mdWxsIG14LTRcIlxyXG4gICAgICAgICAgb25Fc2NhcGVLZXlEb3duPXtoYW5kbGVDYW5jZWx9XHJcbiAgICAgICAgPlxyXG4gICAgICAgICAgPERpYWxvZy5UaXRsZSBjbGFzc05hbWU9XCJ0ZXh0LXhsIGZvbnQtc2VtaWJvbGQgbWItM1wiPlxyXG4gICAgICAgICAgICB7dGl0bGV9XHJcbiAgICAgICAgICA8L0RpYWxvZy5UaXRsZT5cclxuICAgICAgICAgIDxEaWFsb2cuRGVzY3JpcHRpb24gY2xhc3NOYW1lPVwidGV4dC1ncmF5LTYwMCBtYi02XCI+XHJcbiAgICAgICAgICAgIHtkZXNjcmlwdGlvbn1cclxuICAgICAgICAgIDwvRGlhbG9nLkRlc2NyaXB0aW9uPlxyXG5cclxuICAgICAgICAgIDxkaXYgY2xhc3NOYW1lPVwiZmxleCBnYXAtMyBqdXN0aWZ5LWVuZFwiPlxyXG4gICAgICAgICAgICA8YnV0dG9uXHJcbiAgICAgICAgICAgICAgdHlwZT1cImJ1dHRvblwiXHJcbiAgICAgICAgICAgICAgb25DbGljaz17aGFuZGxlQ2FuY2VsfVxyXG4gICAgICAgICAgICAgIGNsYXNzTmFtZT1cInB4LTUgcHktMiByb3VuZGVkLXhsIGJnLWdyYXktMTAwIGhvdmVyOmJnLWdyYXktMjAwIHRleHQtZ3JheS03MDAgZm9udC1tZWRpdW0gdHJhbnNpdGlvbi1jb2xvcnNcIlxyXG4gICAgICAgICAgICA+XHJcbiAgICAgICAgICAgICAge2NhbmNlbFRleHR9XHJcbiAgICAgICAgICAgIDwvYnV0dG9uPlxyXG4gICAgICAgICAgICA8YnV0dG9uXHJcbiAgICAgICAgICAgICAgdHlwZT1cImJ1dHRvblwiXHJcbiAgICAgICAgICAgICAgb25DbGljaz17aGFuZGxlQ29uZmlybX1cclxuICAgICAgICAgICAgICBjbGFzc05hbWU9XCJweC01IHB5LTIgcm91bmRlZC14bCBiZy1wcmltYXJ5IGhvdmVyOmJnLXByaW1hcnkvOTAgdGV4dC13aGl0ZSBmb250LW1lZGl1bSB0cmFuc2l0aW9uLWNvbG9yc1wiXHJcbiAgICAgICAgICAgID5cclxuICAgICAgICAgICAgICB7Y29uZmlybVRleHR9XHJcbiAgICAgICAgICAgIDwvYnV0dG9uPlxyXG4gICAgICAgICAgPC9kaXY+XHJcbiAgICAgICAgPC9EaWFsb2cuQ29udGVudD5cclxuICAgICAgPC9EaWFsb2cuUG9ydGFsPlxyXG4gICAgPC9EaWFsb2cuUm9vdD5cclxuICApO1xyXG59O1xyXG4iXSwidmVyc2lvbiI6M30=
