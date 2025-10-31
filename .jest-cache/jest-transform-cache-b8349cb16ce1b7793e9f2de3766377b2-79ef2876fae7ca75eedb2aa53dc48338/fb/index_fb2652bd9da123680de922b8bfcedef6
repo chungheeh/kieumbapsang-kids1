@@ -1,0 +1,69 @@
+fd5e7f94d61990431a72791d856ca85d
+"use strict";
+"use client";
+
+var __create = Object.create;
+var __defProp = Object.defineProperty;
+var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
+var __getOwnPropNames = Object.getOwnPropertyNames;
+var __getProtoOf = Object.getPrototypeOf;
+var __hasOwnProp = Object.prototype.hasOwnProperty;
+var __export = (target, all) => {
+  for (var name in all) __defProp(target, name, {
+    get: all[name],
+    enumerable: true
+  });
+};
+var __copyProps = (to, from, except, desc) => {
+  if (from && typeof from === "object" || typeof from === "function") {
+    for (let key of __getOwnPropNames(from)) if (!__hasOwnProp.call(to, key) && key !== except) __defProp(to, key, {
+      get: () => from[key],
+      enumerable: !(desc = __getOwnPropDesc(from, key)) || desc.enumerable
+    });
+  }
+  return to;
+};
+var __toESM = (mod, isNodeMode, target) => (target = mod != null ? __create(__getProtoOf(mod)) : {}, __copyProps(
+// If the importer is in node compatibility mode or this is not an ESM
+// file that has been converted to a CommonJS file using a Babel-
+// compatible transform (i.e. "__esModule" has not been set), then set
+// "default" to the CommonJS "module.exports" for node compatibility.
+isNodeMode || !mod || !mod.__esModule ? __defProp(target, "default", {
+  value: mod,
+  enumerable: true
+}) : target, mod));
+var __toCommonJS = mod => __copyProps(__defProp({}, "__esModule", {
+  value: true
+}), mod);
+
+// src/index.ts
+var index_exports = {};
+__export(index_exports, {
+  Portal: () => Portal,
+  Root: () => Root
+});
+module.exports = __toCommonJS(index_exports);
+
+// src/portal.tsx
+var React = __toESM(require("react"));
+var import_react_dom = __toESM(require("react-dom"));
+var import_react_primitive = require("@radix-ui/react-primitive");
+var import_react_use_layout_effect = require("@radix-ui/react-use-layout-effect");
+var import_jsx_runtime = require("react/jsx-runtime");
+var PORTAL_NAME = "Portal";
+var Portal = React.forwardRef((props, forwardedRef) => {
+  const {
+    container: containerProp,
+    ...portalProps
+  } = props;
+  const [mounted, setMounted] = React.useState(false);
+  (0, import_react_use_layout_effect.useLayoutEffect)(() => setMounted(true), []);
+  const container = containerProp || mounted && globalThis?.document?.body;
+  return container ? import_react_dom.default.createPortal(/* @__PURE__ */(0, import_jsx_runtime.jsx)(import_react_primitive.Primitive.div, {
+    ...portalProps,
+    ref: forwardedRef
+  }), container) : null;
+});
+Portal.displayName = PORTAL_NAME;
+var Root = Portal;
+//# sourceMappingURL=data:application/json;charset=utf-8;base64,eyJ2ZXJzaW9uIjozLCJuYW1lcyI6WyJpbmRleF9leHBvcnRzIiwiX19leHBvcnQiLCJQb3J0YWwiLCJSb290IiwibW9kdWxlIiwiZXhwb3J0cyIsIl9fdG9Db21tb25KUyIsIlJlYWN0IiwiX190b0VTTSIsInJlcXVpcmUiLCJpbXBvcnRfcmVhY3RfZG9tIiwiaW1wb3J0X3JlYWN0X3ByaW1pdGl2ZSIsImltcG9ydF9yZWFjdF91c2VfbGF5b3V0X2VmZmVjdCIsImltcG9ydF9qc3hfcnVudGltZSIsIlBPUlRBTF9OQU1FIiwiZm9yd2FyZFJlZiIsInByb3BzIiwiZm9yd2FyZGVkUmVmIiwiY29udGFpbmVyIiwiY29udGFpbmVyUHJvcCIsInBvcnRhbFByb3BzIiwibW91bnRlZCIsInNldE1vdW50ZWQiLCJ1c2VTdGF0ZSIsInVzZUxheW91dEVmZmVjdCIsImdsb2JhbFRoaXMiLCJkb2N1bWVudCIsImJvZHkiLCJkZWZhdWx0IiwiY3JlYXRlUG9ydGFsIiwianN4IiwiUHJpbWl0aXZlIiwiZGl2IiwicmVmIiwiZGlzcGxheU5hbWUiXSwic291cmNlcyI6WyIuLi9zcmMvaW5kZXgudHMiLCIuLi9zcmMvcG9ydGFsLnRzeCJdLCJzb3VyY2VzQ29udGVudCI6WyIndXNlIGNsaWVudCc7XG5leHBvcnQge1xuICBQb3J0YWwsXG4gIC8vXG4gIFJvb3QsXG59IGZyb20gJy4vcG9ydGFsJztcbmV4cG9ydCB0eXBlIHsgUG9ydGFsUHJvcHMgfSBmcm9tICcuL3BvcnRhbCc7XG4iLCJpbXBvcnQgKiBhcyBSZWFjdCBmcm9tICdyZWFjdCc7XG5pbXBvcnQgUmVhY3RET00gZnJvbSAncmVhY3QtZG9tJztcbmltcG9ydCB7IFByaW1pdGl2ZSB9IGZyb20gJ0ByYWRpeC11aS9yZWFjdC1wcmltaXRpdmUnO1xuaW1wb3J0IHsgdXNlTGF5b3V0RWZmZWN0IH0gZnJvbSAnQHJhZGl4LXVpL3JlYWN0LXVzZS1sYXlvdXQtZWZmZWN0JztcblxuLyogLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLVxuICogUG9ydGFsXG4gKiAtLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLSovXG5cbmNvbnN0IFBPUlRBTF9OQU1FID0gJ1BvcnRhbCc7XG5cbnR5cGUgUG9ydGFsRWxlbWVudCA9IFJlYWN0LkNvbXBvbmVudFJlZjx0eXBlb2YgUHJpbWl0aXZlLmRpdj47XG50eXBlIFByaW1pdGl2ZURpdlByb3BzID0gUmVhY3QuQ29tcG9uZW50UHJvcHNXaXRob3V0UmVmPHR5cGVvZiBQcmltaXRpdmUuZGl2PjtcbmludGVyZmFjZSBQb3J0YWxQcm9wcyBleHRlbmRzIFByaW1pdGl2ZURpdlByb3BzIHtcbiAgLyoqXG4gICAqIEFuIG9wdGlvbmFsIGNvbnRhaW5lciB3aGVyZSB0aGUgcG9ydGFsZWQgY29udGVudCBzaG91bGQgYmUgYXBwZW5kZWQuXG4gICAqL1xuICBjb250YWluZXI/OiBFbGVtZW50IHwgRG9jdW1lbnRGcmFnbWVudCB8IG51bGw7XG59XG5cbmNvbnN0IFBvcnRhbCA9IFJlYWN0LmZvcndhcmRSZWY8UG9ydGFsRWxlbWVudCwgUG9ydGFsUHJvcHM+KChwcm9wcywgZm9yd2FyZGVkUmVmKSA9PiB7XG4gIGNvbnN0IHsgY29udGFpbmVyOiBjb250YWluZXJQcm9wLCAuLi5wb3J0YWxQcm9wcyB9ID0gcHJvcHM7XG4gIGNvbnN0IFttb3VudGVkLCBzZXRNb3VudGVkXSA9IFJlYWN0LnVzZVN0YXRlKGZhbHNlKTtcbiAgdXNlTGF5b3V0RWZmZWN0KCgpID0+IHNldE1vdW50ZWQodHJ1ZSksIFtdKTtcbiAgY29uc3QgY29udGFpbmVyID0gY29udGFpbmVyUHJvcCB8fCAobW91bnRlZCAmJiBnbG9iYWxUaGlzPy5kb2N1bWVudD8uYm9keSk7XG4gIHJldHVybiBjb250YWluZXJcbiAgICA/IFJlYWN0RE9NLmNyZWF0ZVBvcnRhbCg8UHJpbWl0aXZlLmRpdiB7Li4ucG9ydGFsUHJvcHN9IHJlZj17Zm9yd2FyZGVkUmVmfSAvPiwgY29udGFpbmVyKVxuICAgIDogbnVsbDtcbn0pO1xuXG5Qb3J0YWwuZGlzcGxheU5hbWUgPSBQT1JUQUxfTkFNRTtcblxuLyogLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0qL1xuXG5jb25zdCBSb290ID0gUG9ydGFsO1xuXG5leHBvcnQge1xuICBQb3J0YWwsXG4gIC8vXG4gIFJvb3QsXG59O1xuZXhwb3J0IHR5cGUgeyBQb3J0YWxQcm9wcyB9O1xuIl0sIm1hcHBpbmdzIjoiOzs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7OztBQUFBLElBQUFBLGFBQUE7QUFBQUMsUUFBQSxDQUFBRCxhQUFBO0VBQUFFLE1BQUEsRUFBQUEsQ0FBQSxLQUFBQSxNQUFBO0VBQUFDLElBQUEsRUFBQUEsQ0FBQSxLQUFBQTtBQUFBO0FBQUFDLE1BQUEsQ0FBQUMsT0FBQSxHQUFBQyxZQUFBLENBQUFOLGFBQUE7OztBQ0FBLElBQUFPLEtBQUEsR0FBdUJDLE9BQUEsQ0FBQUMsT0FBQTtBQUN2QixJQUFBQyxnQkFBQSxHQUFxQkYsT0FBQSxDQUFBQyxPQUFBO0FBQ3JCLElBQUFFLHNCQUFBLEdBQTBCRixPQUFBO0FBQzFCLElBQUFHLDhCQUFBLEdBQWdDSCxPQUFBO0FBdUJKLElBQUFJLGtCQUFBLEdBQUFKLE9BQUE7QUFqQjVCLElBQU1LLFdBQUEsR0FBYztBQVdwQixJQUFNWixNQUFBLEdBQWVLLEtBQUEsQ0FBQVEsVUFBQSxDQUF1QyxDQUFDQyxLQUFBLEVBQU9DLFlBQUEsS0FBaUI7RUFDbkYsTUFBTTtJQUFFQyxTQUFBLEVBQVdDLGFBQUE7SUFBZSxHQUFHQztFQUFZLElBQUlKLEtBQUE7RUFDckQsTUFBTSxDQUFDSyxPQUFBLEVBQVNDLFVBQVUsSUFBVWYsS0FBQSxDQUFBZ0IsUUFBQSxDQUFTLEtBQUs7RUFDbEQsSUFBQVgsOEJBQUEsQ0FBQVksZUFBQSxFQUFnQixNQUFNRixVQUFBLENBQVcsSUFBSSxHQUFHLEVBQUU7RUFDMUMsTUFBTUosU0FBQSxHQUFZQyxhQUFBLElBQWtCRSxPQUFBLElBQVdJLFVBQUEsRUFBWUMsUUFBQSxFQUFVQyxJQUFBO0VBQ3JFLE9BQU9ULFNBQUEsR0FDSFIsZ0JBQUEsQ0FBQWtCLE9BQUEsQ0FBU0MsWUFBQSxDQUFhLG1CQUFBaEIsa0JBQUEsQ0FBQWlCLEdBQUEsRUFBQ25CLHNCQUFBLENBQUFvQixTQUFBLENBQVVDLEdBQUEsRUFBVjtJQUFlLEdBQUdaLFdBQUE7SUFBYWEsR0FBQSxFQUFLaEI7RUFBQSxDQUFjLEdBQUlDLFNBQVMsSUFDdEY7QUFDTixDQUFDO0FBRURoQixNQUFBLENBQU9nQyxXQUFBLEdBQWNwQixXQUFBO0FBSXJCLElBQU1YLElBQUEsR0FBT0QsTUFBQSIsImlnbm9yZUxpc3QiOltdfQ==
