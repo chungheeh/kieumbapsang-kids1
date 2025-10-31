@@ -13,6 +13,7 @@ export { AchievementSection } from './AchievementSection';
 export { MealRecords } from './MealRecords';
 export { AddMealButton } from './AddMealButton';
 export { GrowthCharts } from './GrowthCharts';
+export { HealthTipSection } from './HealthTipSection';
 
 // UI Components
 export { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter } from './ui/card';
