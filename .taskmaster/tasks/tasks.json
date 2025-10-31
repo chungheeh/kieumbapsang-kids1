@@ -248,7 +248,7 @@
           5,
           1
         ],
-        "status": "pending",
+        "status": "done",
         "subtasks": []
       },
       {
@@ -596,7 +596,7 @@
     ],
     "metadata": {
       "created": "2025-10-31T15:55:24.820Z",
-      "updated": "2025-10-31T17:36:53.416Z",
+      "updated": "2025-10-31T17:49:45.174Z",
       "description": "Tasks for master context"
     }
   }
