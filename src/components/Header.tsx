@@ -1,8 +1,13 @@
 /**
- * TDD GREEN 단계: Header 컴포넌트
+ * TDD REFACTOR 단계: Header 컴포넌트
  *
  * 애플리케이션 상단 헤더 컴포넌트
  * 로고, 모드 전환 아이콘, 캘린더, 설정 버튼을 포함합니다.
+ *
+ * 개선 사항:
+ * - 애니메이션 및 hover 효과 추가
+ * - 상수 추출로 유지보수성 향상
+ * - 접근성 강화
  */
 
 import React, { useState, useCallback, useMemo } from 'react';
@@ -11,10 +16,32 @@ import { Sparkles, LayoutGrid } from 'lucide-react';
 import { useModeStore } from '@/stores/useModeStore';
 import { ConfirmDialog } from './ui/ConfirmDialog';
 
+/** 모드 이름 상수 */
+const MODE_NAMES = {
+  KIDS: 'Kids Mode',
+  DEFAULT: '기본 모드',
+} as const;
+
+/** 다이얼로그 텍스트 상수 */
+const DIALOG_TEXT = {
+  TITLE: '모드 변경',
+  CONFIRM: '변경',
+  CANCEL: '취소',
+} as const;
+
+/** UI 텍스트 상수 */
+const UI_TEXT = {
+  LOGO: '키움밥상',
+  MODE_SWITCH_ARIA: '모드 전환',
+  CALENDAR_ARIA: '캘린더',
+  SETTINGS_ARIA: '설정',
+} as const;
+
 /** 헤더 Props 인터페이스 */
 export interface HeaderProps {
   /**
    * 추가 CSS 클래스명
+   * @example "shadow-lg"
    */
   className?: string;
 }
@@ -77,12 +104,12 @@ export const Header: React.FC<HeaderProps> = ({ className }) => {
   /**
    * 현재 모드 이름
    */
-  const currentModeName = isKidsMode ? 'Kids Mode' : '기본 모드';
+  const currentModeName = isKidsMode ? MODE_NAMES.KIDS : MODE_NAMES.DEFAULT;
 
   /**
    * 전환할 모드 이름
    */
-  const targetModeName = isKidsMode ? '기본 모드' : 'Kids Mode';
+  const targetModeName = isKidsMode ? MODE_NAMES.DEFAULT : MODE_NAMES.KIDS;
 
   /**
    * 다이얼로그 설명 텍스트
@@ -99,12 +126,12 @@ export const Header: React.FC<HeaderProps> = ({ className }) => {
     >
       <div className="px-4 py-3 flex items-center justify-between max-w-lg mx-auto">
         {/* 로고 */}
-        <span className="text-lg font-bold text-neutral-900">키움밥상</span>
+        <span className="text-lg font-bold text-neutral-900">{UI_TEXT.LOGO}</span>
 
         {/* 오른쪽 버튼 그룹 */}
         <div className="flex items-center gap-1">
           {/* 캘린더 버튼 */}
-          <Link to="/calendar" className="p-2 text-neutral-600" aria-label="캘린더">
+          <Link to="/calendar" className="p-2 text-neutral-600 hover:text-primary transition-colors" aria-label={UI_TEXT.CALENDAR_ARIA}>
             <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path
                 strokeLinecap="round"
@@ -118,19 +145,19 @@ export const Header: React.FC<HeaderProps> = ({ className }) => {
           {/* 모드 전환 아이콘 버튼 */}
           <button
             onClick={handleModeIconClick}
-            className="p-2 text-neutral-600 hover:text-primary transition-colors"
-            aria-label="모드 전환"
+            className="p-2 text-neutral-600 hover:text-primary hover:scale-110 transition-all duration-200 focus-visible:outline-2 focus-visible:outline-primary focus-visible:outline-offset-2"
+            aria-label={UI_TEXT.MODE_SWITCH_ARIA}
             type="button"
           >
             <ModeIcon
-              className="w-6 h-6"
+              className="w-6 h-6 transition-transform duration-300"
               data-icon={isKidsMode ? 'sparkles' : 'layout-grid'}
               aria-hidden="true"
             />
           </button>
 
           {/* 설정 버튼 */}
-          <Link to="/settings" className="p-2 text-neutral-600" aria-label="설정">
+          <Link to="/settings" className="p-2 text-neutral-600 hover:text-primary transition-colors" aria-label={UI_TEXT.SETTINGS_ARIA}>
             <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path
                 strokeLinecap="round"
@@ -153,12 +180,12 @@ export const Header: React.FC<HeaderProps> = ({ className }) => {
       <ConfirmDialog
         open={isDialogOpen}
         onOpenChange={setIsDialogOpen}
-        title="모드 변경"
+        title={DIALOG_TEXT.TITLE}
         description={dialogDescription}
         onConfirm={handleConfirm}
         onCancel={handleCancel}
-        confirmText="변경"
-        cancelText="취소"
+        confirmText={DIALOG_TEXT.CONFIRM}
+        cancelText={DIALOG_TEXT.CANCEL}
       />
     </header>
   );
