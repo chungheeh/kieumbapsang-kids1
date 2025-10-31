@@ -1,0 +1,11 @@
+# Task ID: 8
+# Title: Develop Kids Mode HomePage Layout
+# Status: pending
+# Dependencies: 6, 7
+# Priority: high
+# Description: Implement the Kids Mode version of the HomePage with simplified cards and large buttons.
+# Details:
+Include MealRecords, AddMealButton, AchievementSection, HealthTipSection, and recent meals. Use card-based layout, large rounded corners, and emojis.
+
+# Test Strategy:
+UI test: all sections render, layout matches design, responsive and accessible.

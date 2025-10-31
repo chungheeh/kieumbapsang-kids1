@@ -1,0 +1,11 @@
+# Task ID: 17
+# Title: Accessibility and Responsiveness Enhancements
+# Status: pending
+# Dependencies: 8, 9, 10, 11, 12, 13, 14, 15, 16
+# Priority: high
+# Description: Ensure all Kids Mode components are accessible and responsive.
+# Details:
+Add ARIA labels, keyboard navigation, colorblind-friendly icons. Test layouts at 375px, 768px, and max-w-6xl.
+
+# Test Strategy:
+Accessibility audit (axe, Lighthouse), manual keyboard testing, responsive UI tests.

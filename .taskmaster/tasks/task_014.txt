@@ -1,0 +1,11 @@
+# Task ID: 14
+# Title: Implement NutritionProgress Component
+# Status: pending
+# Dependencies: 5
+# Priority: medium
+# Description: Show nutrition progress as a large, color-coded progress bar with icons and feedback messages.
+# Details:
+Use green/yellow/red color coding, big icons, and messages like 'Well done!' or 'Need more!'.
+
+# Test Strategy:
+UI test: progress bar updates, color and message match nutrition state.

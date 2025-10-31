@@ -1,0 +1,97 @@
+name: Lighthouse CI
+
+on:
+  pull_request:
+    branches: [main, develop]
+
+jobs:
+  lighthouse:
+    name: Run Lighthouse
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20.x'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build application
+        run: npm run build
+        env:
+          CI: true
+
+      - name: Run Lighthouse CI
+        uses: treosh/lighthouse-ci-action@v10
+        with:
+          urls: |
+            http://localhost:3000
+            http://localhost:3000/login
+            http://localhost:3000/home
+          uploadArtifacts: true
+          temporaryPublicStorage: true
+          runs: 3
+
+      - name: Comment Lighthouse results on PR
+        if: github.event_name == 'pull_request'
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const fs = require('fs');
+
+            // Lighthouse 결과 파일 읽기
+            const manifestPath = './.lighthouseci/manifest.json';
+
+            if (!fs.existsSync(manifestPath)) {
+              console.log('Lighthouse 결과를 찾을 수 없습니다.');
+              return;
+            }
+
+            const manifest = JSON.parse(fs.readFileSync(manifestPath, 'utf8'));
+            const results = manifest[0].summary;
+
+            function getScoreEmoji(score) {
+              if (score >= 90) return '🟢';
+              if (score >= 50) return '🟠';
+              return '🔴';
+            }
+
+            function formatScore(score) {
+              return Math.round(score * 100);
+            }
+
+            const performance = formatScore(results.performance);
+            const accessibility = formatScore(results.accessibility);
+            const bestPractices = formatScore(results['best-practices']);
+            const seo = formatScore(results.seo);
+
+            const comment = `
+            ## Lighthouse 성능 측정 결과 🚀
+
+            | 항목 | 점수 | 상태 |
+            |------|------|------|
+            | Performance | ${performance} | ${getScoreEmoji(performance)} |
+            | Accessibility | ${accessibility} | ${getScoreEmoji(accessibility)} |
+            | Best Practices | ${bestPractices} | ${getScoreEmoji(bestPractices)} |
+            | SEO | ${seo} | ${getScoreEmoji(seo)} |
+
+            ### 권장사항
+            ${performance < 90 ? '- ⚠️ Performance 점수가 90 미만입니다. 이미지 최적화, 코드 스플리팅을 고려하세요.\n' : ''}
+            ${accessibility < 100 ? '- ⚠️ Accessibility 점수를 개선하세요. ARIA 레이블과 키보드 탐색을 확인하세요.\n' : ''}
+            ${bestPractices < 90 ? '- ⚠️ Best Practices 점수를 개선하세요. 콘솔 에러와 보안 문제를 확인하세요.\n' : ''}
+
+            [상세 리포트 보기](${manifest[0].url})
+            `;
+
+            github.rest.issues.createComment({
+              issue_number: context.issue.number,
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              body: comment
+            });

@@ -1,0 +1,11 @@
+# Task ID: 9
+# Title: Implement AchievementSection and Gamification Logic
+# Status: pending
+# Dependencies: 1, 5
+# Priority: medium
+# Description: Create AchievementBanner/Section with badges, streaks, and progress visualization.
+# Details:
+Use Trophy, Flame, Target icons. Animate with Framer Motion. Store achievements in local state. Show visual feedback (particles, animation) on unlock.
+
+# Test Strategy:
+Unit test: achievement logic; UI test: visual feedback and animation trigger on achievement.

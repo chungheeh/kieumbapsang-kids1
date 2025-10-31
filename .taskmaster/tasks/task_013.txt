@@ -1,0 +1,11 @@
+# Task ID: 13
+# Title: Implement GrowthPage for Kids Mode
+# Status: pending
+# Dependencies: 5
+# Priority: medium
+# Description: Develop Kids Mode GrowthPage with BMICard, GrowthCharts, and encouragement messages.
+# Details:
+Use Recharts for graphs, large icons, and simple BMI status. Visualize growth as a tree, display percentile and messages.
+
+# Test Strategy:
+UI test: charts render, BMI status is clear, messages are encouraging.

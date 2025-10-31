@@ -1,0 +1,11 @@
+# Task ID: 10
+# Title: Implement HealthTipSection with Randomized Tips
+# Status: pending
+# Dependencies: 5
+# Priority: medium
+# Description: Display random, child-friendly health tips with emojis in Kids Mode HomePage.
+# Details:
+Create a tips database (local JSON or API). Randomly select and display a tip with emoji and simple language.
+
+# Test Strategy:
+Unit test: tip selection randomness; UI test: tips render with emoji and are readable.

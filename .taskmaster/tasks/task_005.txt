@@ -1,0 +1,11 @@
+# Task ID: 5
+# Title: Configure Tailwind for Kids Mode Color System
+# Status: pending
+# Dependencies: None
+# Priority: high
+# Description: Extend Tailwind CSS config to support Kids Mode gradients and accent colors.
+# Details:
+Add custom gradients and accent colors as per PRD (e.g., bg-gradient-to-b from-green-50 via-emerald-50 to-teal-50, #66ec71, badge gradients). Use class-variance-authority for conditional styling.
+
+# Test Strategy:
+Visual regression test: verify color schemes in Kids Mode components.

@@ -1,0 +1,11 @@
+# Task ID: 16
+# Title: Update StorePage and ProfilePage for Kids Mode
+# Status: pending
+# Dependencies: 5, 6, 9
+# Priority: medium
+# Description: Adapt StorePage and ProfilePage with Kids Mode layout, large buttons, and simplified info.
+# Details:
+StorePage: large buttons, bright colors. ProfilePage: avatar, simple info, achievements/badges, mode switch, logout (parental check).
+
+# Test Strategy:
+UI test: both pages render correctly in Kids Mode, all actions accessible.

@@ -1,0 +1,827 @@
+2eaacf566081a5af8349872248d7c7ec
+"use strict";
+
+/* istanbul ignore next */
+function cov_176bgz645y() {
+  var path = "/Users/chungheehan/Downloads/yoonseon-main/src/pages/Start.tsx";
+  var hash = "a96bafd6a32d1ad54276cbf852757d14d355fb3d";
+  var global = new Function("return this")();
+  var gcv = "__coverage__";
+  var coverageData = {
+    path: "/Users/chungheehan/Downloads/yoonseon-main/src/pages/Start.tsx",
+    statementMap: {
+      "0": {
+        start: {
+          line: 2,
+          column: 15
+        },
+        end: {
+          line: 12,
+          column: 1
+        }
+      },
+      "1": {
+        start: {
+          line: 3,
+          column: 4
+        },
+        end: {
+          line: 10,
+          column: 6
+        }
+      },
+      "2": {
+        start: {
+          line: 4,
+          column: 8
+        },
+        end: {
+          line: 8,
+          column: 9
+        }
+      },
+      "3": {
+        start: {
+          line: 4,
+          column: 24
+        },
+        end: {
+          line: 4,
+          column: 25
+        }
+      },
+      "4": {
+        start: {
+          line: 4,
+          column: 31
+        },
+        end: {
+          line: 4,
+          column: 47
+        }
+      },
+      "5": {
+        start: {
+          line: 5,
+          column: 12
+        },
+        end: {
+          line: 5,
+          column: 29
+        }
+      },
+      "6": {
+        start: {
+          line: 6,
+          column: 12
+        },
+        end: {
+          line: 7,
+          column: 28
+        }
+      },
+      "7": {
+        start: {
+          line: 6,
+          column: 29
+        },
+        end: {
+          line: 7,
+          column: 28
+        }
+      },
+      "8": {
+        start: {
+          line: 7,
+          column: 16
+        },
+        end: {
+          line: 7,
+          column: 28
+        }
+      },
+      "9": {
+        start: {
+          line: 9,
+          column: 8
+        },
+        end: {
+          line: 9,
+          column: 17
+        }
+      },
+      "10": {
+        start: {
+          line: 11,
+          column: 4
+        },
+        end: {
+          line: 11,
+          column: 43
+        }
+      },
+      "11": {
+        start: {
+          line: 13,
+          column: 22
+        },
+        end: {
+          line: 15,
+          column: 1
+        }
+      },
+      "12": {
+        start: {
+          line: 14,
+          column: 4
+        },
+        end: {
+          line: 14,
+          column: 62
+        }
+      },
+      "13": {
+        start: {
+          line: 16,
+          column: 0
+        },
+        end: {
+          line: 16,
+          column: 62
+        }
+      },
+      "14": {
+        start: {
+          line: 17,
+          column: 0
+        },
+        end: {
+          line: 17,
+          column: 27
+        }
+      },
+      "15": {
+        start: {
+          line: 18,
+          column: 20
+        },
+        end: {
+          line: 18,
+          column: 48
+        }
+      },
+      "16": {
+        start: {
+          line: 19,
+          column: 14
+        },
+        end: {
+          line: 19,
+          column: 47
+        }
+      },
+      "17": {
+        start: {
+          line: 20,
+          column: 25
+        },
+        end: {
+          line: 20,
+          column: 52
+        }
+      },
+      "18": {
+        start: {
+          line: 21,
+          column: 15
+        },
+        end: {
+          line: 21,
+          column: 49
+        }
+      },
+      "19": {
+        start: {
+          line: 22,
+          column: 16
+        },
+        end: {
+          line: 25,
+          column: 1
+        }
+      },
+      "20": {
+        start: {
+          line: 23,
+          column: 19
+        },
+        end: {
+          line: 23,
+          column: 56
+        }
+      },
+      "21": {
+        start: {
+          line: 24,
+          column: 4
+        },
+        end: {
+          line: 24,
+          column: 1458
+        }
+      },
+      "22": {
+        start: {
+          line: 24,
+          column: 1375
+        },
+        end: {
+          line: 24,
+          column: 1401
+        }
+      },
+      "23": {
+        start: {
+          line: 26,
+          column: 0
+        },
+        end: {
+          line: 26,
+          column: 30
+        }
+      },
+      "24": {
+        start: {
+          line: 27,
+          column: 0
+        },
+        end: {
+          line: 27,
+          column: 36
+        }
+      }
+    },
+    fnMap: {
+      "0": {
+        name: "(anonymous_0)",
+        decl: {
+          start: {
+            line: 2,
+            column: 42
+          },
+          end: {
+            line: 2,
+            column: 43
+          }
+        },
+        loc: {
+          start: {
+            line: 2,
+            column: 54
+          },
+          end: {
+            line: 12,
+            column: 1
+          }
+        },
+        line: 2
+      },
+      "1": {
+        name: "(anonymous_1)",
+        decl: {
+          start: {
+            line: 3,
+            column: 32
+          },
+          end: {
+            line: 3,
+            column: 33
+          }
+        },
+        loc: {
+          start: {
+            line: 3,
+            column: 44
+          },
+          end: {
+            line: 10,
+            column: 5
+          }
+        },
+        line: 3
+      },
+      "2": {
+        name: "(anonymous_2)",
+        decl: {
+          start: {
+            line: 13,
+            column: 56
+          },
+          end: {
+            line: 13,
+            column: 57
+          }
+        },
+        loc: {
+          start: {
+            line: 13,
+            column: 71
+          },
+          end: {
+            line: 15,
+            column: 1
+          }
+        },
+        line: 13
+      },
+      "3": {
+        name: "(anonymous_3)",
+        decl: {
+          start: {
+            line: 22,
+            column: 16
+          },
+          end: {
+            line: 22,
+            column: 17
+          }
+        },
+        loc: {
+          start: {
+            line: 22,
+            column: 28
+          },
+          end: {
+            line: 25,
+            column: 1
+          }
+        },
+        line: 22
+      },
+      "4": {
+        name: "(anonymous_4)",
+        decl: {
+          start: {
+            line: 24,
+            column: 1361
+          },
+          end: {
+            line: 24,
+            column: 1362
+          }
+        },
+        loc: {
+          start: {
+            line: 24,
+            column: 1373
+          },
+          end: {
+            line: 24,
+            column: 1403
+          }
+        },
+        line: 24
+      }
+    },
+    branchMap: {
+      "0": {
+        loc: {
+          start: {
+            line: 2,
+            column: 15
+          },
+          end: {
+            line: 12,
+            column: 1
+          }
+        },
+        type: "binary-expr",
+        locations: [{
+          start: {
+            line: 2,
+            column: 16
+          },
+          end: {
+            line: 2,
+            column: 20
+          }
+        }, {
+          start: {
+            line: 2,
+            column: 24
+          },
+          end: {
+            line: 2,
+            column: 37
+          }
+        }, {
+          start: {
+            line: 2,
+            column: 42
+          },
+          end: {
+            line: 12,
+            column: 1
+          }
+        }],
+        line: 2
+      },
+      "1": {
+        loc: {
+          start: {
+            line: 3,
+            column: 15
+          },
+          end: {
+            line: 10,
+            column: 5
+          }
+        },
+        type: "binary-expr",
+        locations: [{
+          start: {
+            line: 3,
+            column: 15
+          },
+          end: {
+            line: 3,
+            column: 28
+          }
+        }, {
+          start: {
+            line: 3,
+            column: 32
+          },
+          end: {
+            line: 10,
+            column: 5
+          }
+        }],
+        line: 3
+      },
+      "2": {
+        loc: {
+          start: {
+            line: 6,
+            column: 29
+          },
+          end: {
+            line: 7,
+            column: 28
+          }
+        },
+        type: "if",
+        locations: [{
+          start: {
+            line: 6,
+            column: 29
+          },
+          end: {
+            line: 7,
+            column: 28
+          }
+        }, {
+          start: {
+            line: undefined,
+            column: undefined
+          },
+          end: {
+            line: undefined,
+            column: undefined
+          }
+        }],
+        line: 6
+      },
+      "3": {
+        loc: {
+          start: {
+            line: 13,
+            column: 22
+          },
+          end: {
+            line: 15,
+            column: 1
+          }
+        },
+        type: "binary-expr",
+        locations: [{
+          start: {
+            line: 13,
+            column: 23
+          },
+          end: {
+            line: 13,
+            column: 27
+          }
+        }, {
+          start: {
+            line: 13,
+            column: 31
+          },
+          end: {
+            line: 13,
+            column: 51
+          }
+        }, {
+          start: {
+            line: 13,
+            column: 56
+          },
+          end: {
+            line: 15,
+            column: 1
+          }
+        }],
+        line: 13
+      },
+      "4": {
+        loc: {
+          start: {
+            line: 14,
+            column: 11
+          },
+          end: {
+            line: 14,
+            column: 61
+          }
+        },
+        type: "cond-expr",
+        locations: [{
+          start: {
+            line: 14,
+            column: 37
+          },
+          end: {
+            line: 14,
+            column: 40
+          }
+        }, {
+          start: {
+            line: 14,
+            column: 43
+          },
+          end: {
+            line: 14,
+            column: 61
+          }
+        }],
+        line: 14
+      },
+      "5": {
+        loc: {
+          start: {
+            line: 14,
+            column: 12
+          },
+          end: {
+            line: 14,
+            column: 33
+          }
+        },
+        type: "binary-expr",
+        locations: [{
+          start: {
+            line: 14,
+            column: 12
+          },
+          end: {
+            line: 14,
+            column: 15
+          }
+        }, {
+          start: {
+            line: 14,
+            column: 19
+          },
+          end: {
+            line: 14,
+            column: 33
+          }
+        }],
+        line: 14
+      }
+    },
+    s: {
+      "0": 0,
+      "1": 0,
+      "2": 0,
+      "3": 0,
+      "4": 0,
+      "5": 0,
+      "6": 0,
+      "7": 0,
+      "8": 0,
+      "9": 0,
+      "10": 0,
+      "11": 0,
+      "12": 0,
+      "13": 0,
+      "14": 0,
+      "15": 0,
+      "16": 0,
+      "17": 0,
+      "18": 0,
+      "19": 0,
+      "20": 0,
+      "21": 0,
+      "22": 0,
+      "23": 0,
+      "24": 0
+    },
+    f: {
+      "0": 0,
+      "1": 0,
+      "2": 0,
+      "3": 0,
+      "4": 0
+    },
+    b: {
+      "0": [0, 0, 0],
+      "1": [0, 0],
+      "2": [0, 0],
+      "3": [0, 0, 0],
+      "4": [0, 0],
+      "5": [0, 0]
+    },
+    inputSourceMap: {
+      file: "/Users/chungheehan/Downloads/yoonseon-main/src/pages/Start.tsx",
+      mappings: ";;;;;;;;;;;;;;;;;;AAAA,gDAA0B;AAC1B,qDAA+C;AAC/C,kDAAiD;AAE1C,IAAM,SAAS,GAAa;IACjC,IAAM,QAAQ,GAAG,IAAA,8BAAW,GAAE,CAAC;IAE/B,OAAO,CACL,yCAAK,SAAS,EAAC,qCAAqC,gBAElD,8CAAS,SAAS,EAAC,4DAA4D,iBAC7E,yCAAK,SAAS,EAAC,gBAAgB,gBAC7B,gCAAK,GAAG,EAAC,cAAc,EAAC,GAAG,EAAC,uCAAS,EAAC,SAAS,EAAC,8BAA8B,GAAG,IAC7E,EACN,yCAAI,SAAS,EAAC,qCAAqC,+CAC3C,0CAAM,SAAS,EAAC,kBAAkB,2DAAe,KACpD,EACL,wCAAG,SAAS,EAAC,8CAA8C,6IAChC,gCAAM,0JAE7B,EACJ,yCAAK,SAAS,EAAC,iBAAiB,gBAC9B,uBAAC,eAAM,aACL,SAAS,EAAC,QAAQ,EAClB,IAAI,EAAC,IAAI,EACT,OAAO,EAAE,cAAM,OAAA,QAAQ,CAAC,QAAQ,CAAC,EAAlB,CAAkB,wCAG1B,IACL,KACE,IACN,CACP,CAAC;AACJ,CAAC,CAAC;AA7BW,QAAA,SAAS,aA6BpB;AAEF,kBAAe,iBAAS,CAAC",
+      names: [],
+      sources: ["/Users/chungheehan/Downloads/yoonseon-main/src/pages/Start.tsx"],
+      sourcesContent: ["import React from 'react';\nimport { useNavigate } from 'react-router-dom';\nimport { Button } from '../components/ui/Button';\n\nexport const StartPage: React.FC = () => {\n  const navigate = useNavigate();\n\n  return (\n    <div className=\"flex flex-col min-h-screen bg-white\">\n      {/* \uBA54\uC778 \uC139\uC158 */}\n      <section className=\"flex-1 flex flex-col items-center justify-center px-4 py-8\">\n        <div className=\"w-32 h-32 mb-8\">\n          <img src=\"/favicon.ico\" alt=\"\uD0A4\uC6C0\uBC25\uC0C1 \uB85C\uACE0\" className=\"w-full h-full object-contain\" />\n        </div>\n        <h1 className=\"text-2xl font-bold text-center mb-3\">\n          \uC6B0\uB9AC \uC544\uC774 <span className=\"text-emerald-500\">\uAC74\uAC15\uD55C \uC2DD\uC2B5\uAD00</span>\n        </h1>\n        <p className=\"text-neutral-600 text-center mb-12 text-base\">\n          \uC774 \uC571\uC740 \uC544\uB3D9\uBCF5\uC9C0\uCE74\uB4DC \uC0AC\uC6A9\uC790\uB97C \uC704\uD55C \uC571\uC785\uB2C8\uB2E4.<br />\n          \uC6B0\uB9AC \uC544\uC774\uC758 \uAC74\uAC15\uD55C \uC131\uC7A5\uC744 \uC704\uD574 \uC2DD\uB2E8 \uAD00\uB9AC\uB97C \uC2DC\uC791\uD558\uC138\uC694\n        </p>\n        <div className=\"w-full max-w-sm\">\n          <Button\n            className=\"w-full\"\n            size=\"lg\"\n            onClick={() => navigate('/login')}\n          >\n            \uB85C\uADF8\uC778\n          </Button>\n        </div>\n      </section>\n    </div>\n  );\n};\n\nexport default StartPage;\n"],
+      version: 3
+    },
+    _coverageSchema: "1a1c01bbd47fc00a2c39e90264f33305004495a9",
+    hash: "a96bafd6a32d1ad54276cbf852757d14d355fb3d"
+  };
+  var coverage = global[gcv] || (global[gcv] = {});
+  if (!coverage[path] || coverage[path].hash !== hash) {
+    coverage[path] = coverageData;
+  }
+  var actualCoverage = coverage[path];
+  {
+    // @ts-ignore
+    cov_176bgz645y = function () {
+      return actualCoverage;
+    };
+  }
+  return actualCoverage;
+}
+cov_176bgz645y();
+var __assign =
+/* istanbul ignore next */
+(cov_176bgz645y().s[0]++,
+/* istanbul ignore next */
+(cov_176bgz645y().b[0][0]++, this) &&
+/* istanbul ignore next */
+(cov_176bgz645y().b[0][1]++, this.__assign) ||
+/* istanbul ignore next */
+(cov_176bgz645y().b[0][2]++, function () {
+  /* istanbul ignore next */
+  cov_176bgz645y().f[0]++;
+  cov_176bgz645y().s[1]++;
+  __assign =
+  /* istanbul ignore next */
+  (cov_176bgz645y().b[1][0]++, Object.assign) ||
+  /* istanbul ignore next */
+  (cov_176bgz645y().b[1][1]++, function (t) {
+    /* istanbul ignore next */
+    cov_176bgz645y().f[1]++;
+    cov_176bgz645y().s[2]++;
+    for (var s, i =
+      /* istanbul ignore next */
+      (cov_176bgz645y().s[3]++, 1), n =
+      /* istanbul ignore next */
+      (cov_176bgz645y().s[4]++, arguments.length); i < n; i++) {
+      /* istanbul ignore next */
+      cov_176bgz645y().s[5]++;
+      s = arguments[i];
+      /* istanbul ignore next */
+      cov_176bgz645y().s[6]++;
+      for (var p in s) {
+        /* istanbul ignore next */
+        cov_176bgz645y().s[7]++;
+        if (Object.prototype.hasOwnProperty.call(s, p)) {
+          /* istanbul ignore next */
+          cov_176bgz645y().b[2][0]++;
+          cov_176bgz645y().s[8]++;
+          t[p] = s[p];
+        } else
+        /* istanbul ignore next */
+        {
+          cov_176bgz645y().b[2][1]++;
+        }
+      }
+    }
+    /* istanbul ignore next */
+    cov_176bgz645y().s[9]++;
+    return t;
+  });
+  /* istanbul ignore next */
+  cov_176bgz645y().s[10]++;
+  return __assign.apply(this, arguments);
+}));
+var __importDefault =
+/* istanbul ignore next */
+(cov_176bgz645y().s[11]++,
+/* istanbul ignore next */
+(cov_176bgz645y().b[3][0]++, this) &&
+/* istanbul ignore next */
+(cov_176bgz645y().b[3][1]++, this.__importDefault) ||
+/* istanbul ignore next */
+(cov_176bgz645y().b[3][2]++, function (mod) {
+  /* istanbul ignore next */
+  cov_176bgz645y().f[2]++;
+  cov_176bgz645y().s[12]++;
+  return /* istanbul ignore next */(cov_176bgz645y().b[5][0]++, mod) &&
+  /* istanbul ignore next */
+  (cov_176bgz645y().b[5][1]++, mod.__esModule) ?
+  /* istanbul ignore next */
+  (cov_176bgz645y().b[4][0]++, mod) :
+  /* istanbul ignore next */
+  (cov_176bgz645y().b[4][1]++, {
+    "default": mod
+  });
+}));
+/* istanbul ignore next */
+cov_176bgz645y().s[13]++;
+Object.defineProperty(exports, "__esModule", {
+  value: true
+});
+/* istanbul ignore next */
+cov_176bgz645y().s[14]++;
+exports.StartPage = void 0;
+var jsx_runtime_1 =
+/* istanbul ignore next */
+(cov_176bgz645y().s[15]++, require("react/jsx-runtime"));
+var react_1 =
+/* istanbul ignore next */
+(cov_176bgz645y().s[16]++, __importDefault(require("react")));
+var react_router_dom_1 =
+/* istanbul ignore next */
+(cov_176bgz645y().s[17]++, require("react-router-dom"));
+var Button_1 =
+/* istanbul ignore next */
+(cov_176bgz645y().s[18]++, require("../components/ui/Button"));
+/* istanbul ignore next */
+cov_176bgz645y().s[19]++;
+var StartPage = function () {
+  /* istanbul ignore next */
+  cov_176bgz645y().f[3]++;
+  var navigate =
+  /* istanbul ignore next */
+  (cov_176bgz645y().s[20]++, (0, react_router_dom_1.useNavigate)());
+  /* istanbul ignore next */
+  cov_176bgz645y().s[21]++;
+  return (0, jsx_runtime_1.jsx)("div", __assign({
+    className: "flex flex-col min-h-screen bg-white"
+  }, {
+    children: (0, jsx_runtime_1.jsxs)("section", __assign({
+      className: "flex-1 flex flex-col items-center justify-center px-4 py-8"
+    }, {
+      children: [(0, jsx_runtime_1.jsx)("div", __assign({
+        className: "w-32 h-32 mb-8"
+      }, {
+        children: (0, jsx_runtime_1.jsx)("img", {
+          src: "/favicon.ico",
+          alt: "\uD0A4\uC6C0\uBC25\uC0C1 \uB85C\uACE0",
+          className: "w-full h-full object-contain"
+        })
+      })), (0, jsx_runtime_1.jsxs)("h1", __assign({
+        className: "text-2xl font-bold text-center mb-3"
+      }, {
+        children: ["\uC6B0\uB9AC \uC544\uC774 ", (0, jsx_runtime_1.jsx)("span", __assign({
+          className: "text-emerald-500"
+        }, {
+          children: "\uAC74\uAC15\uD55C \uC2DD\uC2B5\uAD00"
+        }))]
+      })), (0, jsx_runtime_1.jsxs)("p", __assign({
+        className: "text-neutral-600 text-center mb-12 text-base"
+      }, {
+        children: ["\uC774 \uC571\uC740 \uC544\uB3D9\uBCF5\uC9C0\uCE74\uB4DC \uC0AC\uC6A9\uC790\uB97C \uC704\uD55C \uC571\uC785\uB2C8\uB2E4.", (0, jsx_runtime_1.jsx)("br", {}), "\uC6B0\uB9AC \uC544\uC774\uC758 \uAC74\uAC15\uD55C \uC131\uC7A5\uC744 \uC704\uD574 \uC2DD\uB2E8 \uAD00\uB9AC\uB97C \uC2DC\uC791\uD558\uC138\uC694"]
+      })), (0, jsx_runtime_1.jsx)("div", __assign({
+        className: "w-full max-w-sm"
+      }, {
+        children: (0, jsx_runtime_1.jsx)(Button_1.Button, __assign({
+          className: "w-full",
+          size: "lg",
+          onClick: function () {
+            /* istanbul ignore next */
+            cov_176bgz645y().f[4]++;
+            cov_176bgz645y().s[22]++;
+            return navigate('/login');
+          }
+        }, {
+          children: "\uB85C\uADF8\uC778"
+        }))
+      }))]
+    }))
+  }));
+};
+/* istanbul ignore next */
+cov_176bgz645y().s[23]++;
+exports.StartPage = StartPage;
+/* istanbul ignore next */
+cov_176bgz645y().s[24]++;
+exports.default = exports.StartPage;
+//# sourceMappingURL=data:application/json;charset=utf-8;base64,eyJ2ZXJzaW9uIjozLCJuYW1lcyI6WyJyZWFjdF8xIiwiY292XzE3NmJnejY0NXkiLCJzIiwiX19pbXBvcnREZWZhdWx0IiwicmVxdWlyZSIsInJlYWN0X3JvdXRlcl9kb21fMSIsIkJ1dHRvbl8xIiwiU3RhcnRQYWdlIiwiZiIsIm5hdmlnYXRlIiwidXNlTmF2aWdhdGUiLCJqc3hfcnVudGltZV8xIiwianN4IiwiX19hc3NpZ24iLCJjbGFzc05hbWUiLCJjaGlsZHJlbiIsImpzeHMiLCJzcmMiLCJhbHQiLCJCdXR0b24iLCJzaXplIiwib25DbGljayIsImV4cG9ydHMiLCJkZWZhdWx0Il0sInNvdXJjZXMiOlsiL1VzZXJzL2NodW5naGVlaGFuL0Rvd25sb2Fkcy95b29uc2Vvbi1tYWluL3NyYy9wYWdlcy9TdGFydC50c3giXSwic291cmNlc0NvbnRlbnQiOlsiaW1wb3J0IFJlYWN0IGZyb20gJ3JlYWN0JztcbmltcG9ydCB7IHVzZU5hdmlnYXRlIH0gZnJvbSAncmVhY3Qtcm91dGVyLWRvbSc7XG5pbXBvcnQgeyBCdXR0b24gfSBmcm9tICcuLi9jb21wb25lbnRzL3VpL0J1dHRvbic7XG5cbmV4cG9ydCBjb25zdCBTdGFydFBhZ2U6IFJlYWN0LkZDID0gKCkgPT4ge1xuICBjb25zdCBuYXZpZ2F0ZSA9IHVzZU5hdmlnYXRlKCk7XG5cbiAgcmV0dXJuIChcbiAgICA8ZGl2IGNsYXNzTmFtZT1cImZsZXggZmxleC1jb2wgbWluLWgtc2NyZWVuIGJnLXdoaXRlXCI+XG4gICAgICB7Lyog66mU7J24IOyEueyFmCAqL31cbiAgICAgIDxzZWN0aW9uIGNsYXNzTmFtZT1cImZsZXgtMSBmbGV4IGZsZXgtY29sIGl0ZW1zLWNlbnRlciBqdXN0aWZ5LWNlbnRlciBweC00IHB5LThcIj5cbiAgICAgICAgPGRpdiBjbGFzc05hbWU9XCJ3LTMyIGgtMzIgbWItOFwiPlxuICAgICAgICAgIDxpbWcgc3JjPVwiL2Zhdmljb24uaWNvXCIgYWx0PVwi7YKk7JuA67Cl7IOBIOuhnOqzoFwiIGNsYXNzTmFtZT1cInctZnVsbCBoLWZ1bGwgb2JqZWN0LWNvbnRhaW5cIiAvPlxuICAgICAgICA8L2Rpdj5cbiAgICAgICAgPGgxIGNsYXNzTmFtZT1cInRleHQtMnhsIGZvbnQtYm9sZCB0ZXh0LWNlbnRlciBtYi0zXCI+XG4gICAgICAgICAg7Jqw66asIOyVhOydtCA8c3BhbiBjbGFzc05hbWU9XCJ0ZXh0LWVtZXJhbGQtNTAwXCI+6rG06rCV7ZWcIOyLneyKteq0gDwvc3Bhbj5cbiAgICAgICAgPC9oMT5cbiAgICAgICAgPHAgY2xhc3NOYW1lPVwidGV4dC1uZXV0cmFsLTYwMCB0ZXh0LWNlbnRlciBtYi0xMiB0ZXh0LWJhc2VcIj5cbiAgICAgICAgICDsnbQg7JWx7J2AIOyVhOuPmeuzteyngOy5tOuTnCDsgqzsmqnsnpDrpbwg7JyE7ZWcIOyVseyeheuLiOuLpC48YnIgLz5cbiAgICAgICAgICDsmrDrpqwg7JWE7J207J2YIOqxtOqwle2VnCDshLHsnqXsnYQg7JyE7ZW0IOyLneuLqCDqtIDrpqzrpbwg7Iuc7J6R7ZWY7IS47JqUXG4gICAgICAgIDwvcD5cbiAgICAgICAgPGRpdiBjbGFzc05hbWU9XCJ3LWZ1bGwgbWF4LXctc21cIj5cbiAgICAgICAgICA8QnV0dG9uXG4gICAgICAgICAgICBjbGFzc05hbWU9XCJ3LWZ1bGxcIlxuICAgICAgICAgICAgc2l6ZT1cImxnXCJcbiAgICAgICAgICAgIG9uQ2xpY2s9eygpID0+IG5hdmlnYXRlKCcvbG9naW4nKX1cbiAgICAgICAgICA+XG4gICAgICAgICAgICDroZzqt7jsnbhcbiAgICAgICAgICA8L0J1dHRvbj5cbiAgICAgICAgPC9kaXY+XG4gICAgICA8L3NlY3Rpb24+XG4gICAgPC9kaXY+XG4gICk7XG59O1xuXG5leHBvcnQgZGVmYXVsdCBTdGFydFBhZ2U7XG4iXSwibWFwcGluZ3MiOiI7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7O0FBQUEsSUFBQUEsT0FBQTtBQUFBO0FBQUEsQ0FBQUMsY0FBQSxHQUFBQyxDQUFBLFFBQUFDLGVBQUEsQ0FBQUMsT0FBQTtBQUNBLElBQUFDLGtCQUFBO0FBQUE7QUFBQSxDQUFBSixjQUFBLEdBQUFDLENBQUEsUUFBQUUsT0FBQTtBQUNBLElBQUFFLFFBQUE7QUFBQTtBQUFBLENBQUFMLGNBQUEsR0FBQUMsQ0FBQSxRQUFBRSxPQUFBO0FBQWlEO0FBQUFILGNBQUEsR0FBQUMsQ0FBQTtBQUUxQyxJQUFNSyxTQUFTLEdBQWEsU0FBQUEsQ0FBQTtFQUFBO0VBQUFOLGNBQUEsR0FBQU8sQ0FBQTtFQUNqQyxJQUFNQyxRQUFRO0VBQUE7RUFBQSxDQUFBUixjQUFBLEdBQUFDLENBQUEsUUFBRyxJQUFBRyxrQkFBQSxDQUFBSyxXQUFXLEdBQUU7RUFBQztFQUFBVCxjQUFBLEdBQUFDLENBQUE7RUFFL0IsT0FDRSxJQUFBUyxhQUFBLENBQUFDLEdBQUEsU0FBQUMsUUFBQTtJQUFLQyxTQUFTLEVBQUM7RUFBcUM7SUFBQUMsUUFBQSxFQUVsRCxJQUFBSixhQUFBLENBQUFLLElBQUEsYUFBQUgsUUFBQTtNQUFTQyxTQUFTLEVBQUM7SUFBNEQ7TUFBQUMsUUFBQSxHQUM3RSxJQUFBSixhQUFBLENBQUFDLEdBQUEsU0FBQUMsUUFBQTtRQUFLQyxTQUFTLEVBQUM7TUFBZ0I7UUFBQUMsUUFBQSxFQUM3QixJQUFBSixhQUFBLENBQUFDLEdBQUE7VUFBS0ssR0FBRyxFQUFDLGNBQWM7VUFBQ0MsR0FBRyxFQUFDLHVDQUFTO1VBQUNKLFNBQVMsRUFBQztRQUE4QjtNQUFHLEdBQzdFLEVBQ04sSUFBQUgsYUFBQSxDQUFBSyxJQUFBLFFBQUFILFFBQUE7UUFBSUMsU0FBUyxFQUFDO01BQXFDO1FBQUFDLFFBQUEsaUNBQzNDLElBQUFKLGFBQUEsQ0FBQUMsR0FBQSxVQUFBQyxRQUFBO1VBQU1DLFNBQVMsRUFBQztRQUFrQjtVQUFBQyxRQUFBO1FBQUEsR0FBZTtNQUFBLEdBQ3BELEVBQ0wsSUFBQUosYUFBQSxDQUFBSyxJQUFBLE9BQUFILFFBQUE7UUFBR0MsU0FBUyxFQUFDO01BQThDO1FBQUFDLFFBQUEsK0hBQ2hDLElBQUFKLGFBQUEsQ0FBQUMsR0FBQSxXQUFNO01BQUEsR0FFN0IsRUFDSixJQUFBRCxhQUFBLENBQUFDLEdBQUEsU0FBQUMsUUFBQTtRQUFLQyxTQUFTLEVBQUM7TUFBaUI7UUFBQUMsUUFBQSxFQUM5QixJQUFBSixhQUFBLENBQUFDLEdBQUEsRUFBQ04sUUFBQSxDQUFBYSxNQUFNLEVBQUFOLFFBQUE7VUFDTEMsU0FBUyxFQUFDLFFBQVE7VUFDbEJNLElBQUksRUFBQyxJQUFJO1VBQ1RDLE9BQU8sRUFBRSxTQUFBQSxDQUFBO1lBQUE7WUFBQXBCLGNBQUEsR0FBQU8sQ0FBQTtZQUFBUCxjQUFBLEdBQUFDLENBQUE7WUFBTSxPQUFBTyxRQUFRLENBQUMsUUFBUSxDQUFDO1VBQWxCO1FBQWtCO1VBQUFNLFFBQUE7UUFBQTtNQUcxQixHQUNMO0lBQUE7RUFDRSxHQUNOO0FBRVYsQ0FBQztBQUFDO0FBQUFkLGNBQUEsR0FBQUMsQ0FBQTtBQTdCV29CLE9BQUEsQ0FBQWYsU0FBUyxHQUFBQSxTQUFBO0FBNkJwQjtBQUFBTixjQUFBLEdBQUFDLENBQUE7QUFFRm9CLE9BQUEsQ0FBQUMsT0FBQSxHQUFlRCxPQUFBLENBQUFmLFNBQVMiLCJpZ25vcmVMaXN0IjpbXX0=

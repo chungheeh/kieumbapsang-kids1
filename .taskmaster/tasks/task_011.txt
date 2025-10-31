@@ -1,0 +1,11 @@
+# Task ID: 11
+# Title: Implement MealRecords Component for Kids Mode
+# Status: pending
+# Dependencies: 5
+# Priority: medium
+# Description: Show today's meal records as large, colorful cards with icons and simple nutrition info.
+# Details:
+Display food images/icons, nutrition info (icon + number), and use bright card backgrounds. Support emoji ratings.
+
+# Test Strategy:
+UI test: meal cards render, info is clear, emoji ratings work.

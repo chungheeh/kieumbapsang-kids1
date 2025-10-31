@@ -1,0 +1,11 @@
+# Task ID: 4
+# Title: Implement Mode Change Confirmation Dialog
+# Status: pending
+# Dependencies: 2, 3
+# Priority: medium
+# Description: Show a confirmation dialog when the user attempts to switch modes.
+# Details:
+Use @radix-ui/dialog for accessibility. Dialog should confirm intent and only switch mode on confirmation.
+
+# Test Strategy:
+Unit/UI test: dialog appears, confirms/cancels as expected, mode only changes on confirm.

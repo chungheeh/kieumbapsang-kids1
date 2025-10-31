@@ -1,0 +1,133 @@
+62d86adc66589686ec417321240207fc
+/* istanbul ignore next */
+function cov_2qpqgv635r() {
+  var path = "/Users/chungheehan/Downloads/yoonseon-main/src/index.jsx";
+  var hash = "2b399159f117a64ecd7e1928a81d2047b3fc90eb";
+  var global = new Function("return this")();
+  var gcv = "__coverage__";
+  var coverageData = {
+    path: "/Users/chungheehan/Downloads/yoonseon-main/src/index.jsx",
+    statementMap: {
+      "0": {
+        start: {
+          line: 7,
+          column: 0
+        },
+        end: {
+          line: 7,
+          column: 34
+        }
+      },
+      "1": {
+        start: {
+          line: 9,
+          column: 13
+        },
+        end: {
+          line: 11,
+          column: 1
+        }
+      },
+      "2": {
+        start: {
+          line: 12,
+          column: 0
+        },
+        end: {
+          line: 16,
+          column: 2
+        }
+      }
+    },
+    fnMap: {},
+    branchMap: {
+      "0": {
+        loc: {
+          start: {
+            line: 7,
+            column: 15
+          },
+          end: {
+            line: 7,
+            column: 33
+          }
+        },
+        type: "binary-expr",
+        locations: [{
+          start: {
+            line: 7,
+            column: 15
+          },
+          end: {
+            line: 7,
+            column: 27
+          }
+        }, {
+          start: {
+            line: 7,
+            column: 31
+          },
+          end: {
+            line: 7,
+            column: 33
+          }
+        }],
+        line: 7
+      }
+    },
+    s: {
+      "0": 0,
+      "1": 0,
+      "2": 0
+    },
+    f: {},
+    b: {
+      "0": [0, 0]
+    },
+    _coverageSchema: "1a1c01bbd47fc00a2c39e90264f33305004495a9",
+    hash: "2b399159f117a64ecd7e1928a81d2047b3fc90eb"
+  };
+  var coverage = global[gcv] || (global[gcv] = {});
+  if (!coverage[path] || coverage[path].hash !== hash) {
+    coverage[path] = coverageData;
+  }
+  var actualCoverage = coverage[path];
+  {
+    // @ts-ignore
+    cov_2qpqgv635r = function () {
+      return actualCoverage;
+    };
+  }
+  return actualCoverage;
+}
+cov_2qpqgv635r();
+import React from 'react';
+import ReactDOM from 'react-dom/client';
+import './index.css';
+import App from './App';
+
+// Kakao Maps SDK 전역 설정
+/* istanbul ignore next */
+cov_2qpqgv635r().s[0]++;
+window.kakao =
+/* istanbul ignore next */
+(cov_2qpqgv635r().b[0][0]++, window.kakao) ||
+/* istanbul ignore next */
+(cov_2qpqgv635r().b[0][1]++, {});
+const root =
+/* istanbul ignore next */
+(cov_2qpqgv635r().s[1]++, ReactDOM.createRoot(document.getElementById('root')));
+/* istanbul ignore next */
+cov_2qpqgv635r().s[2]++;
+root.render(/*#__PURE__*/
+/* istanbul ignore next */
+React.createElement(
+/* istanbul ignore next */
+React.StrictMode,
+/* istanbul ignore next */
+null, /*#__PURE__*/
+/* istanbul ignore next */
+React.createElement(App,
+/* istanbul ignore next */
+null)));
+//# sourceMappingURL=data:application/json;charset=utf-8;base64,eyJ2ZXJzaW9uIjozLCJuYW1lcyI6WyJjb3ZfMnFwcWd2NjM1ciIsImFjdHVhbENvdmVyYWdlIiwiUmVhY3QiLCJSZWFjdERPTSIsIkFwcCIsInMiLCJ3aW5kb3ciLCJrYWthbyIsImIiLCJyb290IiwiY3JlYXRlUm9vdCIsImRvY3VtZW50IiwiZ2V0RWxlbWVudEJ5SWQiLCJyZW5kZXIiLCJjcmVhdGVFbGVtZW50IiwiU3RyaWN0TW9kZSJdLCJzb3VyY2VzIjpbImluZGV4LmpzeCJdLCJzb3VyY2VzQ29udGVudCI6WyJpbXBvcnQgUmVhY3QgZnJvbSAncmVhY3QnO1xuaW1wb3J0IFJlYWN0RE9NIGZyb20gJ3JlYWN0LWRvbS9jbGllbnQnO1xuaW1wb3J0ICcuL2luZGV4LmNzcyc7XG5pbXBvcnQgQXBwIGZyb20gJy4vQXBwJztcblxuLy8gS2FrYW8gTWFwcyBTREsg7KCE7JetIOyEpOyglVxud2luZG93Lmtha2FvID0gd2luZG93Lmtha2FvIHx8IHt9O1xuXG5jb25zdCByb290ID0gUmVhY3RET00uY3JlYXRlUm9vdChcbiAgZG9jdW1lbnQuZ2V0RWxlbWVudEJ5SWQoJ3Jvb3QnKVxuKTtcbnJvb3QucmVuZGVyKFxuICA8UmVhY3QuU3RyaWN0TW9kZT5cbiAgICA8QXBwIC8+XG4gIDwvUmVhY3QuU3RyaWN0TW9kZT5cbik7Il0sIm1hcHBpbmdzIjoiOzs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7O0lBZVk7SUFBQUEsY0FBQSxZQUFBQSxDQUFBO01BQUEsT0FBQUMsY0FBQTtJQUFBO0VBQUE7RUFBQSxPQUFBQSxjQUFBO0FBQUE7QUFBQUQsY0FBQTtBQWZaLE9BQU9FLEtBQUssTUFBTSxPQUFPO0FBQ3pCLE9BQU9DLFFBQVEsTUFBTSxrQkFBa0I7QUFDdkMsT0FBTyxhQUFhO0FBQ3BCLE9BQU9DLEdBQUcsTUFBTSxPQUFPOztBQUV2QjtBQUFBO0FBQUFKLGNBQUEsR0FBQUssQ0FBQTtBQUNBQyxNQUFNLENBQUNDLEtBQUs7QUFBRztBQUFBLENBQUFQLGNBQUEsR0FBQVEsQ0FBQSxVQUFBRixNQUFNLENBQUNDLEtBQUs7QUFBQTtBQUFBLENBQUFQLGNBQUEsR0FBQVEsQ0FBQSxVQUFJLENBQUMsQ0FBQztBQUVqQyxNQUFNQyxJQUFJO0FBQUE7QUFBQSxDQUFBVCxjQUFBLEdBQUFLLENBQUEsT0FBR0YsUUFBUSxDQUFDTyxVQUFVLENBQzlCQyxRQUFRLENBQUNDLGNBQWMsQ0FBQyxNQUFNLENBQ2hDLENBQUM7QUFBQztBQUFBWixjQUFBLEdBQUFLLENBQUE7QUFDRkksSUFBSSxDQUFDSSxNQUFNO0FBQ1Q7QUFBQVgsS0FBQSxDQUFBWSxhQUFBO0FBQUE7QUFBQ1osS0FBSyxDQUFDYSxVQUFVO0FBQUE7QUFBQTtBQUNmO0FBQUFiLEtBQUEsQ0FBQVksYUFBQSxDQUFDVixHQUFHO0FBQUE7QUFBQSxJQUFFLENBQ1UsQ0FDcEIsQ0FBQyIsImlnbm9yZUxpc3QiOltdfQ==

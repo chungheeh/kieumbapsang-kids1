@@ -1,0 +1,11 @@
+# Task ID: 3
+# Title: Add Mode Switch Icon to Header
+# Status: pending
+# Dependencies: 1
+# Priority: medium
+# Description: Display a mode switch icon (Sparkles/LayoutGrid) in the header for quick mode changes.
+# Details:
+Use lucide-react icons. Show Sparkles in Kids Mode, LayoutGrid in Default. Clicking triggers confirmation dialog and mode change.
+
+# Test Strategy:
+UI test: icon matches mode, clicking triggers dialog, mode changes and persists.

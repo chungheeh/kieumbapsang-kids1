@@ -1,0 +1,11 @@
+# Task ID: 1
+# Title: Set Up Mode State Management (Context/Zustand)
+# Status: pending
+# Dependencies: None
+# Priority: high
+# Description: Implement a global state management system to track and update the current mode (Kids/Default) across the app.
+# Details:
+Create a Zustand store or React Context with the ModeState interface. Ensure it exposes isKidsMode and setKidsMode. Integrate with React Query and UserContext for seamless state updates. Persist mode selection in localStorage and hydrate on app load.
+
+# Test Strategy:
+Unit test store/context logic for correct state transitions and localStorage sync. Mock localStorage in tests.

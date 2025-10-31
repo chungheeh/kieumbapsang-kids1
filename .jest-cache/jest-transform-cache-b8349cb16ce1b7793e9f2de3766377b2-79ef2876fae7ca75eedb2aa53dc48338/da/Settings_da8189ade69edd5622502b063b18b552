@@ -1,0 +1,717 @@
+62b2ad97c34df1b92750db322c4a0436
+"use strict";
+
+/* istanbul ignore next */
+function cov_1sufr9bgmj() {
+  var path = "/Users/chungheehan/Downloads/yoonseon-main/src/pages/Settings.tsx";
+  var hash = "6c154a86a059a059057595a280e55f12503a3b4c";
+  var global = new Function("return this")();
+  var gcv = "__coverage__";
+  var coverageData = {
+    path: "/Users/chungheehan/Downloads/yoonseon-main/src/pages/Settings.tsx",
+    statementMap: {
+      "0": {
+        start: {
+          line: 2,
+          column: 15
+        },
+        end: {
+          line: 12,
+          column: 1
+        }
+      },
+      "1": {
+        start: {
+          line: 3,
+          column: 4
+        },
+        end: {
+          line: 10,
+          column: 6
+        }
+      },
+      "2": {
+        start: {
+          line: 4,
+          column: 8
+        },
+        end: {
+          line: 8,
+          column: 9
+        }
+      },
+      "3": {
+        start: {
+          line: 4,
+          column: 24
+        },
+        end: {
+          line: 4,
+          column: 25
+        }
+      },
+      "4": {
+        start: {
+          line: 4,
+          column: 31
+        },
+        end: {
+          line: 4,
+          column: 47
+        }
+      },
+      "5": {
+        start: {
+          line: 5,
+          column: 12
+        },
+        end: {
+          line: 5,
+          column: 29
+        }
+      },
+      "6": {
+        start: {
+          line: 6,
+          column: 12
+        },
+        end: {
+          line: 7,
+          column: 28
+        }
+      },
+      "7": {
+        start: {
+          line: 6,
+          column: 29
+        },
+        end: {
+          line: 7,
+          column: 28
+        }
+      },
+      "8": {
+        start: {
+          line: 7,
+          column: 16
+        },
+        end: {
+          line: 7,
+          column: 28
+        }
+      },
+      "9": {
+        start: {
+          line: 9,
+          column: 8
+        },
+        end: {
+          line: 9,
+          column: 17
+        }
+      },
+      "10": {
+        start: {
+          line: 11,
+          column: 4
+        },
+        end: {
+          line: 11,
+          column: 43
+        }
+      },
+      "11": {
+        start: {
+          line: 13,
+          column: 22
+        },
+        end: {
+          line: 15,
+          column: 1
+        }
+      },
+      "12": {
+        start: {
+          line: 14,
+          column: 4
+        },
+        end: {
+          line: 14,
+          column: 62
+        }
+      },
+      "13": {
+        start: {
+          line: 16,
+          column: 0
+        },
+        end: {
+          line: 16,
+          column: 62
+        }
+      },
+      "14": {
+        start: {
+          line: 17,
+          column: 0
+        },
+        end: {
+          line: 17,
+          column: 30
+        }
+      },
+      "15": {
+        start: {
+          line: 18,
+          column: 20
+        },
+        end: {
+          line: 18,
+          column: 48
+        }
+      },
+      "16": {
+        start: {
+          line: 19,
+          column: 14
+        },
+        end: {
+          line: 19,
+          column: 47
+        }
+      },
+      "17": {
+        start: {
+          line: 20,
+          column: 12
+        },
+        end: {
+          line: 20,
+          column: 56
+        }
+      },
+      "18": {
+        start: {
+          line: 21,
+          column: 19
+        },
+        end: {
+          line: 23,
+          column: 1
+        }
+      },
+      "19": {
+        start: {
+          line: 22,
+          column: 4
+        },
+        end: {
+          line: 22,
+          column: 349
+        }
+      },
+      "20": {
+        start: {
+          line: 24,
+          column: 0
+        },
+        end: {
+          line: 24,
+          column: 36
+        }
+      }
+    },
+    fnMap: {
+      "0": {
+        name: "(anonymous_0)",
+        decl: {
+          start: {
+            line: 2,
+            column: 42
+          },
+          end: {
+            line: 2,
+            column: 43
+          }
+        },
+        loc: {
+          start: {
+            line: 2,
+            column: 54
+          },
+          end: {
+            line: 12,
+            column: 1
+          }
+        },
+        line: 2
+      },
+      "1": {
+        name: "(anonymous_1)",
+        decl: {
+          start: {
+            line: 3,
+            column: 32
+          },
+          end: {
+            line: 3,
+            column: 33
+          }
+        },
+        loc: {
+          start: {
+            line: 3,
+            column: 44
+          },
+          end: {
+            line: 10,
+            column: 5
+          }
+        },
+        line: 3
+      },
+      "2": {
+        name: "(anonymous_2)",
+        decl: {
+          start: {
+            line: 13,
+            column: 56
+          },
+          end: {
+            line: 13,
+            column: 57
+          }
+        },
+        loc: {
+          start: {
+            line: 13,
+            column: 71
+          },
+          end: {
+            line: 15,
+            column: 1
+          }
+        },
+        line: 13
+      },
+      "3": {
+        name: "(anonymous_3)",
+        decl: {
+          start: {
+            line: 21,
+            column: 19
+          },
+          end: {
+            line: 21,
+            column: 20
+          }
+        },
+        loc: {
+          start: {
+            line: 21,
+            column: 31
+          },
+          end: {
+            line: 23,
+            column: 1
+          }
+        },
+        line: 21
+      }
+    },
+    branchMap: {
+      "0": {
+        loc: {
+          start: {
+            line: 2,
+            column: 15
+          },
+          end: {
+            line: 12,
+            column: 1
+          }
+        },
+        type: "binary-expr",
+        locations: [{
+          start: {
+            line: 2,
+            column: 16
+          },
+          end: {
+            line: 2,
+            column: 20
+          }
+        }, {
+          start: {
+            line: 2,
+            column: 24
+          },
+          end: {
+            line: 2,
+            column: 37
+          }
+        }, {
+          start: {
+            line: 2,
+            column: 42
+          },
+          end: {
+            line: 12,
+            column: 1
+          }
+        }],
+        line: 2
+      },
+      "1": {
+        loc: {
+          start: {
+            line: 3,
+            column: 15
+          },
+          end: {
+            line: 10,
+            column: 5
+          }
+        },
+        type: "binary-expr",
+        locations: [{
+          start: {
+            line: 3,
+            column: 15
+          },
+          end: {
+            line: 3,
+            column: 28
+          }
+        }, {
+          start: {
+            line: 3,
+            column: 32
+          },
+          end: {
+            line: 10,
+            column: 5
+          }
+        }],
+        line: 3
+      },
+      "2": {
+        loc: {
+          start: {
+            line: 6,
+            column: 29
+          },
+          end: {
+            line: 7,
+            column: 28
+          }
+        },
+        type: "if",
+        locations: [{
+          start: {
+            line: 6,
+            column: 29
+          },
+          end: {
+            line: 7,
+            column: 28
+          }
+        }, {
+          start: {
+            line: undefined,
+            column: undefined
+          },
+          end: {
+            line: undefined,
+            column: undefined
+          }
+        }],
+        line: 6
+      },
+      "3": {
+        loc: {
+          start: {
+            line: 13,
+            column: 22
+          },
+          end: {
+            line: 15,
+            column: 1
+          }
+        },
+        type: "binary-expr",
+        locations: [{
+          start: {
+            line: 13,
+            column: 23
+          },
+          end: {
+            line: 13,
+            column: 27
+          }
+        }, {
+          start: {
+            line: 13,
+            column: 31
+          },
+          end: {
+            line: 13,
+            column: 51
+          }
+        }, {
+          start: {
+            line: 13,
+            column: 56
+          },
+          end: {
+            line: 15,
+            column: 1
+          }
+        }],
+        line: 13
+      },
+      "4": {
+        loc: {
+          start: {
+            line: 14,
+            column: 11
+          },
+          end: {
+            line: 14,
+            column: 61
+          }
+        },
+        type: "cond-expr",
+        locations: [{
+          start: {
+            line: 14,
+            column: 37
+          },
+          end: {
+            line: 14,
+            column: 40
+          }
+        }, {
+          start: {
+            line: 14,
+            column: 43
+          },
+          end: {
+            line: 14,
+            column: 61
+          }
+        }],
+        line: 14
+      },
+      "5": {
+        loc: {
+          start: {
+            line: 14,
+            column: 12
+          },
+          end: {
+            line: 14,
+            column: 33
+          }
+        },
+        type: "binary-expr",
+        locations: [{
+          start: {
+            line: 14,
+            column: 12
+          },
+          end: {
+            line: 14,
+            column: 15
+          }
+        }, {
+          start: {
+            line: 14,
+            column: 19
+          },
+          end: {
+            line: 14,
+            column: 33
+          }
+        }],
+        line: 14
+      }
+    },
+    s: {
+      "0": 0,
+      "1": 0,
+      "2": 0,
+      "3": 0,
+      "4": 0,
+      "5": 0,
+      "6": 0,
+      "7": 0,
+      "8": 0,
+      "9": 0,
+      "10": 0,
+      "11": 0,
+      "12": 0,
+      "13": 0,
+      "14": 0,
+      "15": 0,
+      "16": 0,
+      "17": 0,
+      "18": 0,
+      "19": 0,
+      "20": 0
+    },
+    f: {
+      "0": 0,
+      "1": 0,
+      "2": 0,
+      "3": 0
+    },
+    b: {
+      "0": [0, 0, 0],
+      "1": [0, 0],
+      "2": [0, 0],
+      "3": [0, 0, 0],
+      "4": [0, 0],
+      "5": [0, 0]
+    },
+    inputSourceMap: {
+      file: "/Users/chungheehan/Downloads/yoonseon-main/src/pages/Settings.tsx",
+      mappings: ";;;;;;;;;;;;;;;;;;AAAA,gDAA0B;AAC1B,yDAAwD;AAEjD,IAAM,YAAY,GAAa;IACpC,OAAO,CACL,0CAAK,SAAS,EAAC,4BAA4B,iBACzC,wCAAI,SAAS,EAAC,yBAAyB,kCAAQ,EAE/C,yCAAK,SAAS,EAAC,WAAW,gBACxB,uBAAC,SAAG,KAAG,IACH,KACF,CACP,CAAC;AACJ,CAAC,CAAC;AAVW,QAAA,YAAY,gBAUvB",
+      names: [],
+      sources: ["/Users/chungheehan/Downloads/yoonseon-main/src/pages/Settings.tsx"],
+      sourcesContent: ["import React from 'react';\nimport { FAQ } from '../features/mypage/components/FAQ';\n\nexport const SettingsPage: React.FC = () => {\n  return (\n    <div className=\"max-w-lg mx-auto px-4 py-6\">\n      <h1 className=\"text-2xl font-bold mb-6\">\uC124\uC815</h1>\n      \n      <div className=\"space-y-6\">\n        <FAQ />\n      </div>\n    </div>\n  );\n};\n"],
+      version: 3
+    },
+    _coverageSchema: "1a1c01bbd47fc00a2c39e90264f33305004495a9",
+    hash: "6c154a86a059a059057595a280e55f12503a3b4c"
+  };
+  var coverage = global[gcv] || (global[gcv] = {});
+  if (!coverage[path] || coverage[path].hash !== hash) {
+    coverage[path] = coverageData;
+  }
+  var actualCoverage = coverage[path];
+  {
+    // @ts-ignore
+    cov_1sufr9bgmj = function () {
+      return actualCoverage;
+    };
+  }
+  return actualCoverage;
+}
+cov_1sufr9bgmj();
+var __assign =
+/* istanbul ignore next */
+(cov_1sufr9bgmj().s[0]++,
+/* istanbul ignore next */
+(cov_1sufr9bgmj().b[0][0]++, this) &&
+/* istanbul ignore next */
+(cov_1sufr9bgmj().b[0][1]++, this.__assign) ||
+/* istanbul ignore next */
+(cov_1sufr9bgmj().b[0][2]++, function () {
+  /* istanbul ignore next */
+  cov_1sufr9bgmj().f[0]++;
+  cov_1sufr9bgmj().s[1]++;
+  __assign =
+  /* istanbul ignore next */
+  (cov_1sufr9bgmj().b[1][0]++, Object.assign) ||
+  /* istanbul ignore next */
+  (cov_1sufr9bgmj().b[1][1]++, function (t) {
+    /* istanbul ignore next */
+    cov_1sufr9bgmj().f[1]++;
+    cov_1sufr9bgmj().s[2]++;
+    for (var s, i =
+      /* istanbul ignore next */
+      (cov_1sufr9bgmj().s[3]++, 1), n =
+      /* istanbul ignore next */
+      (cov_1sufr9bgmj().s[4]++, arguments.length); i < n; i++) {
+      /* istanbul ignore next */
+      cov_1sufr9bgmj().s[5]++;
+      s = arguments[i];
+      /* istanbul ignore next */
+      cov_1sufr9bgmj().s[6]++;
+      for (var p in s) {
+        /* istanbul ignore next */
+        cov_1sufr9bgmj().s[7]++;
+        if (Object.prototype.hasOwnProperty.call(s, p)) {
+          /* istanbul ignore next */
+          cov_1sufr9bgmj().b[2][0]++;
+          cov_1sufr9bgmj().s[8]++;
+          t[p] = s[p];
+        } else
+        /* istanbul ignore next */
+        {
+          cov_1sufr9bgmj().b[2][1]++;
+        }
+      }
+    }
+    /* istanbul ignore next */
+    cov_1sufr9bgmj().s[9]++;
+    return t;
+  });
+  /* istanbul ignore next */
+  cov_1sufr9bgmj().s[10]++;
+  return __assign.apply(this, arguments);
+}));
+var __importDefault =
+/* istanbul ignore next */
+(cov_1sufr9bgmj().s[11]++,
+/* istanbul ignore next */
+(cov_1sufr9bgmj().b[3][0]++, this) &&
+/* istanbul ignore next */
+(cov_1sufr9bgmj().b[3][1]++, this.__importDefault) ||
+/* istanbul ignore next */
+(cov_1sufr9bgmj().b[3][2]++, function (mod) {
+  /* istanbul ignore next */
+  cov_1sufr9bgmj().f[2]++;
+  cov_1sufr9bgmj().s[12]++;
+  return /* istanbul ignore next */(cov_1sufr9bgmj().b[5][0]++, mod) &&
+  /* istanbul ignore next */
+  (cov_1sufr9bgmj().b[5][1]++, mod.__esModule) ?
+  /* istanbul ignore next */
+  (cov_1sufr9bgmj().b[4][0]++, mod) :
+  /* istanbul ignore next */
+  (cov_1sufr9bgmj().b[4][1]++, {
+    "default": mod
+  });
+}));
+/* istanbul ignore next */
+cov_1sufr9bgmj().s[13]++;
+Object.defineProperty(exports, "__esModule", {
+  value: true
+});
+/* istanbul ignore next */
+cov_1sufr9bgmj().s[14]++;
+exports.SettingsPage = void 0;
+var jsx_runtime_1 =
+/* istanbul ignore next */
+(cov_1sufr9bgmj().s[15]++, require("react/jsx-runtime"));
+var react_1 =
+/* istanbul ignore next */
+(cov_1sufr9bgmj().s[16]++, __importDefault(require("react")));
+var FAQ_1 =
+/* istanbul ignore next */
+(cov_1sufr9bgmj().s[17]++, require("../features/mypage/components/FAQ"));
+/* istanbul ignore next */
+cov_1sufr9bgmj().s[18]++;
+var SettingsPage = function () {
+  /* istanbul ignore next */
+  cov_1sufr9bgmj().f[3]++;
+  cov_1sufr9bgmj().s[19]++;
+  return (0, jsx_runtime_1.jsxs)("div", __assign({
+    className: "max-w-lg mx-auto px-4 py-6"
+  }, {
+    children: [(0, jsx_runtime_1.jsx)("h1", __assign({
+      className: "text-2xl font-bold mb-6"
+    }, {
+      children: "\uC124\uC815"
+    })), (0, jsx_runtime_1.jsx)("div", __assign({
+      className: "space-y-6"
+    }, {
+      children: (0, jsx_runtime_1.jsx)(FAQ_1.FAQ, {})
+    }))]
+  }));
+};
+/* istanbul ignore next */
+cov_1sufr9bgmj().s[20]++;
+exports.SettingsPage = SettingsPage;
+//# sourceMappingURL=data:application/json;charset=utf-8;base64,eyJ2ZXJzaW9uIjozLCJuYW1lcyI6WyJyZWFjdF8xIiwiY292XzFzdWZyOWJnbWoiLCJzIiwiX19pbXBvcnREZWZhdWx0IiwicmVxdWlyZSIsIkZBUV8xIiwiU2V0dGluZ3NQYWdlIiwiZiIsImpzeF9ydW50aW1lXzEiLCJqc3hzIiwiX19hc3NpZ24iLCJjbGFzc05hbWUiLCJjaGlsZHJlbiIsImpzeCIsIkZBUSIsImV4cG9ydHMiXSwic291cmNlcyI6WyIvVXNlcnMvY2h1bmdoZWVoYW4vRG93bmxvYWRzL3lvb25zZW9uLW1haW4vc3JjL3BhZ2VzL1NldHRpbmdzLnRzeCJdLCJzb3VyY2VzQ29udGVudCI6WyJpbXBvcnQgUmVhY3QgZnJvbSAncmVhY3QnO1xuaW1wb3J0IHsgRkFRIH0gZnJvbSAnLi4vZmVhdHVyZXMvbXlwYWdlL2NvbXBvbmVudHMvRkFRJztcblxuZXhwb3J0IGNvbnN0IFNldHRpbmdzUGFnZTogUmVhY3QuRkMgPSAoKSA9PiB7XG4gIHJldHVybiAoXG4gICAgPGRpdiBjbGFzc05hbWU9XCJtYXgtdy1sZyBteC1hdXRvIHB4LTQgcHktNlwiPlxuICAgICAgPGgxIGNsYXNzTmFtZT1cInRleHQtMnhsIGZvbnQtYm9sZCBtYi02XCI+7ISk7KCVPC9oMT5cbiAgICAgIFxuICAgICAgPGRpdiBjbGFzc05hbWU9XCJzcGFjZS15LTZcIj5cbiAgICAgICAgPEZBUSAvPlxuICAgICAgPC9kaXY+XG4gICAgPC9kaXY+XG4gICk7XG59O1xuIl0sIm1hcHBpbmdzIjoiOzs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7OztBQUFBLElBQUFBLE9BQUE7QUFBQTtBQUFBLENBQUFDLGNBQUEsR0FBQUMsQ0FBQSxRQUFBQyxlQUFBLENBQUFDLE9BQUE7QUFDQSxJQUFBQyxLQUFBO0FBQUE7QUFBQSxDQUFBSixjQUFBLEdBQUFDLENBQUEsUUFBQUUsT0FBQTtBQUF3RDtBQUFBSCxjQUFBLEdBQUFDLENBQUE7QUFFakQsSUFBTUksWUFBWSxHQUFhLFNBQUFBLENBQUE7RUFBQTtFQUFBTCxjQUFBLEdBQUFNLENBQUE7RUFBQU4sY0FBQSxHQUFBQyxDQUFBO0VBQ3BDLE9BQ0UsSUFBQU0sYUFBQSxDQUFBQyxJQUFBLFNBQUFDLFFBQUE7SUFBS0MsU0FBUyxFQUFDO0VBQTRCO0lBQUFDLFFBQUEsR0FDekMsSUFBQUosYUFBQSxDQUFBSyxHQUFBLFFBQUFILFFBQUE7TUFBSUMsU0FBUyxFQUFDO0lBQXlCO01BQUFDLFFBQUE7SUFBQSxHQUFRLEVBRS9DLElBQUFKLGFBQUEsQ0FBQUssR0FBQSxTQUFBSCxRQUFBO01BQUtDLFNBQVMsRUFBQztJQUFXO01BQUFDLFFBQUEsRUFDeEIsSUFBQUosYUFBQSxDQUFBSyxHQUFBLEVBQUNSLEtBQUEsQ0FBQVMsR0FBRztJQUFHLEdBQ0g7RUFBQSxHQUNGO0FBRVYsQ0FBQztBQUFDO0FBQUFiLGNBQUEsR0FBQUMsQ0FBQTtBQVZXYSxPQUFBLENBQUFULFlBQVksR0FBQUEsWUFBQSIsImlnbm9yZUxpc3QiOltdfQ==

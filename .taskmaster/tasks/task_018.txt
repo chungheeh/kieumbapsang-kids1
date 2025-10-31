@@ -1,0 +1,11 @@
+# Task ID: 18
+# Title: Testing: Unit, Integration, and UI
+# Status: pending
+# Dependencies: 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17
+# Priority: high
+# Description: Write and execute tests for mode switching, achievements, nutrition logic, and UI rendering.
+# Details:
+Use Jest/React Testing Library for unit/integration tests. Cover mode logic, achievement calculations, nutrition progress, and all Kids Mode UI. Include performance and animation smoothness checks.
+
+# Test Strategy:
+Automated test suite: >90% coverage, manual exploratory testing for edge cases.

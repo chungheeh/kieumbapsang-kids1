@@ -1,0 +1,11 @@
+# Task ID: 12
+# Title: Implement AddMealButton with Modal Input
+# Status: pending
+# Dependencies: 5
+# Priority: medium
+# Description: Create a large, prominent Add Meal button that opens a modal for camera/manual input.
+# Details:
+Button uses large icon and label. Modal offers camera (CameraModal) or manual (ManualInputModal) input. Use @radix-ui/dialog for modal.
+
+# Test Strategy:
+UI test: button is visible, modal opens, both input methods function.

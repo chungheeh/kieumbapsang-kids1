@@ -1,0 +1,1719 @@
+c8b5a31d6f52d6623a8749c6310796e8
+"use strict";
+
+/* istanbul ignore next */
+function cov_2nmbcnu7fd() {
+  var path = "/Users/chungheehan/Downloads/yoonseon-main/src/features/meals/components/NutritionChart.tsx";
+  var hash = "bbeaf31e2c4629f7a3dafe5cd756f14381e2837c";
+  var global = new Function("return this")();
+  var gcv = "__coverage__";
+  var coverageData = {
+    path: "/Users/chungheehan/Downloads/yoonseon-main/src/features/meals/components/NutritionChart.tsx",
+    statementMap: {
+      "0": {
+        start: {
+          line: 2,
+          column: 15
+        },
+        end: {
+          line: 12,
+          column: 1
+        }
+      },
+      "1": {
+        start: {
+          line: 3,
+          column: 4
+        },
+        end: {
+          line: 10,
+          column: 6
+        }
+      },
+      "2": {
+        start: {
+          line: 4,
+          column: 8
+        },
+        end: {
+          line: 8,
+          column: 9
+        }
+      },
+      "3": {
+        start: {
+          line: 4,
+          column: 24
+        },
+        end: {
+          line: 4,
+          column: 25
+        }
+      },
+      "4": {
+        start: {
+          line: 4,
+          column: 31
+        },
+        end: {
+          line: 4,
+          column: 47
+        }
+      },
+      "5": {
+        start: {
+          line: 5,
+          column: 12
+        },
+        end: {
+          line: 5,
+          column: 29
+        }
+      },
+      "6": {
+        start: {
+          line: 6,
+          column: 12
+        },
+        end: {
+          line: 7,
+          column: 28
+        }
+      },
+      "7": {
+        start: {
+          line: 6,
+          column: 29
+        },
+        end: {
+          line: 7,
+          column: 28
+        }
+      },
+      "8": {
+        start: {
+          line: 7,
+          column: 16
+        },
+        end: {
+          line: 7,
+          column: 28
+        }
+      },
+      "9": {
+        start: {
+          line: 9,
+          column: 8
+        },
+        end: {
+          line: 9,
+          column: 17
+        }
+      },
+      "10": {
+        start: {
+          line: 11,
+          column: 4
+        },
+        end: {
+          line: 11,
+          column: 43
+        }
+      },
+      "11": {
+        start: {
+          line: 13,
+          column: 22
+        },
+        end: {
+          line: 15,
+          column: 1
+        }
+      },
+      "12": {
+        start: {
+          line: 14,
+          column: 4
+        },
+        end: {
+          line: 14,
+          column: 62
+        }
+      },
+      "13": {
+        start: {
+          line: 16,
+          column: 0
+        },
+        end: {
+          line: 16,
+          column: 62
+        }
+      },
+      "14": {
+        start: {
+          line: 17,
+          column: 0
+        },
+        end: {
+          line: 17,
+          column: 32
+        }
+      },
+      "15": {
+        start: {
+          line: 18,
+          column: 20
+        },
+        end: {
+          line: 18,
+          column: 48
+        }
+      },
+      "16": {
+        start: {
+          line: 19,
+          column: 14
+        },
+        end: {
+          line: 19,
+          column: 47
+        }
+      },
+      "17": {
+        start: {
+          line: 20,
+          column: 21
+        },
+        end: {
+          line: 84,
+          column: 1
+        }
+      },
+      "18": {
+        start: {
+          line: 21,
+          column: 16
+        },
+        end: {
+          line: 21,
+          column: 24
+        }
+      },
+      "19": {
+        start: {
+          line: 21,
+          column: 33
+        },
+        end: {
+          line: 21,
+          column: 40
+        }
+      },
+      "20": {
+        start: {
+          line: 22,
+          column: 25
+        },
+        end: {
+          line: 42,
+          column: 6
+        }
+      },
+      "21": {
+        start: {
+          line: 22,
+          column: 63
+        },
+        end: {
+          line: 32,
+          column: 7
+        }
+      },
+      "22": {
+        start: {
+          line: 44,
+          column: 25
+        },
+        end: {
+          line: 53,
+          column: 63
+        }
+      },
+      "23": {
+        start: {
+          line: 53,
+          column: 31
+        },
+        end: {
+          line: 53,
+          column: 60
+        }
+      },
+      "24": {
+        start: {
+          line: 55,
+          column: 21
+        },
+        end: {
+          line: 55,
+          column: 96
+        }
+      },
+      "25": {
+        start: {
+          line: 55,
+          column: 66
+        },
+        end: {
+          line: 55,
+          column: 90
+        }
+      },
+      "26": {
+        start: {
+          line: 57,
+          column: 17
+        },
+        end: {
+          line: 57,
+          column: 19
+        }
+      },
+      "27": {
+        start: {
+          line: 58,
+          column: 24
+        },
+        end: {
+          line: 58,
+          column: 44
+        }
+      },
+      "28": {
+        start: {
+          line: 60,
+          column: 24
+        },
+        end: {
+          line: 60,
+          column: 25
+        }
+      },
+      "29": {
+        start: {
+          line: 61,
+          column: 20
+        },
+        end: {
+          line: 67,
+          column: 6
+        }
+      },
+      "30": {
+        start: {
+          line: 62,
+          column: 25
+        },
+        end: {
+          line: 62,
+          column: 77
+        }
+      },
+      "31": {
+        start: {
+          line: 63,
+          column: 27
+        },
+        end: {
+          line: 63,
+          column: 61
+        }
+      },
+      "32": {
+        start: {
+          line: 64,
+          column: 21
+        },
+        end: {
+          line: 64,
+          column: 34
+        }
+      },
+      "33": {
+        start: {
+          line: 65,
+          column: 8
+        },
+        end: {
+          line: 65,
+          column: 38
+        }
+      },
+      "34": {
+        start: {
+          line: 66,
+          column: 8
+        },
+        end: {
+          line: 66,
+          column: 116
+        }
+      },
+      "35": {
+        start: {
+          line: 68,
+          column: 21
+        },
+        end: {
+          line: 77,
+          column: 5
+        }
+      },
+      "36": {
+        start: {
+          line: 69,
+          column: 20
+        },
+        end: {
+          line: 69,
+          column: 30
+        }
+      },
+      "37": {
+        start: {
+          line: 70,
+          column: 8
+        },
+        end: {
+          line: 72,
+          column: 9
+        }
+      },
+      "38": {
+        start: {
+          line: 71,
+          column: 12
+        },
+        end: {
+          line: 71,
+          column: 24
+        }
+      },
+      "39": {
+        start: {
+          line: 73,
+          column: 8
+        },
+        end: {
+          line: 76,
+          column: 11
+        }
+      },
+      "40": {
+        start: {
+          line: 78,
+          column: 4
+        },
+        end: {
+          line: 80,
+          column: 5
+        }
+      },
+      "41": {
+        start: {
+          line: 79,
+          column: 8
+        },
+        end: {
+          line: 79,
+          column: 20
+        }
+      },
+      "42": {
+        start: {
+          line: 81,
+          column: 4
+        },
+        end: {
+          line: 83,
+          column: 1028
+        }
+      },
+      "43": {
+        start: {
+          line: 81,
+          column: 1121
+        },
+        end: {
+          line: 83,
+          column: 49
+        }
+      },
+      "44": {
+        start: {
+          line: 83,
+          column: 201
+        },
+        end: {
+          line: 83,
+          column: 1014
+        }
+      },
+      "45": {
+        start: {
+          line: 85,
+          column: 0
+        },
+        end: {
+          line: 85,
+          column: 40
+        }
+      }
+    },
+    fnMap: {
+      "0": {
+        name: "(anonymous_0)",
+        decl: {
+          start: {
+            line: 2,
+            column: 42
+          },
+          end: {
+            line: 2,
+            column: 43
+          }
+        },
+        loc: {
+          start: {
+            line: 2,
+            column: 54
+          },
+          end: {
+            line: 12,
+            column: 1
+          }
+        },
+        line: 2
+      },
+      "1": {
+        name: "(anonymous_1)",
+        decl: {
+          start: {
+            line: 3,
+            column: 32
+          },
+          end: {
+            line: 3,
+            column: 33
+          }
+        },
+        loc: {
+          start: {
+            line: 3,
+            column: 44
+          },
+          end: {
+            line: 10,
+            column: 5
+          }
+        },
+        line: 3
+      },
+      "2": {
+        name: "(anonymous_2)",
+        decl: {
+          start: {
+            line: 13,
+            column: 56
+          },
+          end: {
+            line: 13,
+            column: 57
+          }
+        },
+        loc: {
+          start: {
+            line: 13,
+            column: 71
+          },
+          end: {
+            line: 15,
+            column: 1
+          }
+        },
+        line: 13
+      },
+      "3": {
+        name: "(anonymous_3)",
+        decl: {
+          start: {
+            line: 20,
+            column: 21
+          },
+          end: {
+            line: 20,
+            column: 22
+          }
+        },
+        loc: {
+          start: {
+            line: 20,
+            column: 35
+          },
+          end: {
+            line: 84,
+            column: 1
+          }
+        },
+        line: 20
+      },
+      "4": {
+        name: "(anonymous_4)",
+        decl: {
+          start: {
+            line: 22,
+            column: 38
+          },
+          end: {
+            line: 22,
+            column: 39
+          }
+        },
+        loc: {
+          start: {
+            line: 22,
+            column: 61
+          },
+          end: {
+            line: 32,
+            column: 9
+          }
+        },
+        line: 22
+      },
+      "5": {
+        name: "(anonymous_5)",
+        decl: {
+          start: {
+            line: 53,
+            column: 13
+          },
+          end: {
+            line: 53,
+            column: 14
+          }
+        },
+        loc: {
+          start: {
+            line: 53,
+            column: 29
+          },
+          end: {
+            line: 53,
+            column: 62
+          }
+        },
+        line: 53
+      },
+      "6": {
+        name: "(anonymous_6)",
+        decl: {
+          start: {
+            line: 55,
+            column: 43
+          },
+          end: {
+            line: 55,
+            column: 44
+          }
+        },
+        loc: {
+          start: {
+            line: 55,
+            column: 64
+          },
+          end: {
+            line: 55,
+            column: 92
+          }
+        },
+        line: 55
+      },
+      "7": {
+        name: "(anonymous_7)",
+        decl: {
+          start: {
+            line: 61,
+            column: 39
+          },
+          end: {
+            line: 61,
+            column: 40
+          }
+        },
+        loc: {
+          start: {
+            line: 61,
+            column: 55
+          },
+          end: {
+            line: 67,
+            column: 5
+          }
+        },
+        line: 61
+      },
+      "8": {
+        name: "(anonymous_8)",
+        decl: {
+          start: {
+            line: 68,
+            column: 21
+          },
+          end: {
+            line: 68,
+            column: 22
+          }
+        },
+        loc: {
+          start: {
+            line: 68,
+            column: 37
+          },
+          end: {
+            line: 77,
+            column: 5
+          }
+        },
+        line: 68
+      },
+      "9": {
+        name: "(anonymous_9)",
+        decl: {
+          start: {
+            line: 81,
+            column: 1096
+          },
+          end: {
+            line: 81,
+            column: 1097
+          }
+        },
+        loc: {
+          start: {
+            line: 81,
+            column: 1119
+          },
+          end: {
+            line: 83,
+            column: 51
+          }
+        },
+        line: 81
+      },
+      "10": {
+        name: "(anonymous_10)",
+        decl: {
+          start: {
+            line: 83,
+            column: 183
+          },
+          end: {
+            line: 83,
+            column: 184
+          }
+        },
+        loc: {
+          start: {
+            line: 83,
+            column: 199
+          },
+          end: {
+            line: 83,
+            column: 1016
+          }
+        },
+        line: 83
+      }
+    },
+    branchMap: {
+      "0": {
+        loc: {
+          start: {
+            line: 2,
+            column: 15
+          },
+          end: {
+            line: 12,
+            column: 1
+          }
+        },
+        type: "binary-expr",
+        locations: [{
+          start: {
+            line: 2,
+            column: 16
+          },
+          end: {
+            line: 2,
+            column: 20
+          }
+        }, {
+          start: {
+            line: 2,
+            column: 24
+          },
+          end: {
+            line: 2,
+            column: 37
+          }
+        }, {
+          start: {
+            line: 2,
+            column: 42
+          },
+          end: {
+            line: 12,
+            column: 1
+          }
+        }],
+        line: 2
+      },
+      "1": {
+        loc: {
+          start: {
+            line: 3,
+            column: 15
+          },
+          end: {
+            line: 10,
+            column: 5
+          }
+        },
+        type: "binary-expr",
+        locations: [{
+          start: {
+            line: 3,
+            column: 15
+          },
+          end: {
+            line: 3,
+            column: 28
+          }
+        }, {
+          start: {
+            line: 3,
+            column: 32
+          },
+          end: {
+            line: 10,
+            column: 5
+          }
+        }],
+        line: 3
+      },
+      "2": {
+        loc: {
+          start: {
+            line: 6,
+            column: 29
+          },
+          end: {
+            line: 7,
+            column: 28
+          }
+        },
+        type: "if",
+        locations: [{
+          start: {
+            line: 6,
+            column: 29
+          },
+          end: {
+            line: 7,
+            column: 28
+          }
+        }, {
+          start: {
+            line: undefined,
+            column: undefined
+          },
+          end: {
+            line: undefined,
+            column: undefined
+          }
+        }],
+        line: 6
+      },
+      "3": {
+        loc: {
+          start: {
+            line: 13,
+            column: 22
+          },
+          end: {
+            line: 15,
+            column: 1
+          }
+        },
+        type: "binary-expr",
+        locations: [{
+          start: {
+            line: 13,
+            column: 23
+          },
+          end: {
+            line: 13,
+            column: 27
+          }
+        }, {
+          start: {
+            line: 13,
+            column: 31
+          },
+          end: {
+            line: 13,
+            column: 51
+          }
+        }, {
+          start: {
+            line: 13,
+            column: 56
+          },
+          end: {
+            line: 15,
+            column: 1
+          }
+        }],
+        line: 13
+      },
+      "4": {
+        loc: {
+          start: {
+            line: 14,
+            column: 11
+          },
+          end: {
+            line: 14,
+            column: 61
+          }
+        },
+        type: "cond-expr",
+        locations: [{
+          start: {
+            line: 14,
+            column: 37
+          },
+          end: {
+            line: 14,
+            column: 40
+          }
+        }, {
+          start: {
+            line: 14,
+            column: 43
+          },
+          end: {
+            line: 14,
+            column: 61
+          }
+        }],
+        line: 14
+      },
+      "5": {
+        loc: {
+          start: {
+            line: 14,
+            column: 12
+          },
+          end: {
+            line: 14,
+            column: 33
+          }
+        },
+        type: "binary-expr",
+        locations: [{
+          start: {
+            line: 14,
+            column: 12
+          },
+          end: {
+            line: 14,
+            column: 15
+          }
+        }, {
+          start: {
+            line: 14,
+            column: 19
+          },
+          end: {
+            line: 14,
+            column: 33
+          }
+        }],
+        line: 14
+      },
+      "6": {
+        loc: {
+          start: {
+            line: 27,
+            column: 30
+          },
+          end: {
+            line: 27,
+            column: 45
+          }
+        },
+        type: "binary-expr",
+        locations: [{
+          start: {
+            line: 27,
+            column: 30
+          },
+          end: {
+            line: 27,
+            column: 40
+          }
+        }, {
+          start: {
+            line: 27,
+            column: 44
+          },
+          end: {
+            line: 27,
+            column: 45
+          }
+        }],
+        line: 27
+      },
+      "7": {
+        loc: {
+          start: {
+            line: 28,
+            column: 32
+          },
+          end: {
+            line: 28,
+            column: 48
+          }
+        },
+        type: "binary-expr",
+        locations: [{
+          start: {
+            line: 28,
+            column: 32
+          },
+          end: {
+            line: 28,
+            column: 43
+          }
+        }, {
+          start: {
+            line: 28,
+            column: 47
+          },
+          end: {
+            line: 28,
+            column: 48
+          }
+        }],
+        line: 28
+      },
+      "8": {
+        loc: {
+          start: {
+            line: 29,
+            column: 42
+          },
+          end: {
+            line: 29,
+            column: 63
+          }
+        },
+        type: "binary-expr",
+        locations: [{
+          start: {
+            line: 29,
+            column: 42
+          },
+          end: {
+            line: 29,
+            column: 58
+          }
+        }, {
+          start: {
+            line: 29,
+            column: 62
+          },
+          end: {
+            line: 29,
+            column: 63
+          }
+        }],
+        line: 29
+      },
+      "9": {
+        loc: {
+          start: {
+            line: 30,
+            column: 44
+          },
+          end: {
+            line: 30,
+            column: 66
+          }
+        },
+        type: "binary-expr",
+        locations: [{
+          start: {
+            line: 30,
+            column: 44
+          },
+          end: {
+            line: 30,
+            column: 61
+          }
+        }, {
+          start: {
+            line: 30,
+            column: 65
+          },
+          end: {
+            line: 30,
+            column: 66
+          }
+        }],
+        line: 30
+      },
+      "10": {
+        loc: {
+          start: {
+            line: 31,
+            column: 36
+          },
+          end: {
+            line: 31,
+            column: 54
+          }
+        },
+        type: "binary-expr",
+        locations: [{
+          start: {
+            line: 31,
+            column: 36
+          },
+          end: {
+            line: 31,
+            column: 49
+          }
+        }, {
+          start: {
+            line: 31,
+            column: 53
+          },
+          end: {
+            line: 31,
+            column: 54
+          }
+        }],
+        line: 31
+      },
+      "11": {
+        loc: {
+          start: {
+            line: 62,
+            column: 25
+          },
+          end: {
+            line: 62,
+            column: 77
+          }
+        },
+        type: "cond-expr",
+        locations: [{
+          start: {
+            line: 62,
+            column: 42
+          },
+          end: {
+            line: 62,
+            column: 73
+          }
+        }, {
+          start: {
+            line: 62,
+            column: 76
+          },
+          end: {
+            line: 62,
+            column: 77
+          }
+        }],
+        line: 62
+      },
+      "12": {
+        loc: {
+          start: {
+            line: 70,
+            column: 8
+          },
+          end: {
+            line: 72,
+            column: 9
+          }
+        },
+        type: "if",
+        locations: [{
+          start: {
+            line: 70,
+            column: 8
+          },
+          end: {
+            line: 72,
+            column: 9
+          }
+        }, {
+          start: {
+            line: undefined,
+            column: undefined
+          },
+          end: {
+            line: undefined,
+            column: undefined
+          }
+        }],
+        line: 70
+      },
+      "13": {
+        loc: {
+          start: {
+            line: 78,
+            column: 4
+          },
+          end: {
+            line: 80,
+            column: 5
+          }
+        },
+        type: "if",
+        locations: [{
+          start: {
+            line: 78,
+            column: 4
+          },
+          end: {
+            line: 80,
+            column: 5
+          }
+        }, {
+          start: {
+            line: undefined,
+            column: undefined
+          },
+          end: {
+            line: undefined,
+            column: undefined
+          }
+        }],
+        line: 78
+      }
+    },
+    s: {
+      "0": 0,
+      "1": 0,
+      "2": 0,
+      "3": 0,
+      "4": 0,
+      "5": 0,
+      "6": 0,
+      "7": 0,
+      "8": 0,
+      "9": 0,
+      "10": 0,
+      "11": 0,
+      "12": 0,
+      "13": 0,
+      "14": 0,
+      "15": 0,
+      "16": 0,
+      "17": 0,
+      "18": 0,
+      "19": 0,
+      "20": 0,
+      "21": 0,
+      "22": 0,
+      "23": 0,
+      "24": 0,
+      "25": 0,
+      "26": 0,
+      "27": 0,
+      "28": 0,
+      "29": 0,
+      "30": 0,
+      "31": 0,
+      "32": 0,
+      "33": 0,
+      "34": 0,
+      "35": 0,
+      "36": 0,
+      "37": 0,
+      "38": 0,
+      "39": 0,
+      "40": 0,
+      "41": 0,
+      "42": 0,
+      "43": 0,
+      "44": 0,
+      "45": 0
+    },
+    f: {
+      "0": 0,
+      "1": 0,
+      "2": 0,
+      "3": 0,
+      "4": 0,
+      "5": 0,
+      "6": 0,
+      "7": 0,
+      "8": 0,
+      "9": 0,
+      "10": 0
+    },
+    b: {
+      "0": [0, 0, 0],
+      "1": [0, 0],
+      "2": [0, 0],
+      "3": [0, 0, 0],
+      "4": [0, 0],
+      "5": [0, 0],
+      "6": [0, 0],
+      "7": [0, 0],
+      "8": [0, 0],
+      "9": [0, 0],
+      "10": [0, 0],
+      "11": [0, 0],
+      "12": [0, 0],
+      "13": [0, 0]
+    },
+    inputSourceMap: {
+      file: "/Users/chungheehan/Downloads/yoonseon-main/src/features/meals/components/NutritionChart.tsx",
+      mappings: ";;;;;;;;;;;;;;;;;;AAAA,gDAA0B;AAQnB,IAAM,cAAc,GAAkC,UAAC,EAAe;QAAb,KAAK,WAAA,EAAE,IAAI,UAAA;IACzE,IAAM,cAAc,GAAG,KAAK,CAAC,MAAM,CACjC,UAAC,KAAK,EAAE,IAAI,IAAK,OAAA,CAAC;QAChB,QAAQ,EAAE,KAAK,CAAC,QAAQ,GAAG,IAAI,CAAC,QAAQ;QACxC,OAAO,EAAE,KAAK,CAAC,OAAO,GAAG,IAAI,CAAC,OAAO;QACrC,KAAK,EAAE,KAAK,CAAC,KAAK,GAAG,IAAI,CAAC,KAAK;QAC/B,GAAG,EAAE,KAAK,CAAC,GAAG,GAAG,IAAI,CAAC,GAAG;QACzB,KAAK,EAAE,KAAK,CAAC,KAAK,GAAG,CAAC,IAAI,CAAC,KAAK,IAAI,CAAC,CAAC;QACtC,MAAM,EAAE,KAAK,CAAC,MAAM,GAAG,CAAC,IAAI,CAAC,MAAM,IAAI,CAAC,CAAC;QACzC,WAAW,EAAE,KAAK,CAAC,WAAW,GAAG,CAAC,IAAI,CAAC,WAAW,IAAI,CAAC,CAAC;QACxD,YAAY,EAAE,KAAK,CAAC,YAAY,GAAG,CAAC,IAAI,CAAC,YAAY,IAAI,CAAC,CAAC;QAC3D,QAAQ,EAAE,KAAK,CAAC,QAAQ,GAAG,CAAC,IAAI,CAAC,QAAQ,IAAI,CAAC,CAAC;KAChD,CAAC,EAVe,CAUf,EACF;QACE,QAAQ,EAAE,CAAC;QACX,OAAO,EAAE,CAAC;QACV,KAAK,EAAE,CAAC;QACR,GAAG,EAAE,CAAC;QACN,KAAK,EAAE,CAAC;QACR,MAAM,EAAE,CAAC;QACT,WAAW,EAAE,CAAC;QACd,YAAY,EAAE,CAAC;QACf,QAAQ,EAAE,CAAC;KACZ,CACF,CAAC;IAEF,4BAA4B;IAC5B,IAAM,cAAc,GAAG;QACrB,EAAE,IAAI,EAAE,MAAM,EAAE,KAAK,EAAE,cAAc,CAAC,KAAK,EAAE,YAAY,EAAE,cAAc,CAAC,KAAK,EAAE,IAAI,EAAE,GAAG,EAAE,KAAK,EAAE,SAAS,EAAE;QAC9G,EAAE,IAAI,EAAE,KAAK,EAAE,KAAK,EAAE,cAAc,CAAC,OAAO,EAAE,YAAY,EAAE,cAAc,CAAC,OAAO,EAAE,IAAI,EAAE,GAAG,EAAE,KAAK,EAAE,SAAS,EAAE;QACjH,EAAE,IAAI,EAAE,IAAI,EAAE,KAAK,EAAE,cAAc,CAAC,GAAG,EAAE,YAAY,EAAE,cAAc,CAAC,GAAG,EAAE,IAAI,EAAE,GAAG,EAAE,KAAK,EAAE,SAAS,EAAE;QACxG,EAAE,IAAI,EAAE,IAAI,EAAE,KAAK,EAAE,cAAc,CAAC,KAAK,EAAE,YAAY,EAAE,cAAc,CAAC,KAAK,EAAE,IAAI,EAAE,GAAG,EAAE,KAAK,EAAE,SAAS,EAAE;QAC5G,EAAE,IAAI,EAAE,MAAM,EAAE,KAAK,EAAE,cAAc,CAAC,YAAY,EAAE,YAAY,EAAE,cAAc,CAAC,YAAY,EAAE,IAAI,EAAE,GAAG,EAAE,KAAK,EAAE,SAAS,EAAE;QAC5H,EAAE,IAAI,EAAE,OAAO,EAAE,KAAK,EAAE,cAAc,CAAC,QAAQ,EAAE,YAAY,EAAE,cAAc,CAAC,QAAQ,EAAE,IAAI,EAAE,GAAG,EAAE,KAAK,EAAE,SAAS,EAAE;QACrH,EAAE,IAAI,EAAE,OAAO,EAAE,KAAK,EAAE,cAAc,CAAC,WAAW,GAAG,GAAG,EAAE,YAAY,EAAE,cAAc,CAAC,WAAW,EAAE,IAAI,EAAE,IAAI,EAAE,KAAK,EAAE,SAAS,EAAE;QAClI,EAAE,IAAI,EAAE,KAAK,EAAE,KAAK,EAAE,cAAc,CAAC,MAAM,GAAG,IAAI,EAAE,YAAY,EAAE,cAAc,CAAC,MAAM,EAAE,IAAI,EAAE,IAAI,EAAE,KAAK,EAAE,SAAS,EAAE;KACxH,CAAC,MAAM,CAAC,UAAA,IAAI,IAAI,OAAA,IAAI,CAAC,YAAY,GAAG,CAAC,EAArB,CAAqB,CAAC,CAAC;IAExC,2BAA2B;IAC3B,IAAM,UAAU,GAAG,cAAc,CAAC,MAAM,CAAC,UAAC,GAAG,EAAE,IAAI,IAAK,OAAA,GAAG,GAAG,IAAI,CAAC,KAAK,EAAhB,CAAgB,EAAE,CAAC,CAAC,CAAC;IAE7E,mBAAmB;IACnB,IAAM,MAAM,GAAG,EAAE,CAAC;IAClB,IAAM,aAAa,GAAG,CAAC,GAAG,IAAI,CAAC,EAAE,GAAG,MAAM,CAAC;IAE3C,qBAAqB;IACrB,IAAI,aAAa,GAAG,CAAC,CAAC;IACtB,IAAM,SAAS,GAAG,cAAc,CAAC,GAAG,CAAC,UAAA,IAAI;QACvC,IAAM,UAAU,GAAG,UAAU,GAAG,CAAC,CAAC,CAAC,CAAC,CAAC,IAAI,CAAC,KAAK,GAAG,UAAU,CAAC,GAAG,GAAG,CAAC,CAAC,CAAC,CAAC,CAAC;QACxE,IAAM,YAAY,GAAG,CAAC,UAAU,GAAG,GAAG,CAAC,GAAG,aAAa,CAAC;QACxD,IAAM,MAAM,GAAG,aAAa,CAAC;QAC7B,aAAa,IAAI,YAAY,CAAC;QAE9B,6BACK,IAAI,KACP,UAAU,YAAA,EACV,YAAY,cAAA,EACZ,MAAM,QAAA,IACN;IACJ,CAAC,CAAC,CAAC;IAEH,IAAM,UAAU,GAAG,UAAC,IAAU;QAC5B,IAAM,KAAK,GAAG,IAAI,IAAI,EAAE,CAAC;QACzB,IAAI,IAAI,CAAC,YAAY,EAAE,KAAK,KAAK,CAAC,YAAY,EAAE,EAAE;YAChD,OAAO,IAAI,CAAC;SACb;QACD,OAAO,IAAI,CAAC,kBAAkB,CAAC,OAAO,EAAE;YACtC,KAAK,EAAE,MAAM;YACb,GAAG,EAAE,SAAS;SACf,CAAC,CAAC;IACL,CAAC,CAAC;IAEF,IAAI,KAAK,CAAC,MAAM,KAAK,CAAC,EAAE;QACtB,OAAO,IAAI,CAAC;KACb;IAED,OAAO,CACL,0CAAK,SAAS,EAAC,mCAAmC,iBAChD,yCAAI,SAAS,EAAC,wCAAwC,iBAAE,UAAU,CAAC,IAAI,CAAC,+CAAc,EAGtF,yCAAK,SAAS,EAAC,kBAAkB,gBAC/B,0CAAK,SAAS,EAAC,0CAA0C,iBACtD,cAAc,CAAC,QAAQ,CAAC,cAAc,EAAE,EACzC,0CAAM,SAAS,EAAC,wCAAwC,0BAAY,KAChE,IACF,EAGN,yCAAK,SAAS,EAAC,0BAA0B,gBACvC,yCAAK,SAAS,EAAC,UAAU,gBACvB,0CAAK,KAAK,EAAC,KAAK,EAAC,MAAM,EAAC,KAAK,EAAC,SAAS,EAAC,sBAAsB,iBAE5D,mCACE,EAAE,EAAC,IAAI,EACP,EAAE,EAAC,IAAI,EACP,CAAC,EAAE,MAAM,EACT,MAAM,EAAC,SAAS,EAChB,WAAW,EAAC,IAAI,EAChB,IAAI,EAAC,aAAa,GAClB,EAGD,SAAS,CAAC,GAAG,CAAC,UAAC,IAAI,EAAE,KAAK,IAAK,OAAA,CAC9B,mCAEE,EAAE,EAAC,IAAI,EACP,EAAE,EAAC,IAAI,EACP,CAAC,EAAE,MAAM,EACT,MAAM,EAAE,IAAI,CAAC,KAAK,EAClB,WAAW,EAAC,IAAI,EAChB,IAAI,EAAC,aAAa,EAClB,eAAe,EAAE,UAAG,IAAI,CAAC,YAAY,cAAI,aAAa,CAAE,EACxD,gBAAgB,EAAE,CAAC,IAAI,CAAC,MAAM,EAC9B,aAAa,EAAC,OAAO,EACrB,KAAK,EAAE;oCACL,UAAU,EAAE,mCAAmC;iCAChD,IAZI,IAAI,CAAC,IAAI,CAad,CACH,EAhB+B,CAgB/B,CAAC,KACE,IACF,IACF,EAGN,yCAAK,SAAS,EAAC,kCAAkC,gBAC9C,SAAS,CAAC,GAAG,CAAC,UAAC,IAAI,IAAK,OAAA,CACvB,0CAAqB,SAAS,EAAC,mCAAmC,iBAChE,0CAAK,SAAS,EAAC,yBAAyB,iBACtC,gCACE,SAAS,EAAC,sBAAsB,EAChC,KAAK,EAAE,EAAE,eAAe,EAAE,IAAI,CAAC,KAAK,EAAE,GACjC,EACP,0CAAM,SAAS,EAAC,uBAAuB,gBAAE,IAAI,CAAC,IAAI,IAAQ,KACtD,EACN,0CAAK,SAAS,EAAC,YAAY,iBACzB,0CAAK,SAAS,EAAC,uBAAuB,iBAAE,IAAI,CAAC,UAAU,CAAC,OAAO,CAAC,CAAC,CAAC,UAAQ,EAC1E,0CAAK,SAAS,EAAC,uBAAuB,sBAAG,IAAI,CAAC,YAAY,CAAC,OAAO,CAAC,CAAC,CAAC,EAAE,IAAI,CAAC,IAAI,UAAQ,KACpF,MAXE,IAAI,CAAC,IAAI,CAYb,CACP,EAdwB,CAcxB,CAAC,IACE,KACF,CACP,CAAC;AACJ,CAAC,CAAC;AAhJW,QAAA,cAAc,kBAgJzB",
+      names: [],
+      sources: ["/Users/chungheehan/Downloads/yoonseon-main/src/features/meals/components/NutritionChart.tsx"],
+      sourcesContent: ["import React from 'react';\r\nimport { Meal } from './MealCard';\r\n\r\ntype NutritionChartProps = {\r\n  meals: Meal[];\r\n  date: Date;\r\n};\r\n\r\nexport const NutritionChart: React.FC<NutritionChartProps> = ({ meals, date }) => {\r\n  const totalNutrition = meals.reduce(\r\n    (total, meal) => ({\r\n      calories: total.calories + meal.calories,\r\n      protein: total.protein + meal.protein,\r\n      carbs: total.carbs + meal.carbs,\r\n      fat: total.fat + meal.fat,\r\n      sugar: total.sugar + (meal.sugar || 0),\r\n      sodium: total.sodium + (meal.sodium || 0),\r\n      cholesterol: total.cholesterol + (meal.cholesterol || 0),\r\n      saturatedFat: total.saturatedFat + (meal.saturatedFat || 0),\r\n      transFat: total.transFat + (meal.transFat || 0),\r\n    }),\r\n    {\r\n      calories: 0,\r\n      protein: 0,\r\n      carbs: 0,\r\n      fat: 0,\r\n      sugar: 0,\r\n      sodium: 0,\r\n      cholesterol: 0,\r\n      saturatedFat: 0,\r\n      transFat: 0,\r\n    }\r\n  );\r\n\r\n  // 8\uAC00\uC9C0 \uC601\uC591\uC18C \uB370\uC774\uD130 (\uAC12\uC774 \uC788\uB294 \uAC83\uB9CC \uD3EC\uD568)\r\n  const nutritionItems = [\r\n    { name: '\uD0C4\uC218\uD654\uBB3C', value: totalNutrition.carbs, displayValue: totalNutrition.carbs, unit: 'g', color: '#3b82f6' },\r\n    { name: '\uB2E8\uBC31\uC9C8', value: totalNutrition.protein, displayValue: totalNutrition.protein, unit: 'g', color: '#10b981' },\r\n    { name: '\uC9C0\uBC29', value: totalNutrition.fat, displayValue: totalNutrition.fat, unit: 'g', color: '#f59e0b' },\r\n    { name: '\uB2F9\uB958', value: totalNutrition.sugar, displayValue: totalNutrition.sugar, unit: 'g', color: '#ef4444' },\r\n    { name: '\uD3EC\uD654\uC9C0\uBC29', value: totalNutrition.saturatedFat, displayValue: totalNutrition.saturatedFat, unit: 'g', color: '#8b5cf6' },\r\n    { name: '\uD2B8\uB79C\uC2A4\uC9C0\uBC29', value: totalNutrition.transFat, displayValue: totalNutrition.transFat, unit: 'g', color: '#ec4899' },\r\n    { name: '\uCF5C\uB808\uC2A4\uD14C\uB864', value: totalNutrition.cholesterol / 100, displayValue: totalNutrition.cholesterol, unit: 'mg', color: '#06b6d4' },\r\n    { name: '\uB098\uD2B8\uB968', value: totalNutrition.sodium / 1000, displayValue: totalNutrition.sodium, unit: 'mg', color: '#84cc16' }\r\n  ].filter(item => item.displayValue > 0);\r\n\r\n  // \uCD1D\uD569 \uACC4\uC0B0 (\uBE44\uC728\uC744 \uC704\uD574, \uC870\uC815\uB41C \uAC12 \uC0AC\uC6A9)\r\n  const totalValue = nutritionItems.reduce((sum, item) => sum + item.value, 0);\r\n\r\n  // SVG \uC6D0\uD615 \uCC28\uD2B8\uB97C \uC704\uD55C \uACC4\uC0B0\r\n  const radius = 70;\r\n  const circumference = 2 * Math.PI * radius;\r\n\r\n  // \uAC01 \uC601\uC591\uC18C\uC758 \uBE44\uC728\uACFC \uC2A4\uD2B8\uB85C\uD06C \uACC4\uC0B0\r\n  let currentOffset = 0;\r\n  const chartData = nutritionItems.map(item => {\r\n    const percentage = totalValue > 0 ? (item.value / totalValue) * 100 : 0;\r\n    const strokeLength = (percentage / 100) * circumference;\r\n    const offset = currentOffset;\r\n    currentOffset += strokeLength;\r\n\r\n    return {\r\n      ...item,\r\n      percentage,\r\n      strokeLength,\r\n      offset\r\n    };\r\n  });\r\n\r\n  const formatDate = (date: Date) => {\r\n    const today = new Date();\r\n    if (date.toDateString() === today.toDateString()) {\r\n      return '\uC624\uB298';\r\n    }\r\n    return date.toLocaleDateString('ko-KR', {\r\n      month: 'long',\r\n      day: 'numeric'\r\n    });\r\n  };\r\n\r\n  if (meals.length === 0) {\r\n    return null;\r\n  }\r\n\r\n  return (\r\n    <div className=\"bg-white rounded-lg shadow-sm p-6\">\r\n      <h3 className=\"text-lg font-semibold text-center mb-6\">{formatDate(date)}\uC758 \uC12D\uCDE8 \uCE7C\uB85C\uB9AC</h3>\r\n\r\n      {/* \uCD1D \uCE7C\uB85C\uB9AC */}\r\n      <div className=\"text-center mb-6\">\r\n        <div className=\"text-4xl font-bold text-emerald-600 mb-1\">\r\n          {totalNutrition.calories.toLocaleString()}\r\n          <span className=\"text-lg font-normal text-gray-500 ml-1\">kcal</span>\r\n        </div>\r\n      </div>\r\n\r\n      {/* \uC6D0\uD615 \uCC28\uD2B8 */}\r\n      <div className=\"flex justify-center mb-6\">\r\n        <div className=\"relative\">\r\n          <svg width=\"180\" height=\"180\" className=\"transform -rotate-90\">\r\n            {/* \uBC30\uACBD \uC6D0 */}\r\n            <circle\r\n              cx=\"90\"\r\n              cy=\"90\"\r\n              r={radius}\r\n              stroke=\"#f3f4f6\"\r\n              strokeWidth=\"20\"\r\n              fill=\"transparent\"\r\n            />\r\n\r\n            {/* \uAC01 \uC601\uC591\uC18C\uBCC4 \uC6D0\uD615 \uCC28\uD2B8 */}\r\n            {chartData.map((item, index) => (\r\n              <circle\r\n                key={item.name}\r\n                cx=\"90\"\r\n                cy=\"90\"\r\n                r={radius}\r\n                stroke={item.color}\r\n                strokeWidth=\"20\"\r\n                fill=\"transparent\"\r\n                strokeDasharray={`${item.strokeLength} ${circumference}`}\r\n                strokeDashoffset={-item.offset}\r\n                strokeLinecap=\"round\"\r\n                style={{\r\n                  transition: 'stroke-dasharray 0.5s ease-in-out',\r\n                }}\r\n              />\r\n            ))}\r\n          </svg>\r\n        </div>\r\n      </div>\r\n\r\n      {/* \uBC94\uB840 */}\r\n      <div className=\"grid grid-cols-2 gap-x-4 gap-y-2\">\r\n        {chartData.map((item) => (\r\n          <div key={item.name} className=\"flex items-center justify-between\">\r\n            <div className=\"flex items-center gap-2\">\r\n              <div\r\n                className=\"w-3 h-3 rounded-full\"\r\n                style={{ backgroundColor: item.color }}\r\n              ></div>\r\n              <span className=\"text-sm text-gray-700\">{item.name}</span>\r\n            </div>\r\n            <div className=\"text-right\">\r\n              <div className=\"text-xs font-semibold\">{item.percentage.toFixed(0)}%</div>\r\n              <div className=\"text-xs text-gray-500\">({item.displayValue.toFixed(1)}{item.unit})</div>\r\n            </div>\r\n          </div>\r\n        ))}\r\n      </div>\r\n    </div>\r\n  );\r\n};"],
+      version: 3
+    },
+    _coverageSchema: "1a1c01bbd47fc00a2c39e90264f33305004495a9",
+    hash: "bbeaf31e2c4629f7a3dafe5cd756f14381e2837c"
+  };
+  var coverage = global[gcv] || (global[gcv] = {});
+  if (!coverage[path] || coverage[path].hash !== hash) {
+    coverage[path] = coverageData;
+  }
+  var actualCoverage = coverage[path];
+  {
+    // @ts-ignore
+    cov_2nmbcnu7fd = function () {
+      return actualCoverage;
+    };
+  }
+  return actualCoverage;
+}
+cov_2nmbcnu7fd();
+var __assign =
+/* istanbul ignore next */
+(cov_2nmbcnu7fd().s[0]++,
+/* istanbul ignore next */
+(cov_2nmbcnu7fd().b[0][0]++, this) &&
+/* istanbul ignore next */
+(cov_2nmbcnu7fd().b[0][1]++, this.__assign) ||
+/* istanbul ignore next */
+(cov_2nmbcnu7fd().b[0][2]++, function () {
+  /* istanbul ignore next */
+  cov_2nmbcnu7fd().f[0]++;
+  cov_2nmbcnu7fd().s[1]++;
+  __assign =
+  /* istanbul ignore next */
+  (cov_2nmbcnu7fd().b[1][0]++, Object.assign) ||
+  /* istanbul ignore next */
+  (cov_2nmbcnu7fd().b[1][1]++, function (t) {
+    /* istanbul ignore next */
+    cov_2nmbcnu7fd().f[1]++;
+    cov_2nmbcnu7fd().s[2]++;
+    for (var s, i =
+      /* istanbul ignore next */
+      (cov_2nmbcnu7fd().s[3]++, 1), n =
+      /* istanbul ignore next */
+      (cov_2nmbcnu7fd().s[4]++, arguments.length); i < n; i++) {
+      /* istanbul ignore next */
+      cov_2nmbcnu7fd().s[5]++;
+      s = arguments[i];
+      /* istanbul ignore next */
+      cov_2nmbcnu7fd().s[6]++;
+      for (var p in s) {
+        /* istanbul ignore next */
+        cov_2nmbcnu7fd().s[7]++;
+        if (Object.prototype.hasOwnProperty.call(s, p)) {
+          /* istanbul ignore next */
+          cov_2nmbcnu7fd().b[2][0]++;
+          cov_2nmbcnu7fd().s[8]++;
+          t[p] = s[p];
+        } else
+        /* istanbul ignore next */
+        {
+          cov_2nmbcnu7fd().b[2][1]++;
+        }
+      }
+    }
+    /* istanbul ignore next */
+    cov_2nmbcnu7fd().s[9]++;
+    return t;
+  });
+  /* istanbul ignore next */
+  cov_2nmbcnu7fd().s[10]++;
+  return __assign.apply(this, arguments);
+}));
+var __importDefault =
+/* istanbul ignore next */
+(cov_2nmbcnu7fd().s[11]++,
+/* istanbul ignore next */
+(cov_2nmbcnu7fd().b[3][0]++, this) &&
+/* istanbul ignore next */
+(cov_2nmbcnu7fd().b[3][1]++, this.__importDefault) ||
+/* istanbul ignore next */
+(cov_2nmbcnu7fd().b[3][2]++, function (mod) {
+  /* istanbul ignore next */
+  cov_2nmbcnu7fd().f[2]++;
+  cov_2nmbcnu7fd().s[12]++;
+  return /* istanbul ignore next */(cov_2nmbcnu7fd().b[5][0]++, mod) &&
+  /* istanbul ignore next */
+  (cov_2nmbcnu7fd().b[5][1]++, mod.__esModule) ?
+  /* istanbul ignore next */
+  (cov_2nmbcnu7fd().b[4][0]++, mod) :
+  /* istanbul ignore next */
+  (cov_2nmbcnu7fd().b[4][1]++, {
+    "default": mod
+  });
+}));
+/* istanbul ignore next */
+cov_2nmbcnu7fd().s[13]++;
+Object.defineProperty(exports, "__esModule", {
+  value: true
+});
+/* istanbul ignore next */
+cov_2nmbcnu7fd().s[14]++;
+exports.NutritionChart = void 0;
+var jsx_runtime_1 =
+/* istanbul ignore next */
+(cov_2nmbcnu7fd().s[15]++, require("react/jsx-runtime"));
+var react_1 =
+/* istanbul ignore next */
+(cov_2nmbcnu7fd().s[16]++, __importDefault(require("react")));
+/* istanbul ignore next */
+cov_2nmbcnu7fd().s[17]++;
+var NutritionChart = function (_a) {
+  /* istanbul ignore next */
+  cov_2nmbcnu7fd().f[3]++;
+  var meals =
+    /* istanbul ignore next */
+    (cov_2nmbcnu7fd().s[18]++, _a.meals),
+    date =
+    /* istanbul ignore next */
+    (cov_2nmbcnu7fd().s[19]++, _a.date);
+  var totalNutrition =
+  /* istanbul ignore next */
+  (cov_2nmbcnu7fd().s[20]++, meals.reduce(function (total, meal) {
+    /* istanbul ignore next */
+    cov_2nmbcnu7fd().f[4]++;
+    cov_2nmbcnu7fd().s[21]++;
+    return {
+      calories: total.calories + meal.calories,
+      protein: total.protein + meal.protein,
+      carbs: total.carbs + meal.carbs,
+      fat: total.fat + meal.fat,
+      sugar: total.sugar + (
+      /* istanbul ignore next */
+      (cov_2nmbcnu7fd().b[6][0]++, meal.sugar) ||
+      /* istanbul ignore next */
+      (cov_2nmbcnu7fd().b[6][1]++, 0)),
+      sodium: total.sodium + (
+      /* istanbul ignore next */
+      (cov_2nmbcnu7fd().b[7][0]++, meal.sodium) ||
+      /* istanbul ignore next */
+      (cov_2nmbcnu7fd().b[7][1]++, 0)),
+      cholesterol: total.cholesterol + (
+      /* istanbul ignore next */
+      (cov_2nmbcnu7fd().b[8][0]++, meal.cholesterol) ||
+      /* istanbul ignore next */
+      (cov_2nmbcnu7fd().b[8][1]++, 0)),
+      saturatedFat: total.saturatedFat + (
+      /* istanbul ignore next */
+      (cov_2nmbcnu7fd().b[9][0]++, meal.saturatedFat) ||
+      /* istanbul ignore next */
+      (cov_2nmbcnu7fd().b[9][1]++, 0)),
+      transFat: total.transFat + (
+      /* istanbul ignore next */
+      (cov_2nmbcnu7fd().b[10][0]++, meal.transFat) ||
+      /* istanbul ignore next */
+      (cov_2nmbcnu7fd().b[10][1]++, 0))
+    };
+  }, {
+    calories: 0,
+    protein: 0,
+    carbs: 0,
+    fat: 0,
+    sugar: 0,
+    sodium: 0,
+    cholesterol: 0,
+    saturatedFat: 0,
+    transFat: 0
+  }));
+  // 8가지 영양소 데이터 (값이 있는 것만 포함)
+  var nutritionItems =
+  /* istanbul ignore next */
+  (cov_2nmbcnu7fd().s[22]++, [{
+    name: '탄수화물',
+    value: totalNutrition.carbs,
+    displayValue: totalNutrition.carbs,
+    unit: 'g',
+    color: '#3b82f6'
+  }, {
+    name: '단백질',
+    value: totalNutrition.protein,
+    displayValue: totalNutrition.protein,
+    unit: 'g',
+    color: '#10b981'
+  }, {
+    name: '지방',
+    value: totalNutrition.fat,
+    displayValue: totalNutrition.fat,
+    unit: 'g',
+    color: '#f59e0b'
+  }, {
+    name: '당류',
+    value: totalNutrition.sugar,
+    displayValue: totalNutrition.sugar,
+    unit: 'g',
+    color: '#ef4444'
+  }, {
+    name: '포화지방',
+    value: totalNutrition.saturatedFat,
+    displayValue: totalNutrition.saturatedFat,
+    unit: 'g',
+    color: '#8b5cf6'
+  }, {
+    name: '트랜스지방',
+    value: totalNutrition.transFat,
+    displayValue: totalNutrition.transFat,
+    unit: 'g',
+    color: '#ec4899'
+  }, {
+    name: '콜레스테롤',
+    value: totalNutrition.cholesterol / 100,
+    displayValue: totalNutrition.cholesterol,
+    unit: 'mg',
+    color: '#06b6d4'
+  }, {
+    name: '나트륨',
+    value: totalNutrition.sodium / 1000,
+    displayValue: totalNutrition.sodium,
+    unit: 'mg',
+    color: '#84cc16'
+  }].filter(function (item) {
+    /* istanbul ignore next */
+    cov_2nmbcnu7fd().f[5]++;
+    cov_2nmbcnu7fd().s[23]++;
+    return item.displayValue > 0;
+  }));
+  // 총합 계산 (비율을 위해, 조정된 값 사용)
+  var totalValue =
+  /* istanbul ignore next */
+  (cov_2nmbcnu7fd().s[24]++, nutritionItems.reduce(function (sum, item) {
+    /* istanbul ignore next */
+    cov_2nmbcnu7fd().f[6]++;
+    cov_2nmbcnu7fd().s[25]++;
+    return sum + item.value;
+  }, 0));
+  // SVG 원형 차트를 위한 계산
+  var radius =
+  /* istanbul ignore next */
+  (cov_2nmbcnu7fd().s[26]++, 70);
+  var circumference =
+  /* istanbul ignore next */
+  (cov_2nmbcnu7fd().s[27]++, 2 * Math.PI * radius);
+  // 각 영양소의 비율과 스트로크 계산
+  var currentOffset =
+  /* istanbul ignore next */
+  (cov_2nmbcnu7fd().s[28]++, 0);
+  var chartData =
+  /* istanbul ignore next */
+  (cov_2nmbcnu7fd().s[29]++, nutritionItems.map(function (item) {
+    /* istanbul ignore next */
+    cov_2nmbcnu7fd().f[7]++;
+    var percentage =
+    /* istanbul ignore next */
+    (cov_2nmbcnu7fd().s[30]++, totalValue > 0 ?
+    /* istanbul ignore next */
+    (cov_2nmbcnu7fd().b[11][0]++, item.value / totalValue * 100) :
+    /* istanbul ignore next */
+    (cov_2nmbcnu7fd().b[11][1]++, 0));
+    var strokeLength =
+    /* istanbul ignore next */
+    (cov_2nmbcnu7fd().s[31]++, percentage / 100 * circumference);
+    var offset =
+    /* istanbul ignore next */
+    (cov_2nmbcnu7fd().s[32]++, currentOffset);
+    /* istanbul ignore next */
+    cov_2nmbcnu7fd().s[33]++;
+    currentOffset += strokeLength;
+    /* istanbul ignore next */
+    cov_2nmbcnu7fd().s[34]++;
+    return __assign(__assign({}, item), {
+      percentage: percentage,
+      strokeLength: strokeLength,
+      offset: offset
+    });
+  }));
+  /* istanbul ignore next */
+  cov_2nmbcnu7fd().s[35]++;
+  var formatDate = function (date) {
+    /* istanbul ignore next */
+    cov_2nmbcnu7fd().f[8]++;
+    var today =
+    /* istanbul ignore next */
+    (cov_2nmbcnu7fd().s[36]++, new Date());
+    /* istanbul ignore next */
+    cov_2nmbcnu7fd().s[37]++;
+    if (date.toDateString() === today.toDateString()) {
+      /* istanbul ignore next */
+      cov_2nmbcnu7fd().b[12][0]++;
+      cov_2nmbcnu7fd().s[38]++;
+      return '오늘';
+    } else
+    /* istanbul ignore next */
+    {
+      cov_2nmbcnu7fd().b[12][1]++;
+    }
+    cov_2nmbcnu7fd().s[39]++;
+    return date.toLocaleDateString('ko-KR', {
+      month: 'long',
+      day: 'numeric'
+    });
+  };
+  /* istanbul ignore next */
+  cov_2nmbcnu7fd().s[40]++;
+  if (meals.length === 0) {
+    /* istanbul ignore next */
+    cov_2nmbcnu7fd().b[13][0]++;
+    cov_2nmbcnu7fd().s[41]++;
+    return null;
+  } else
+  /* istanbul ignore next */
+  {
+    cov_2nmbcnu7fd().b[13][1]++;
+  }
+  cov_2nmbcnu7fd().s[42]++;
+  return (0, jsx_runtime_1.jsxs)("div", __assign({
+    className: "bg-white rounded-lg shadow-sm p-6"
+  }, {
+    children: [(0, jsx_runtime_1.jsxs)("h3", __assign({
+      className: "text-lg font-semibold text-center mb-6"
+    }, {
+      children: [formatDate(date), "\uC758 \uC12D\uCDE8 \uCE7C\uB85C\uB9AC"]
+    })), (0, jsx_runtime_1.jsx)("div", __assign({
+      className: "text-center mb-6"
+    }, {
+      children: (0, jsx_runtime_1.jsxs)("div", __assign({
+        className: "text-4xl font-bold text-emerald-600 mb-1"
+      }, {
+        children: [totalNutrition.calories.toLocaleString(), (0, jsx_runtime_1.jsx)("span", __assign({
+          className: "text-lg font-normal text-gray-500 ml-1"
+        }, {
+          children: "kcal"
+        }))]
+      }))
+    })), (0, jsx_runtime_1.jsx)("div", __assign({
+      className: "flex justify-center mb-6"
+    }, {
+      children: (0, jsx_runtime_1.jsx)("div", __assign({
+        className: "relative"
+      }, {
+        children: (0, jsx_runtime_1.jsxs)("svg", __assign({
+          width: "180",
+          height: "180",
+          className: "transform -rotate-90"
+        }, {
+          children: [(0, jsx_runtime_1.jsx)("circle", {
+            cx: "90",
+            cy: "90",
+            r: radius,
+            stroke: "#f3f4f6",
+            strokeWidth: "20",
+            fill: "transparent"
+          }), chartData.map(function (item, index) {
+            /* istanbul ignore next */
+            cov_2nmbcnu7fd().f[9]++;
+            cov_2nmbcnu7fd().s[43]++;
+            return (0, jsx_runtime_1.jsx)("circle", {
+              cx: "90",
+              cy: "90",
+              r: radius,
+              stroke: item.color,
+              strokeWidth: "20",
+              fill: "transparent",
+              strokeDasharray: "".concat(item.strokeLength, " ").concat(circumference),
+              strokeDashoffset: -item.offset,
+              strokeLinecap: "round",
+              style: {
+                transition: 'stroke-dasharray 0.5s ease-in-out'
+              }
+            }, item.name);
+          })]
+        }))
+      }))
+    })), (0, jsx_runtime_1.jsx)("div", __assign({
+      className: "grid grid-cols-2 gap-x-4 gap-y-2"
+    }, {
+      children: chartData.map(function (item) {
+        /* istanbul ignore next */
+        cov_2nmbcnu7fd().f[10]++;
+        cov_2nmbcnu7fd().s[44]++;
+        return (0, jsx_runtime_1.jsxs)("div", __assign({
+          className: "flex items-center justify-between"
+        }, {
+          children: [(0, jsx_runtime_1.jsxs)("div", __assign({
+            className: "flex items-center gap-2"
+          }, {
+            children: [(0, jsx_runtime_1.jsx)("div", {
+              className: "w-3 h-3 rounded-full",
+              style: {
+                backgroundColor: item.color
+              }
+            }), (0, jsx_runtime_1.jsx)("span", __assign({
+              className: "text-sm text-gray-700"
+            }, {
+              children: item.name
+            }))]
+          })), (0, jsx_runtime_1.jsxs)("div", __assign({
+            className: "text-right"
+          }, {
+            children: [(0, jsx_runtime_1.jsxs)("div", __assign({
+              className: "text-xs font-semibold"
+            }, {
+              children: [item.percentage.toFixed(0), "%"]
+            })), (0, jsx_runtime_1.jsxs)("div", __assign({
+              className: "text-xs text-gray-500"
+            }, {
+              children: ["(", item.displayValue.toFixed(1), item.unit, ")"]
+            }))]
+          }))]
+        }), item.name);
+      })
+    }))]
+  }));
+};
+/* istanbul ignore next */
+cov_2nmbcnu7fd().s[45]++;
+exports.NutritionChart = NutritionChart;
+//# sourceMappingURL=data:application/json;charset=utf-8;base64,eyJ2ZXJzaW9uIjozLCJuYW1lcyI6WyJyZWFjdF8xIiwiY292XzJubWJjbnU3ZmQiLCJzIiwiX19pbXBvcnREZWZhdWx0IiwicmVxdWlyZSIsIk51dHJpdGlvbkNoYXJ0IiwiX2EiLCJmIiwibWVhbHMiLCJkYXRlIiwidG90YWxOdXRyaXRpb24iLCJyZWR1Y2UiLCJ0b3RhbCIsIm1lYWwiLCJjYWxvcmllcyIsInByb3RlaW4iLCJjYXJicyIsImZhdCIsInN1Z2FyIiwiYiIsInNvZGl1bSIsImNob2xlc3Rlcm9sIiwic2F0dXJhdGVkRmF0IiwidHJhbnNGYXQiLCJudXRyaXRpb25JdGVtcyIsIm5hbWUiLCJ2YWx1ZSIsImRpc3BsYXlWYWx1ZSIsInVuaXQiLCJjb2xvciIsImZpbHRlciIsIml0ZW0iLCJ0b3RhbFZhbHVlIiwic3VtIiwicmFkaXVzIiwiY2lyY3VtZmVyZW5jZSIsIk1hdGgiLCJQSSIsImN1cnJlbnRPZmZzZXQiLCJjaGFydERhdGEiLCJtYXAiLCJwZXJjZW50YWdlIiwic3Ryb2tlTGVuZ3RoIiwib2Zmc2V0IiwiX19hc3NpZ24iLCJmb3JtYXREYXRlIiwidG9kYXkiLCJEYXRlIiwidG9EYXRlU3RyaW5nIiwidG9Mb2NhbGVEYXRlU3RyaW5nIiwibW9udGgiLCJkYXkiLCJsZW5ndGgiLCJqc3hfcnVudGltZV8xIiwianN4cyIsImNsYXNzTmFtZSIsImNoaWxkcmVuIiwianN4IiwidG9Mb2NhbGVTdHJpbmciLCJ3aWR0aCIsImhlaWdodCIsImN4IiwiY3kiLCJyIiwic3Ryb2tlIiwic3Ryb2tlV2lkdGgiLCJmaWxsIiwiaW5kZXgiLCJzdHJva2VEYXNoYXJyYXkiLCJjb25jYXQiLCJzdHJva2VEYXNob2Zmc2V0Iiwic3Ryb2tlTGluZWNhcCIsInN0eWxlIiwidHJhbnNpdGlvbiIsImJhY2tncm91bmRDb2xvciIsInRvRml4ZWQiLCJleHBvcnRzIl0sInNvdXJjZXMiOlsiL1VzZXJzL2NodW5naGVlaGFuL0Rvd25sb2Fkcy95b29uc2Vvbi1tYWluL3NyYy9mZWF0dXJlcy9tZWFscy9jb21wb25lbnRzL051dHJpdGlvbkNoYXJ0LnRzeCJdLCJzb3VyY2VzQ29udGVudCI6WyJpbXBvcnQgUmVhY3QgZnJvbSAncmVhY3QnO1xyXG5pbXBvcnQgeyBNZWFsIH0gZnJvbSAnLi9NZWFsQ2FyZCc7XHJcblxyXG50eXBlIE51dHJpdGlvbkNoYXJ0UHJvcHMgPSB7XHJcbiAgbWVhbHM6IE1lYWxbXTtcclxuICBkYXRlOiBEYXRlO1xyXG59O1xyXG5cclxuZXhwb3J0IGNvbnN0IE51dHJpdGlvbkNoYXJ0OiBSZWFjdC5GQzxOdXRyaXRpb25DaGFydFByb3BzPiA9ICh7IG1lYWxzLCBkYXRlIH0pID0+IHtcclxuICBjb25zdCB0b3RhbE51dHJpdGlvbiA9IG1lYWxzLnJlZHVjZShcclxuICAgICh0b3RhbCwgbWVhbCkgPT4gKHtcclxuICAgICAgY2Fsb3JpZXM6IHRvdGFsLmNhbG9yaWVzICsgbWVhbC5jYWxvcmllcyxcclxuICAgICAgcHJvdGVpbjogdG90YWwucHJvdGVpbiArIG1lYWwucHJvdGVpbixcclxuICAgICAgY2FyYnM6IHRvdGFsLmNhcmJzICsgbWVhbC5jYXJicyxcclxuICAgICAgZmF0OiB0b3RhbC5mYXQgKyBtZWFsLmZhdCxcclxuICAgICAgc3VnYXI6IHRvdGFsLnN1Z2FyICsgKG1lYWwuc3VnYXIgfHwgMCksXHJcbiAgICAgIHNvZGl1bTogdG90YWwuc29kaXVtICsgKG1lYWwuc29kaXVtIHx8IDApLFxyXG4gICAgICBjaG9sZXN0ZXJvbDogdG90YWwuY2hvbGVzdGVyb2wgKyAobWVhbC5jaG9sZXN0ZXJvbCB8fCAwKSxcclxuICAgICAgc2F0dXJhdGVkRmF0OiB0b3RhbC5zYXR1cmF0ZWRGYXQgKyAobWVhbC5zYXR1cmF0ZWRGYXQgfHwgMCksXHJcbiAgICAgIHRyYW5zRmF0OiB0b3RhbC50cmFuc0ZhdCArIChtZWFsLnRyYW5zRmF0IHx8IDApLFxyXG4gICAgfSksXHJcbiAgICB7XHJcbiAgICAgIGNhbG9yaWVzOiAwLFxyXG4gICAgICBwcm90ZWluOiAwLFxyXG4gICAgICBjYXJiczogMCxcclxuICAgICAgZmF0OiAwLFxyXG4gICAgICBzdWdhcjogMCxcclxuICAgICAgc29kaXVtOiAwLFxyXG4gICAgICBjaG9sZXN0ZXJvbDogMCxcclxuICAgICAgc2F0dXJhdGVkRmF0OiAwLFxyXG4gICAgICB0cmFuc0ZhdDogMCxcclxuICAgIH1cclxuICApO1xyXG5cclxuICAvLyA46rCA7KeAIOyYgeyWkeyGjCDrjbDsnbTthLAgKOqwkuydtCDsnojripQg6rKD66eMIO2PrO2VqClcclxuICBjb25zdCBudXRyaXRpb25JdGVtcyA9IFtcclxuICAgIHsgbmFtZTogJ+2DhOyImO2ZlOusvCcsIHZhbHVlOiB0b3RhbE51dHJpdGlvbi5jYXJicywgZGlzcGxheVZhbHVlOiB0b3RhbE51dHJpdGlvbi5jYXJicywgdW5pdDogJ2cnLCBjb2xvcjogJyMzYjgyZjYnIH0sXHJcbiAgICB7IG5hbWU6ICfri6jrsLHsp4gnLCB2YWx1ZTogdG90YWxOdXRyaXRpb24ucHJvdGVpbiwgZGlzcGxheVZhbHVlOiB0b3RhbE51dHJpdGlvbi5wcm90ZWluLCB1bml0OiAnZycsIGNvbG9yOiAnIzEwYjk4MScgfSxcclxuICAgIHsgbmFtZTogJ+yngOuwqScsIHZhbHVlOiB0b3RhbE51dHJpdGlvbi5mYXQsIGRpc3BsYXlWYWx1ZTogdG90YWxOdXRyaXRpb24uZmF0LCB1bml0OiAnZycsIGNvbG9yOiAnI2Y1OWUwYicgfSxcclxuICAgIHsgbmFtZTogJ+uLueulmCcsIHZhbHVlOiB0b3RhbE51dHJpdGlvbi5zdWdhciwgZGlzcGxheVZhbHVlOiB0b3RhbE51dHJpdGlvbi5zdWdhciwgdW5pdDogJ2cnLCBjb2xvcjogJyNlZjQ0NDQnIH0sXHJcbiAgICB7IG5hbWU6ICftj6ztmZTsp4DrsKknLCB2YWx1ZTogdG90YWxOdXRyaXRpb24uc2F0dXJhdGVkRmF0LCBkaXNwbGF5VmFsdWU6IHRvdGFsTnV0cml0aW9uLnNhdHVyYXRlZEZhdCwgdW5pdDogJ2cnLCBjb2xvcjogJyM4YjVjZjYnIH0sXHJcbiAgICB7IG5hbWU6ICftirjrnpzsiqTsp4DrsKknLCB2YWx1ZTogdG90YWxOdXRyaXRpb24udHJhbnNGYXQsIGRpc3BsYXlWYWx1ZTogdG90YWxOdXRyaXRpb24udHJhbnNGYXQsIHVuaXQ6ICdnJywgY29sb3I6ICcjZWM0ODk5JyB9LFxyXG4gICAgeyBuYW1lOiAn7L2c66CI7Iqk7YWM66GkJywgdmFsdWU6IHRvdGFsTnV0cml0aW9uLmNob2xlc3Rlcm9sIC8gMTAwLCBkaXNwbGF5VmFsdWU6IHRvdGFsTnV0cml0aW9uLmNob2xlc3Rlcm9sLCB1bml0OiAnbWcnLCBjb2xvcjogJyMwNmI2ZDQnIH0sXHJcbiAgICB7IG5hbWU6ICfrgpjtirjrpagnLCB2YWx1ZTogdG90YWxOdXRyaXRpb24uc29kaXVtIC8gMTAwMCwgZGlzcGxheVZhbHVlOiB0b3RhbE51dHJpdGlvbi5zb2RpdW0sIHVuaXQ6ICdtZycsIGNvbG9yOiAnIzg0Y2MxNicgfVxyXG4gIF0uZmlsdGVyKGl0ZW0gPT4gaXRlbS5kaXNwbGF5VmFsdWUgPiAwKTtcclxuXHJcbiAgLy8g7LSd7ZWpIOqzhOyCsCAo67mE7Jyo7J2EIOychO2VtCwg7KGw7KCV65CcIOqwkiDsgqzsmqkpXHJcbiAgY29uc3QgdG90YWxWYWx1ZSA9IG51dHJpdGlvbkl0ZW1zLnJlZHVjZSgoc3VtLCBpdGVtKSA9PiBzdW0gKyBpdGVtLnZhbHVlLCAwKTtcclxuXHJcbiAgLy8gU1ZHIOybkO2YlSDssKjtirjrpbwg7JyE7ZWcIOqzhOyCsFxyXG4gIGNvbnN0IHJhZGl1cyA9IDcwO1xyXG4gIGNvbnN0IGNpcmN1bWZlcmVuY2UgPSAyICogTWF0aC5QSSAqIHJhZGl1cztcclxuXHJcbiAgLy8g6rCBIOyYgeyWkeyGjOydmCDruYTsnKjqs7wg7Iqk7Yq466Gc7YGsIOqzhOyCsFxyXG4gIGxldCBjdXJyZW50T2Zmc2V0ID0gMDtcclxuICBjb25zdCBjaGFydERhdGEgPSBudXRyaXRpb25JdGVtcy5tYXAoaXRlbSA9PiB7XHJcbiAgICBjb25zdCBwZXJjZW50YWdlID0gdG90YWxWYWx1ZSA+IDAgPyAoaXRlbS52YWx1ZSAvIHRvdGFsVmFsdWUpICogMTAwIDogMDtcclxuICAgIGNvbnN0IHN0cm9rZUxlbmd0aCA9IChwZXJjZW50YWdlIC8gMTAwKSAqIGNpcmN1bWZlcmVuY2U7XHJcbiAgICBjb25zdCBvZmZzZXQgPSBjdXJyZW50T2Zmc2V0O1xyXG4gICAgY3VycmVudE9mZnNldCArPSBzdHJva2VMZW5ndGg7XHJcblxyXG4gICAgcmV0dXJuIHtcclxuICAgICAgLi4uaXRlbSxcclxuICAgICAgcGVyY2VudGFnZSxcclxuICAgICAgc3Ryb2tlTGVuZ3RoLFxyXG4gICAgICBvZmZzZXRcclxuICAgIH07XHJcbiAgfSk7XHJcblxyXG4gIGNvbnN0IGZvcm1hdERhdGUgPSAoZGF0ZTogRGF0ZSkgPT4ge1xyXG4gICAgY29uc3QgdG9kYXkgPSBuZXcgRGF0ZSgpO1xyXG4gICAgaWYgKGRhdGUudG9EYXRlU3RyaW5nKCkgPT09IHRvZGF5LnRvRGF0ZVN0cmluZygpKSB7XHJcbiAgICAgIHJldHVybiAn7Jik64qYJztcclxuICAgIH1cclxuICAgIHJldHVybiBkYXRlLnRvTG9jYWxlRGF0ZVN0cmluZygna28tS1InLCB7XHJcbiAgICAgIG1vbnRoOiAnbG9uZycsXHJcbiAgICAgIGRheTogJ251bWVyaWMnXHJcbiAgICB9KTtcclxuICB9O1xyXG5cclxuICBpZiAobWVhbHMubGVuZ3RoID09PSAwKSB7XHJcbiAgICByZXR1cm4gbnVsbDtcclxuICB9XHJcblxyXG4gIHJldHVybiAoXHJcbiAgICA8ZGl2IGNsYXNzTmFtZT1cImJnLXdoaXRlIHJvdW5kZWQtbGcgc2hhZG93LXNtIHAtNlwiPlxyXG4gICAgICA8aDMgY2xhc3NOYW1lPVwidGV4dC1sZyBmb250LXNlbWlib2xkIHRleHQtY2VudGVyIG1iLTZcIj57Zm9ybWF0RGF0ZShkYXRlKX3snZgg7ISt7LeoIOy5vOuhnOumrDwvaDM+XHJcblxyXG4gICAgICB7Lyog7LSdIOy5vOuhnOumrCAqL31cclxuICAgICAgPGRpdiBjbGFzc05hbWU9XCJ0ZXh0LWNlbnRlciBtYi02XCI+XHJcbiAgICAgICAgPGRpdiBjbGFzc05hbWU9XCJ0ZXh0LTR4bCBmb250LWJvbGQgdGV4dC1lbWVyYWxkLTYwMCBtYi0xXCI+XHJcbiAgICAgICAgICB7dG90YWxOdXRyaXRpb24uY2Fsb3JpZXMudG9Mb2NhbGVTdHJpbmcoKX1cclxuICAgICAgICAgIDxzcGFuIGNsYXNzTmFtZT1cInRleHQtbGcgZm9udC1ub3JtYWwgdGV4dC1ncmF5LTUwMCBtbC0xXCI+a2NhbDwvc3Bhbj5cclxuICAgICAgICA8L2Rpdj5cclxuICAgICAgPC9kaXY+XHJcblxyXG4gICAgICB7Lyog7JuQ7ZiVIOywqO2KuCAqL31cclxuICAgICAgPGRpdiBjbGFzc05hbWU9XCJmbGV4IGp1c3RpZnktY2VudGVyIG1iLTZcIj5cclxuICAgICAgICA8ZGl2IGNsYXNzTmFtZT1cInJlbGF0aXZlXCI+XHJcbiAgICAgICAgICA8c3ZnIHdpZHRoPVwiMTgwXCIgaGVpZ2h0PVwiMTgwXCIgY2xhc3NOYW1lPVwidHJhbnNmb3JtIC1yb3RhdGUtOTBcIj5cclxuICAgICAgICAgICAgey8qIOuwsOqyvSDsm5AgKi99XHJcbiAgICAgICAgICAgIDxjaXJjbGVcclxuICAgICAgICAgICAgICBjeD1cIjkwXCJcclxuICAgICAgICAgICAgICBjeT1cIjkwXCJcclxuICAgICAgICAgICAgICByPXtyYWRpdXN9XHJcbiAgICAgICAgICAgICAgc3Ryb2tlPVwiI2YzZjRmNlwiXHJcbiAgICAgICAgICAgICAgc3Ryb2tlV2lkdGg9XCIyMFwiXHJcbiAgICAgICAgICAgICAgZmlsbD1cInRyYW5zcGFyZW50XCJcclxuICAgICAgICAgICAgLz5cclxuXHJcbiAgICAgICAgICAgIHsvKiDqsIEg7JiB7JaR7IaM67OEIOybkO2YlSDssKjtirggKi99XHJcbiAgICAgICAgICAgIHtjaGFydERhdGEubWFwKChpdGVtLCBpbmRleCkgPT4gKFxyXG4gICAgICAgICAgICAgIDxjaXJjbGVcclxuICAgICAgICAgICAgICAgIGtleT17aXRlbS5uYW1lfVxyXG4gICAgICAgICAgICAgICAgY3g9XCI5MFwiXHJcbiAgICAgICAgICAgICAgICBjeT1cIjkwXCJcclxuICAgICAgICAgICAgICAgIHI9e3JhZGl1c31cclxuICAgICAgICAgICAgICAgIHN0cm9rZT17aXRlbS5jb2xvcn1cclxuICAgICAgICAgICAgICAgIHN0cm9rZVdpZHRoPVwiMjBcIlxyXG4gICAgICAgICAgICAgICAgZmlsbD1cInRyYW5zcGFyZW50XCJcclxuICAgICAgICAgICAgICAgIHN0cm9rZURhc2hhcnJheT17YCR7aXRlbS5zdHJva2VMZW5ndGh9ICR7Y2lyY3VtZmVyZW5jZX1gfVxyXG4gICAgICAgICAgICAgICAgc3Ryb2tlRGFzaG9mZnNldD17LWl0ZW0ub2Zmc2V0fVxyXG4gICAgICAgICAgICAgICAgc3Ryb2tlTGluZWNhcD1cInJvdW5kXCJcclxuICAgICAgICAgICAgICAgIHN0eWxlPXt7XHJcbiAgICAgICAgICAgICAgICAgIHRyYW5zaXRpb246ICdzdHJva2UtZGFzaGFycmF5IDAuNXMgZWFzZS1pbi1vdXQnLFxyXG4gICAgICAgICAgICAgICAgfX1cclxuICAgICAgICAgICAgICAvPlxyXG4gICAgICAgICAgICApKX1cclxuICAgICAgICAgIDwvc3ZnPlxyXG4gICAgICAgIDwvZGl2PlxyXG4gICAgICA8L2Rpdj5cclxuXHJcbiAgICAgIHsvKiDrspTroYAgKi99XHJcbiAgICAgIDxkaXYgY2xhc3NOYW1lPVwiZ3JpZCBncmlkLWNvbHMtMiBnYXAteC00IGdhcC15LTJcIj5cclxuICAgICAgICB7Y2hhcnREYXRhLm1hcCgoaXRlbSkgPT4gKFxyXG4gICAgICAgICAgPGRpdiBrZXk9e2l0ZW0ubmFtZX0gY2xhc3NOYW1lPVwiZmxleCBpdGVtcy1jZW50ZXIganVzdGlmeS1iZXR3ZWVuXCI+XHJcbiAgICAgICAgICAgIDxkaXYgY2xhc3NOYW1lPVwiZmxleCBpdGVtcy1jZW50ZXIgZ2FwLTJcIj5cclxuICAgICAgICAgICAgICA8ZGl2XHJcbiAgICAgICAgICAgICAgICBjbGFzc05hbWU9XCJ3LTMgaC0zIHJvdW5kZWQtZnVsbFwiXHJcbiAgICAgICAgICAgICAgICBzdHlsZT17eyBiYWNrZ3JvdW5kQ29sb3I6IGl0ZW0uY29sb3IgfX1cclxuICAgICAgICAgICAgICA+PC9kaXY+XHJcbiAgICAgICAgICAgICAgPHNwYW4gY2xhc3NOYW1lPVwidGV4dC1zbSB0ZXh0LWdyYXktNzAwXCI+e2l0ZW0ubmFtZX08L3NwYW4+XHJcbiAgICAgICAgICAgIDwvZGl2PlxyXG4gICAgICAgICAgICA8ZGl2IGNsYXNzTmFtZT1cInRleHQtcmlnaHRcIj5cclxuICAgICAgICAgICAgICA8ZGl2IGNsYXNzTmFtZT1cInRleHQteHMgZm9udC1zZW1pYm9sZFwiPntpdGVtLnBlcmNlbnRhZ2UudG9GaXhlZCgwKX0lPC9kaXY+XHJcbiAgICAgICAgICAgICAgPGRpdiBjbGFzc05hbWU9XCJ0ZXh0LXhzIHRleHQtZ3JheS01MDBcIj4oe2l0ZW0uZGlzcGxheVZhbHVlLnRvRml4ZWQoMSl9e2l0ZW0udW5pdH0pPC9kaXY+XHJcbiAgICAgICAgICAgIDwvZGl2PlxyXG4gICAgICAgICAgPC9kaXY+XHJcbiAgICAgICAgKSl9XHJcbiAgICAgIDwvZGl2PlxyXG4gICAgPC9kaXY+XHJcbiAgKTtcclxufTsiXSwibWFwcGluZ3MiOiI7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7QUFBQSxJQUFBQSxPQUFBO0FBQUE7QUFBQSxDQUFBQyxjQUFBLEdBQUFDLENBQUEsUUFBQUMsZUFBQSxDQUFBQyxPQUFBO0FBQTBCO0FBQUFILGNBQUEsR0FBQUMsQ0FBQTtBQVFuQixJQUFNRyxjQUFjLEdBQWtDLFNBQUFBLENBQUNDLEVBQWU7RUFBQTtFQUFBTCxjQUFBLEdBQUFNLENBQUE7TUFBYkMsS0FBSztJQUFBO0lBQUEsQ0FBQVAsY0FBQSxHQUFBQyxDQUFBLFFBQUFJLEVBQUEsQ0FBQUUsS0FBQTtJQUFFQyxJQUFJO0lBQUE7SUFBQSxDQUFBUixjQUFBLEdBQUFDLENBQUEsUUFBQUksRUFBQSxDQUFBRyxJQUFBO0VBQ3pFLElBQU1DLGNBQWM7RUFBQTtFQUFBLENBQUFULGNBQUEsR0FBQUMsQ0FBQSxRQUFHTSxLQUFLLENBQUNHLE1BQU0sQ0FDakMsVUFBQ0MsS0FBSyxFQUFFQyxJQUFJO0lBQUE7SUFBQVosY0FBQSxHQUFBTSxDQUFBO0lBQUFOLGNBQUEsR0FBQUMsQ0FBQTtJQUFLLE9BQUM7TUFDaEJZLFFBQVEsRUFBRUYsS0FBSyxDQUFDRSxRQUFRLEdBQUdELElBQUksQ0FBQ0MsUUFBUTtNQUN4Q0MsT0FBTyxFQUFFSCxLQUFLLENBQUNHLE9BQU8sR0FBR0YsSUFBSSxDQUFDRSxPQUFPO01BQ3JDQyxLQUFLLEVBQUVKLEtBQUssQ0FBQ0ksS0FBSyxHQUFHSCxJQUFJLENBQUNHLEtBQUs7TUFDL0JDLEdBQUcsRUFBRUwsS0FBSyxDQUFDSyxHQUFHLEdBQUdKLElBQUksQ0FBQ0ksR0FBRztNQUN6QkMsS0FBSyxFQUFFTixLQUFLLENBQUNNLEtBQUs7TUFBSTtNQUFBLENBQUFqQixjQUFBLEdBQUFrQixDQUFBLFVBQUFOLElBQUksQ0FBQ0ssS0FBSztNQUFBO01BQUEsQ0FBQWpCLGNBQUEsR0FBQWtCLENBQUEsVUFBSSxDQUFDLEVBQUM7TUFDdENDLE1BQU0sRUFBRVIsS0FBSyxDQUFDUSxNQUFNO01BQUk7TUFBQSxDQUFBbkIsY0FBQSxHQUFBa0IsQ0FBQSxVQUFBTixJQUFJLENBQUNPLE1BQU07TUFBQTtNQUFBLENBQUFuQixjQUFBLEdBQUFrQixDQUFBLFVBQUksQ0FBQyxFQUFDO01BQ3pDRSxXQUFXLEVBQUVULEtBQUssQ0FBQ1MsV0FBVztNQUFJO01BQUEsQ0FBQXBCLGNBQUEsR0FBQWtCLENBQUEsVUFBQU4sSUFBSSxDQUFDUSxXQUFXO01BQUE7TUFBQSxDQUFBcEIsY0FBQSxHQUFBa0IsQ0FBQSxVQUFJLENBQUMsRUFBQztNQUN4REcsWUFBWSxFQUFFVixLQUFLLENBQUNVLFlBQVk7TUFBSTtNQUFBLENBQUFyQixjQUFBLEdBQUFrQixDQUFBLFVBQUFOLElBQUksQ0FBQ1MsWUFBWTtNQUFBO01BQUEsQ0FBQXJCLGNBQUEsR0FBQWtCLENBQUEsVUFBSSxDQUFDLEVBQUM7TUFDM0RJLFFBQVEsRUFBRVgsS0FBSyxDQUFDVyxRQUFRO01BQUk7TUFBQSxDQUFBdEIsY0FBQSxHQUFBa0IsQ0FBQSxXQUFBTixJQUFJLENBQUNVLFFBQVE7TUFBQTtNQUFBLENBQUF0QixjQUFBLEdBQUFrQixDQUFBLFdBQUksQ0FBQztLQUMvQztFQVZnQixDQVVmLEVBQ0Y7SUFDRUwsUUFBUSxFQUFFLENBQUM7SUFDWEMsT0FBTyxFQUFFLENBQUM7SUFDVkMsS0FBSyxFQUFFLENBQUM7SUFDUkMsR0FBRyxFQUFFLENBQUM7SUFDTkMsS0FBSyxFQUFFLENBQUM7SUFDUkUsTUFBTSxFQUFFLENBQUM7SUFDVEMsV0FBVyxFQUFFLENBQUM7SUFDZEMsWUFBWSxFQUFFLENBQUM7SUFDZkMsUUFBUSxFQUFFO0dBQ1gsQ0FDRjtFQUVEO0VBQ0EsSUFBTUMsY0FBYztFQUFBO0VBQUEsQ0FBQXZCLGNBQUEsR0FBQUMsQ0FBQSxRQUFHLENBQ3JCO0lBQUV1QixJQUFJLEVBQUUsTUFBTTtJQUFFQyxLQUFLLEVBQUVoQixjQUFjLENBQUNNLEtBQUs7SUFBRVcsWUFBWSxFQUFFakIsY0FBYyxDQUFDTSxLQUFLO0lBQUVZLElBQUksRUFBRSxHQUFHO0lBQUVDLEtBQUssRUFBRTtFQUFTLENBQUUsRUFDOUc7SUFBRUosSUFBSSxFQUFFLEtBQUs7SUFBRUMsS0FBSyxFQUFFaEIsY0FBYyxDQUFDSyxPQUFPO0lBQUVZLFlBQVksRUFBRWpCLGNBQWMsQ0FBQ0ssT0FBTztJQUFFYSxJQUFJLEVBQUUsR0FBRztJQUFFQyxLQUFLLEVBQUU7RUFBUyxDQUFFLEVBQ2pIO0lBQUVKLElBQUksRUFBRSxJQUFJO0lBQUVDLEtBQUssRUFBRWhCLGNBQWMsQ0FBQ08sR0FBRztJQUFFVSxZQUFZLEVBQUVqQixjQUFjLENBQUNPLEdBQUc7SUFBRVcsSUFBSSxFQUFFLEdBQUc7SUFBRUMsS0FBSyxFQUFFO0VBQVMsQ0FBRSxFQUN4RztJQUFFSixJQUFJLEVBQUUsSUFBSTtJQUFFQyxLQUFLLEVBQUVoQixjQUFjLENBQUNRLEtBQUs7SUFBRVMsWUFBWSxFQUFFakIsY0FBYyxDQUFDUSxLQUFLO0lBQUVVLElBQUksRUFBRSxHQUFHO0lBQUVDLEtBQUssRUFBRTtFQUFTLENBQUUsRUFDNUc7SUFBRUosSUFBSSxFQUFFLE1BQU07SUFBRUMsS0FBSyxFQUFFaEIsY0FBYyxDQUFDWSxZQUFZO0lBQUVLLFlBQVksRUFBRWpCLGNBQWMsQ0FBQ1ksWUFBWTtJQUFFTSxJQUFJLEVBQUUsR0FBRztJQUFFQyxLQUFLLEVBQUU7RUFBUyxDQUFFLEVBQzVIO0lBQUVKLElBQUksRUFBRSxPQUFPO0lBQUVDLEtBQUssRUFBRWhCLGNBQWMsQ0FBQ2EsUUFBUTtJQUFFSSxZQUFZLEVBQUVqQixjQUFjLENBQUNhLFFBQVE7SUFBRUssSUFBSSxFQUFFLEdBQUc7SUFBRUMsS0FBSyxFQUFFO0VBQVMsQ0FBRSxFQUNySDtJQUFFSixJQUFJLEVBQUUsT0FBTztJQUFFQyxLQUFLLEVBQUVoQixjQUFjLENBQUNXLFdBQVcsR0FBRyxHQUFHO0lBQUVNLFlBQVksRUFBRWpCLGNBQWMsQ0FBQ1csV0FBVztJQUFFTyxJQUFJLEVBQUUsSUFBSTtJQUFFQyxLQUFLLEVBQUU7RUFBUyxDQUFFLEVBQ2xJO0lBQUVKLElBQUksRUFBRSxLQUFLO0lBQUVDLEtBQUssRUFBRWhCLGNBQWMsQ0FBQ1UsTUFBTSxHQUFHLElBQUk7SUFBRU8sWUFBWSxFQUFFakIsY0FBYyxDQUFDVSxNQUFNO0lBQUVRLElBQUksRUFBRSxJQUFJO0lBQUVDLEtBQUssRUFBRTtFQUFTLENBQUUsQ0FDeEgsQ0FBQ0MsTUFBTSxDQUFDLFVBQUFDLElBQUk7SUFBQTtJQUFBOUIsY0FBQSxHQUFBTSxDQUFBO0lBQUFOLGNBQUEsR0FBQUMsQ0FBQTtJQUFJLE9BQUE2QixJQUFJLENBQUNKLFlBQVksR0FBRyxDQUFDO0VBQXJCLENBQXFCLENBQUM7RUFFdkM7RUFDQSxJQUFNSyxVQUFVO0VBQUE7RUFBQSxDQUFBL0IsY0FBQSxHQUFBQyxDQUFBLFFBQUdzQixjQUFjLENBQUNiLE1BQU0sQ0FBQyxVQUFDc0IsR0FBRyxFQUFFRixJQUFJO0lBQUE7SUFBQTlCLGNBQUEsR0FBQU0sQ0FBQTtJQUFBTixjQUFBLEdBQUFDLENBQUE7SUFBSyxPQUFBK0IsR0FBRyxHQUFHRixJQUFJLENBQUNMLEtBQUs7RUFBaEIsQ0FBZ0IsRUFBRSxDQUFDLENBQUM7RUFFNUU7RUFDQSxJQUFNUSxNQUFNO0VBQUE7RUFBQSxDQUFBakMsY0FBQSxHQUFBQyxDQUFBLFFBQUcsRUFBRTtFQUNqQixJQUFNaUMsYUFBYTtFQUFBO0VBQUEsQ0FBQWxDLGNBQUEsR0FBQUMsQ0FBQSxRQUFHLENBQUMsR0FBR2tDLElBQUksQ0FBQ0MsRUFBRSxHQUFHSCxNQUFNO0VBRTFDO0VBQ0EsSUFBSUksYUFBYTtFQUFBO0VBQUEsQ0FBQXJDLGNBQUEsR0FBQUMsQ0FBQSxRQUFHLENBQUM7RUFDckIsSUFBTXFDLFNBQVM7RUFBQTtFQUFBLENBQUF0QyxjQUFBLEdBQUFDLENBQUEsUUFBR3NCLGNBQWMsQ0FBQ2dCLEdBQUcsQ0FBQyxVQUFBVCxJQUFJO0lBQUE7SUFBQTlCLGNBQUEsR0FBQU0sQ0FBQTtJQUN2QyxJQUFNa0MsVUFBVTtJQUFBO0lBQUEsQ0FBQXhDLGNBQUEsR0FBQUMsQ0FBQSxRQUFHOEIsVUFBVSxHQUFHLENBQUM7SUFBQTtJQUFBLENBQUEvQixjQUFBLEdBQUFrQixDQUFBLFdBQUlZLElBQUksQ0FBQ0wsS0FBSyxHQUFHTSxVQUFVLEdBQUksR0FBRztJQUFBO0lBQUEsQ0FBQS9CLGNBQUEsR0FBQWtCLENBQUEsV0FBRyxDQUFDO0lBQ3ZFLElBQU11QixZQUFZO0lBQUE7SUFBQSxDQUFBekMsY0FBQSxHQUFBQyxDQUFBLFFBQUl1QyxVQUFVLEdBQUcsR0FBRyxHQUFJTixhQUFhO0lBQ3ZELElBQU1RLE1BQU07SUFBQTtJQUFBLENBQUExQyxjQUFBLEdBQUFDLENBQUEsUUFBR29DLGFBQWE7SUFBQztJQUFBckMsY0FBQSxHQUFBQyxDQUFBO0lBQzdCb0MsYUFBYSxJQUFJSSxZQUFZO0lBQUM7SUFBQXpDLGNBQUEsR0FBQUMsQ0FBQTtJQUU5QixPQUFBMEMsUUFBQSxDQUFBQSxRQUFBLEtBQ0tiLElBQUk7TUFDUFUsVUFBVSxFQUFBQSxVQUFBO01BQ1ZDLFlBQVksRUFBQUEsWUFBQTtNQUNaQyxNQUFNLEVBQUFBO0lBQUE7RUFFVixDQUFDLENBQUM7RUFBQztFQUFBMUMsY0FBQSxHQUFBQyxDQUFBO0VBRUgsSUFBTTJDLFVBQVUsR0FBRyxTQUFBQSxDQUFDcEMsSUFBVTtJQUFBO0lBQUFSLGNBQUEsR0FBQU0sQ0FBQTtJQUM1QixJQUFNdUMsS0FBSztJQUFBO0lBQUEsQ0FBQTdDLGNBQUEsR0FBQUMsQ0FBQSxRQUFHLElBQUk2QyxJQUFJLEVBQUU7SUFBQztJQUFBOUMsY0FBQSxHQUFBQyxDQUFBO0lBQ3pCLElBQUlPLElBQUksQ0FBQ3VDLFlBQVksRUFBRSxLQUFLRixLQUFLLENBQUNFLFlBQVksRUFBRSxFQUFFO01BQUE7TUFBQS9DLGNBQUEsR0FBQWtCLENBQUE7TUFBQWxCLGNBQUEsR0FBQUMsQ0FBQTtNQUNoRCxPQUFPLElBQUk7S0FDWjtJQUFBO0lBQUE7TUFBQUQsY0FBQSxHQUFBa0IsQ0FBQTtJQUFBO0lBQUFsQixjQUFBLEdBQUFDLENBQUE7SUFDRCxPQUFPTyxJQUFJLENBQUN3QyxrQkFBa0IsQ0FBQyxPQUFPLEVBQUU7TUFDdENDLEtBQUssRUFBRSxNQUFNO01BQ2JDLEdBQUcsRUFBRTtLQUNOLENBQUM7RUFDSixDQUFDO0VBQUM7RUFBQWxELGNBQUEsR0FBQUMsQ0FBQTtFQUVGLElBQUlNLEtBQUssQ0FBQzRDLE1BQU0sS0FBSyxDQUFDLEVBQUU7SUFBQTtJQUFBbkQsY0FBQSxHQUFBa0IsQ0FBQTtJQUFBbEIsY0FBQSxHQUFBQyxDQUFBO0lBQ3RCLE9BQU8sSUFBSTtHQUNaO0VBQUE7RUFBQTtJQUFBRCxjQUFBLEdBQUFrQixDQUFBO0VBQUE7RUFBQWxCLGNBQUEsR0FBQUMsQ0FBQTtFQUVELE9BQ0UsSUFBQW1ELGFBQUEsQ0FBQUMsSUFBQSxTQUFBVixRQUFBO0lBQUtXLFNBQVMsRUFBQztFQUFtQztJQUFBQyxRQUFBLEdBQ2hELElBQUFILGFBQUEsQ0FBQUMsSUFBQSxRQUFBVixRQUFBO01BQUlXLFNBQVMsRUFBQztJQUF3QztNQUFBQyxRQUFBLEdBQUVYLFVBQVUsQ0FBQ3BDLElBQUksQ0FBQztJQUFBLEdBQWMsRUFHdEYsSUFBQTRDLGFBQUEsQ0FBQUksR0FBQSxTQUFBYixRQUFBO01BQUtXLFNBQVMsRUFBQztJQUFrQjtNQUFBQyxRQUFBLEVBQy9CLElBQUFILGFBQUEsQ0FBQUMsSUFBQSxTQUFBVixRQUFBO1FBQUtXLFNBQVMsRUFBQztNQUEwQztRQUFBQyxRQUFBLEdBQ3REOUMsY0FBYyxDQUFDSSxRQUFRLENBQUM0QyxjQUFjLEVBQUUsRUFDekMsSUFBQUwsYUFBQSxDQUFBSSxHQUFBLFVBQUFiLFFBQUE7VUFBTVcsU0FBUyxFQUFDO1FBQXdDO1VBQUFDLFFBQUE7UUFBQSxHQUFZO01BQUE7SUFDaEUsR0FDRixFQUdOLElBQUFILGFBQUEsQ0FBQUksR0FBQSxTQUFBYixRQUFBO01BQUtXLFNBQVMsRUFBQztJQUEwQjtNQUFBQyxRQUFBLEVBQ3ZDLElBQUFILGFBQUEsQ0FBQUksR0FBQSxTQUFBYixRQUFBO1FBQUtXLFNBQVMsRUFBQztNQUFVO1FBQUFDLFFBQUEsRUFDdkIsSUFBQUgsYUFBQSxDQUFBQyxJQUFBLFNBQUFWLFFBQUE7VUFBS2UsS0FBSyxFQUFDLEtBQUs7VUFBQ0MsTUFBTSxFQUFDLEtBQUs7VUFBQ0wsU0FBUyxFQUFDO1FBQXNCO1VBQUFDLFFBQUEsR0FFNUQsSUFBQUgsYUFBQSxDQUFBSSxHQUFBO1lBQ0VJLEVBQUUsRUFBQyxJQUFJO1lBQ1BDLEVBQUUsRUFBQyxJQUFJO1lBQ1BDLENBQUMsRUFBRTdCLE1BQU07WUFDVDhCLE1BQU0sRUFBQyxTQUFTO1lBQ2hCQyxXQUFXLEVBQUMsSUFBSTtZQUNoQkMsSUFBSSxFQUFDO1VBQWEsRUFDbEIsRUFHRDNCLFNBQVMsQ0FBQ0MsR0FBRyxDQUFDLFVBQUNULElBQUksRUFBRW9DLEtBQUs7WUFBQTtZQUFBbEUsY0FBQSxHQUFBTSxDQUFBO1lBQUFOLGNBQUEsR0FBQUMsQ0FBQTtZQUFLLE9BQzlCLElBQUFtRCxhQUFBLENBQUFJLEdBQUE7Y0FFRUksRUFBRSxFQUFDLElBQUk7Y0FDUEMsRUFBRSxFQUFDLElBQUk7Y0FDUEMsQ0FBQyxFQUFFN0IsTUFBTTtjQUNUOEIsTUFBTSxFQUFFakMsSUFBSSxDQUFDRixLQUFLO2NBQ2xCb0MsV0FBVyxFQUFDLElBQUk7Y0FDaEJDLElBQUksRUFBQyxhQUFhO2NBQ2xCRSxlQUFlLEVBQUUsR0FBQUMsTUFBQSxDQUFHdEMsSUFBSSxDQUFDVyxZQUFZLE9BQUEyQixNQUFBLENBQUlsQyxhQUFhLENBQUU7Y0FDeERtQyxnQkFBZ0IsRUFBRSxDQUFDdkMsSUFBSSxDQUFDWSxNQUFNO2NBQzlCNEIsYUFBYSxFQUFDLE9BQU87Y0FDckJDLEtBQUssRUFBRTtnQkFDTEMsVUFBVSxFQUFFOztZQUNiLEdBWkkxQyxJQUFJLENBQUNOLElBQUksQ0FhZDtVQWY0QixDQWdCL0IsQ0FBQztRQUFBO01BQ0U7SUFDRixHQUNGLEVBR04sSUFBQTRCLGFBQUEsQ0FBQUksR0FBQSxTQUFBYixRQUFBO01BQUtXLFNBQVMsRUFBQztJQUFrQztNQUFBQyxRQUFBLEVBQzlDakIsU0FBUyxDQUFDQyxHQUFHLENBQUMsVUFBQ1QsSUFBSTtRQUFBO1FBQUE5QixjQUFBLEdBQUFNLENBQUE7UUFBQU4sY0FBQSxHQUFBQyxDQUFBO1FBQUssT0FDdkIsSUFBQW1ELGFBQUEsQ0FBQUMsSUFBQSxTQUFBVixRQUFBO1VBQXFCVyxTQUFTLEVBQUM7UUFBbUM7VUFBQUMsUUFBQSxHQUNoRSxJQUFBSCxhQUFBLENBQUFDLElBQUEsU0FBQVYsUUFBQTtZQUFLVyxTQUFTLEVBQUM7VUFBeUI7WUFBQUMsUUFBQSxHQUN0QyxJQUFBSCxhQUFBLENBQUFJLEdBQUE7Y0FDRUYsU0FBUyxFQUFDLHNCQUFzQjtjQUNoQ2lCLEtBQUssRUFBRTtnQkFBRUUsZUFBZSxFQUFFM0MsSUFBSSxDQUFDRjtjQUFLO1lBQUUsRUFDakMsRUFDUCxJQUFBd0IsYUFBQSxDQUFBSSxHQUFBLFVBQUFiLFFBQUE7Y0FBTVcsU0FBUyxFQUFDO1lBQXVCO2NBQUFDLFFBQUEsRUFBRXpCLElBQUksQ0FBQ047WUFBSSxHQUFRO1VBQUEsR0FDdEQsRUFDTixJQUFBNEIsYUFBQSxDQUFBQyxJQUFBLFNBQUFWLFFBQUE7WUFBS1csU0FBUyxFQUFDO1VBQVk7WUFBQUMsUUFBQSxHQUN6QixJQUFBSCxhQUFBLENBQUFDLElBQUEsU0FBQVYsUUFBQTtjQUFLVyxTQUFTLEVBQUM7WUFBdUI7Y0FBQUMsUUFBQSxHQUFFekIsSUFBSSxDQUFDVSxVQUFVLENBQUNrQyxPQUFPLENBQUMsQ0FBQyxDQUFDO1lBQUEsR0FBUSxFQUMxRSxJQUFBdEIsYUFBQSxDQUFBQyxJQUFBLFNBQUFWLFFBQUE7Y0FBS1csU0FBUyxFQUFDO1lBQXVCO2NBQUFDLFFBQUEsUUFBR3pCLElBQUksQ0FBQ0osWUFBWSxDQUFDZ0QsT0FBTyxDQUFDLENBQUMsQ0FBQyxFQUFFNUMsSUFBSSxDQUFDSCxJQUFJO1lBQUEsR0FBUTtVQUFBLEdBQ3BGO1FBQUEsSUFYRUcsSUFBSSxDQUFDTixJQUFJLENBWWI7TUFiaUIsQ0FjeEI7SUFBQyxHQUNFO0VBQUEsR0FDRjtBQUVWLENBQUM7QUFBQztBQUFBeEIsY0FBQSxHQUFBQyxDQUFBO0FBaEpXMEUsT0FBQSxDQUFBdkUsY0FBYyxHQUFBQSxjQUFBIiwiaWdub3JlTGlzdCI6W119

@@ -1,0 +1,29 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm install:*)",
+      "Bash(npm start)",
+      "Bash(lsof:*)",
+      "Bash(PORT=3001 npm start)",
+      "Bash(tree:*)",
+      "mcp__taskmaster-ai__initialize_project",
+      "mcp__taskmaster-ai__parse_prd",
+      "mcp__taskmaster-ai__get_tasks",
+      "mcp__taskmaster-ai__generate",
+      "mcp__taskmaster-ai__next_task",
+      "Bash(task-master parse-prd:*)",
+      "mcp__taskmaster-ai__expand_task"
+    ],
+    "deny": [],
+    "ask": []
+  },
+  "enabledMcpjsonServers": [
+    "TalkToFigma",
+    "puppeteer",
+    "github",
+    "server-sequential-thinking",
+    "playwright",
+    "taskmaster-ai",
+    "magic"
+  ]
+}

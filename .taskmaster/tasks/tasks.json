@@ -1,0 +1,603 @@
+{
+  "master": {
+    "tasks": [
+      {
+        "id": 1,
+        "title": "Set Up Mode State Management (Context/Zustand)",
+        "description": "Implement a global state management system to track and update the current mode (Kids/Default) across the app.",
+        "details": "Create a Zustand store or React Context with the ModeState interface. Ensure it exposes isKidsMode and setKidsMode. Integrate with React Query and UserContext for seamless state updates. Persist mode selection in localStorage and hydrate on app load.",
+        "testStrategy": "Unit test store/context logic for correct state transitions and localStorage sync. Mock localStorage in tests.",
+        "priority": "high",
+        "dependencies": [],
+        "status": "pending",
+        "subtasks": [
+          {
+            "id": 1,
+            "title": "Write Failing Tests for Mode State Store and localStorage Sync (RED)",
+            "description": "Create initial failing tests to define expected behavior for the mode state store, including state transitions and localStorage synchronization.",
+            "dependencies": [],
+            "details": "Using your preferred test framework (e.g., Jest), write unit tests that assert: (1) the store exposes isKidsMode and setKidsMode, (2) state changes are reflected correctly, (3) mode selection is persisted to and hydrated from localStorage. Mock localStorage as needed. Do not implement the store yet—focus on test coverage for all requirements.",
+            "status": "done",
+            "testStrategy": "Tests should fail initially, covering store API, state transitions, and localStorage sync. Use mocks for localStorage."
+          },
+          {
+            "id": 2,
+            "title": "Implement Mode State Store with localStorage Integration (GREEN)",
+            "description": "Develop the Zustand store (or React Context) to manage mode state, ensuring localStorage persistence and hydration, and make tests pass.",
+            "dependencies": [
+              1
+            ],
+            "details": "Create a Zustand store (or Context) implementing the ModeState interface with isKidsMode and setKidsMode. Integrate localStorage so mode changes persist and state hydrates on app load. Ensure compatibility with React Query and UserContext. Write only the minimal code needed to pass all previously written tests.",
+            "status": "done",
+            "testStrategy": "Run the tests from step 1 and ensure all pass. Confirm state updates, persistence, and hydration work as expected."
+          },
+          {
+            "id": 3,
+            "title": "Refactor Store Code and Expand Tests for Edge Cases (REFACTOR)",
+            "description": "Improve code quality, ensure type safety, optimize performance, and add tests for edge cases and integration points.",
+            "dependencies": [
+              2
+            ],
+            "details": "Refactor the store for clarity, maintainability, and performance (e.g., memoization, error handling). Strengthen TypeScript types if used. Add tests for edge cases (e.g., corrupted localStorage, rapid mode switching), and verify integration with React Query and UserContext. Ensure code adheres to best practices.",
+            "status": "pending",
+            "testStrategy": "All tests must remain green. Add new tests for edge cases and integration. Use code coverage tools to verify completeness."
+          }
+        ]
+      },
+      {
+        "id": 2,
+        "title": "Implement Mode Switch UI in Settings Page",
+        "description": "Add a toggle switch in the settings page to allow users to switch between Kids Mode and Default Mode.",
+        "details": "Use @radix-ui/switch for accessibility. On toggle, call setKidsMode and show a confirmation dialog. Update localStorage and trigger UI refresh.",
+        "testStrategy": "UI test: toggle switch updates mode, confirmation dialog appears, and mode persists after reload.",
+        "priority": "high",
+        "dependencies": [
+          1
+        ],
+        "status": "pending",
+        "subtasks": [
+          {
+            "id": 1,
+            "title": "Write Failing Tests for Mode Switch UI (TDD RED Phase)",
+            "description": "Create failing tests for the Mode Switch UI component covering toggle behavior, confirmation dialog, and localStorage persistence.",
+            "dependencies": [],
+            "details": "Use React Testing Library to write tests that verify: (1) the toggle switch renders and changes state, (2) a confirmation dialog appears on toggle, (3) the selected mode persists in localStorage and is restored on reload. Ensure tests fail before implementation.",
+            "status": "pending",
+            "testStrategy": "Tests should fail initially, confirming that the Mode Switch UI, dialog, and persistence are not yet implemented."
+          },
+          {
+            "id": 2,
+            "title": "Implement Mode Switch UI with @radix-ui/switch and Confirmation Dialog (TDD GREEN Phase)",
+            "description": "Develop the Mode Switch UI in the Settings page using @radix-ui/switch, call setKidsMode on toggle, show a confirmation dialog, and update localStorage.",
+            "dependencies": [
+              1
+            ],
+            "details": "Integrate @radix-ui/switch for accessible toggle. On switch, trigger setKidsMode and display a confirmation dialog. On confirmation, update localStorage with the selected mode and refresh the UI. Ensure keyboard and screen reader accessibility per Radix UI best practices[1][4][5].",
+            "status": "pending",
+            "testStrategy": "Run the previously written tests; all should now pass, confirming correct UI, dialog, and persistence behavior."
+          },
+          {
+            "id": 3,
+            "title": "Refactor and Enhance Mode Switch UI (TDD REFACTOR Phase)",
+            "description": "Refactor the Mode Switch UI for improved accessibility, add animations, and expand tests to cover edge cases.",
+            "dependencies": [
+              2
+            ],
+            "details": "Review and enhance accessibility (ARIA roles, focus management), add smooth animations to the switch and dialog, and write additional tests for edge cases (e.g., rapid toggling, dialog dismissal). Ensure compliance with accessibility guidelines and robust user experience[1][3][4].",
+            "status": "pending",
+            "testStrategy": "Accessibility audit (manual and automated), animation visual check, and run all tests including new edge case scenarios."
+          }
+        ]
+      },
+      {
+        "id": 3,
+        "title": "Add Mode Switch Icon to Header",
+        "description": "Display a mode switch icon (Sparkles/LayoutGrid) in the header for quick mode changes.",
+        "details": "Use lucide-react icons. Show Sparkles in Kids Mode, LayoutGrid in Default. Clicking triggers confirmation dialog and mode change.",
+        "testStrategy": "UI test: icon matches mode, clicking triggers dialog, mode changes and persists.",
+        "priority": "medium",
+        "dependencies": [
+          1
+        ],
+        "status": "pending",
+        "subtasks": [
+          {
+            "id": 1,
+            "title": "Write Header Mode Switch Icon Tests (TDD RED phase)",
+            "description": "Create tests for the header mode switch icon: verify correct icon renders for each mode, icon changes on mode switch, and clicking triggers confirmation dialog.",
+            "dependencies": [],
+            "details": "Use your preferred testing framework (e.g., React Testing Library) to write tests that check: (1) Sparkles icon appears in Kids Mode, LayoutGrid in Default Mode; (2) icon updates when mode changes; (3) clicking the icon opens a confirmation dialog. Do not implement the component yet.",
+            "status": "pending",
+            "testStrategy": "Tests should fail initially, confirming that the icon, mode-dependent rendering, and dialog trigger are not yet implemented."
+          },
+          {
+            "id": 2,
+            "title": "Implement Header Mode Switch Icon with lucide-react (TDD GREEN phase)",
+            "description": "Develop the header mode switch icon using lucide-react: Sparkles for Kids Mode, LayoutGrid for Default. Clicking triggers a confirmation dialog and mode change.",
+            "dependencies": [
+              1
+            ],
+            "details": "Import Sparkles and LayoutGrid from lucide-react. Render the correct icon based on current mode. On click, show a confirmation dialog; if confirmed, switch modes and update UI state. Ensure the component passes all previously written tests.",
+            "status": "pending",
+            "testStrategy": "Run the tests from subtask 1; all should now pass, confirming correct icon rendering, mode switching, and dialog behavior."
+          },
+          {
+            "id": 3,
+            "title": "Refactor: Add Animation, Hover Effects, and Accessibility Improvements",
+            "description": "Enhance the mode switch icon with smooth animations, hover effects, and improved accessibility (ARIA labels, keyboard navigation).",
+            "dependencies": [
+              2
+            ],
+            "details": "Apply CSS transitions or animation libraries for icon changes and hover states. Add ARIA attributes and ensure the icon is focusable and operable via keyboard. Refactor code for clarity and maintainability.",
+            "status": "pending",
+            "testStrategy": "UI/Accessibility test: verify animations and hover effects work, ARIA labels are present, and the icon is accessible via keyboard navigation and screen readers."
+          }
+        ]
+      },
+      {
+        "id": 4,
+        "title": "Implement Mode Change Confirmation Dialog",
+        "description": "Show a confirmation dialog when the user attempts to switch modes.",
+        "details": "Use @radix-ui/dialog for accessibility. Dialog should confirm intent and only switch mode on confirmation.",
+        "testStrategy": "Unit/UI test: dialog appears, confirms/cancels as expected, mode only changes on confirm.",
+        "priority": "medium",
+        "dependencies": [
+          2,
+          3
+        ],
+        "status": "pending",
+        "subtasks": [
+          {
+            "id": 1,
+            "title": "Write Dialog Confirmation Tests (TDD RED Phase)",
+            "description": "Create unit and UI tests for the mode change confirmation dialog, covering rendering, confirm/cancel buttons, and conditional mode switching.",
+            "dependencies": [],
+            "details": "Use React Testing Library to write tests that verify: (1) the dialog appears when a mode switch is attempted, (2) confirm and cancel buttons are present, (3) mode only changes when confirm is clicked, (4) dialog closes on cancel. Mock mode change logic to assert correct behavior.",
+            "status": "pending",
+            "testStrategy": "Tests should fail initially, confirming dialog does not yet exist. Cover rendering, button presence, and mode change conditions."
+          },
+          {
+            "id": 2,
+            "title": "Implement Confirmation Dialog with @radix-ui/dialog (TDD GREEN Phase)",
+            "description": "Develop the mode change confirmation dialog using @radix-ui/dialog, ensuring accessibility and correct conditional mode switching.",
+            "dependencies": [
+              1
+            ],
+            "details": "Use @radix-ui/dialog primitives to build the dialog. Include confirm and cancel buttons. Wire confirm to trigger mode change and cancel to close dialog without changing mode. Ensure dialog is accessible and matches test requirements. Use controlled dialog state for integration with mode logic.",
+            "status": "pending",
+            "testStrategy": "Run previously written tests; all should pass. Manually verify dialog accessibility and correct mode switching behavior."
+          },
+          {
+            "id": 3,
+            "title": "Refactor Dialog: Add Animation, Keyboard Navigation, Focus Trap, and Accessibility Enhancements (TDD REFACTOR Phase)",
+            "description": "Improve the dialog by adding smooth animations, keyboard navigation, focus trap, and enhanced accessibility features.",
+            "dependencies": [
+              2
+            ],
+            "details": "Refactor dialog to include CSS animations for open/close transitions. Ensure keyboard navigation (Tab, Escape) works as expected. Implement focus trap so focus remains within dialog while open. Audit and enhance ARIA attributes for accessibility. Update tests to cover new behaviors.",
+            "status": "pending",
+            "testStrategy": "Extend tests to cover animation, keyboard navigation, and focus trap. Use accessibility testing tools (e.g., axe) to verify compliance."
+          }
+        ]
+      },
+      {
+        "id": 5,
+        "title": "Configure Tailwind for Kids Mode Color System",
+        "description": "Extend Tailwind CSS config to support Kids Mode gradients and accent colors.",
+        "details": "Add custom gradients and accent colors as per PRD (e.g., bg-gradient-to-b from-green-50 via-emerald-50 to-teal-50, #66ec71, badge gradients). Use class-variance-authority for conditional styling.",
+        "testStrategy": "Visual regression test: verify color schemes in Kids Mode components.",
+        "priority": "high",
+        "dependencies": [],
+        "status": "pending",
+        "subtasks": [
+          {
+            "id": 1,
+            "title": "Write Tailwind Config Tests for Kids Mode Colors and Gradients",
+            "description": "Create automated tests to verify that the Tailwind configuration exposes all required Kids Mode gradients, accent colors, and custom classes as specified in the PRD.",
+            "dependencies": [],
+            "details": "Use a TDD approach: before implementing, write tests (e.g., using Jest or a similar tool) that check for the presence of custom color tokens, gradients (e.g., bg-gradient-to-b from-green-50 via-emerald-50 to-teal-50), and accent colors (e.g., #66ec71, badge gradients) in the generated Tailwind CSS. Ensure tests also cover class-variance-authority integration for conditional styling.",
+            "status": "pending",
+            "testStrategy": "Run the test suite and confirm that tests fail (RED phase), indicating missing Kids Mode color system features in the Tailwind config."
+          },
+          {
+            "id": 2,
+            "title": "Extend tailwind.config.js with Kids Mode Colors, Gradients, and Class-Variance-Authority",
+            "description": "Update the Tailwind configuration to add all Kids Mode-specific gradients, accent colors, and set up class-variance-authority for conditional styling as per the PRD.",
+            "dependencies": [
+              1
+            ],
+            "details": "Modify tailwind.config.js to include custom color palette entries and gradients for Kids Mode. Add accent colors and badge gradients as required. Integrate class-variance-authority to enable conditional application of these styles. Ensure the config supports both light and dark mode variants using Tailwind's dark mode features[1][6].",
+            "status": "pending",
+            "testStrategy": "Re-run the previously written tests and verify that all pass (GREEN phase), confirming correct Tailwind config for Kids Mode."
+          },
+          {
+            "id": 3,
+            "title": "Refactor and Validate Color Consistency, Dark Mode Support, and Token Optimization",
+            "description": "Review and refactor the color system for consistency, ensure robust dark mode support, and optimize design tokens for maintainability.",
+            "dependencies": [
+              2
+            ],
+            "details": "Audit the implemented color system for consistency across gradients and accent colors. Refactor any redundant or inconsistent tokens. Ensure all custom colors and gradients work correctly in both light and dark modes, leveraging Tailwind's dark variant and CSS variable strategies[2][6]. Optimize the design tokens for scalability and maintainability.",
+            "status": "pending",
+            "testStrategy": "Perform visual regression tests on Kids Mode components in both light and dark modes. Confirm color consistency and correct application of design tokens. Optionally, use snapshot testing for CSS output."
+          }
+        ]
+      },
+      {
+        "id": 6,
+        "title": "Implement ChildHeader Component",
+        "description": "Create a Kids Mode header with avatar, greeting, mode switch, and gradient background.",
+        "details": "Use Dicebear API for avatar, display friendly greeting with emoji, include mode switch button, apply gradient background. Use larger, bold typography.",
+        "testStrategy": "Component test: renders avatar, greeting, switch; responsive and accessible.",
+        "priority": "high",
+        "dependencies": [
+          5,
+          3
+        ],
+        "status": "pending",
+        "subtasks": []
+      },
+      {
+        "id": 7,
+        "title": "Implement Bottom Navigation Bar for Kids Mode",
+        "description": "Create a 4-tab bottom navigation bar with large icons and touch targets for Kids Mode.",
+        "details": "Tabs: Home, Growth, Store, Profile. Use lucide-react icons, large touch areas (min 48x48px), rounded corners, and spacing (space-y-6).",
+        "testStrategy": "UI test: navigation works, icons are large, accessible, and visually distinct in Kids Mode.",
+        "priority": "high",
+        "dependencies": [
+          5,
+          1
+        ],
+        "status": "pending",
+        "subtasks": []
+      },
+      {
+        "id": 8,
+        "title": "Develop Kids Mode HomePage Layout",
+        "description": "Implement the Kids Mode version of the HomePage with simplified cards and large buttons.",
+        "details": "Include MealRecords, AddMealButton, AchievementSection, HealthTipSection, and recent meals. Use card-based layout, large rounded corners, and emojis.",
+        "testStrategy": "UI test: all sections render, layout matches design, responsive and accessible.",
+        "priority": "high",
+        "dependencies": [
+          6,
+          7
+        ],
+        "status": "pending",
+        "subtasks": []
+      },
+      {
+        "id": 9,
+        "title": "Implement AchievementSection and Gamification Logic",
+        "description": "Create AchievementBanner/Section with badges, streaks, and progress visualization.",
+        "details": "Use Trophy, Flame, Target icons. Animate with Framer Motion. Store achievements in local state. Show visual feedback (particles, animation) on unlock.",
+        "testStrategy": "Unit test: achievement logic; UI test: visual feedback and animation trigger on achievement.",
+        "priority": "medium",
+        "dependencies": [
+          1,
+          5
+        ],
+        "status": "pending",
+        "subtasks": []
+      },
+      {
+        "id": 10,
+        "title": "Implement HealthTipSection with Randomized Tips",
+        "description": "Display random, child-friendly health tips with emojis in Kids Mode HomePage.",
+        "details": "Create a tips database (local JSON or API). Randomly select and display a tip with emoji and simple language.",
+        "testStrategy": "Unit test: tip selection randomness; UI test: tips render with emoji and are readable.",
+        "priority": "medium",
+        "dependencies": [
+          5
+        ],
+        "status": "pending",
+        "subtasks": []
+      },
+      {
+        "id": 11,
+        "title": "Implement MealRecords Component for Kids Mode",
+        "description": "Show today's meal records as large, colorful cards with icons and simple nutrition info.",
+        "details": "Display food images/icons, nutrition info (icon + number), and use bright card backgrounds. Support emoji ratings.",
+        "testStrategy": "UI test: meal cards render, info is clear, emoji ratings work.",
+        "priority": "medium",
+        "dependencies": [
+          5
+        ],
+        "status": "pending",
+        "subtasks": []
+      },
+      {
+        "id": 12,
+        "title": "Implement AddMealButton with Modal Input",
+        "description": "Create a large, prominent Add Meal button that opens a modal for camera/manual input.",
+        "details": "Button uses large icon and label. Modal offers camera (CameraModal) or manual (ManualInputModal) input. Use @radix-ui/dialog for modal.",
+        "testStrategy": "UI test: button is visible, modal opens, both input methods function.",
+        "priority": "medium",
+        "dependencies": [
+          5
+        ],
+        "status": "pending",
+        "subtasks": []
+      },
+      {
+        "id": 13,
+        "title": "Implement GrowthPage for Kids Mode",
+        "description": "Develop Kids Mode GrowthPage with BMICard, GrowthCharts, and encouragement messages.",
+        "details": "Use Recharts for graphs, large icons, and simple BMI status. Visualize growth as a tree, display percentile and messages.",
+        "testStrategy": "UI test: charts render, BMI status is clear, messages are encouraging.",
+        "priority": "medium",
+        "dependencies": [
+          5
+        ],
+        "status": "pending",
+        "subtasks": []
+      },
+      {
+        "id": 14,
+        "title": "Implement NutritionProgress Component",
+        "description": "Show nutrition progress as a large, color-coded progress bar with icons and feedback messages.",
+        "details": "Use green/yellow/red color coding, big icons, and messages like 'Well done!' or 'Need more!'.",
+        "testStrategy": "UI test: progress bar updates, color and message match nutrition state.",
+        "priority": "medium",
+        "dependencies": [
+          5
+        ],
+        "status": "pending",
+        "subtasks": []
+      },
+      {
+        "id": 15,
+        "title": "Implement WeeklyGoal Visualization",
+        "description": "Visualize weekly goal achievement with progress, encouragement, and reward hints.",
+        "details": "Show progress bar, percentage, and motivational messages. Indicate possible rewards for completion.",
+        "testStrategy": "UI test: progress and messages update as goals are met.",
+        "priority": "low",
+        "dependencies": [
+          9,
+          14
+        ],
+        "status": "pending",
+        "subtasks": []
+      },
+      {
+        "id": 16,
+        "title": "Update StorePage and ProfilePage for Kids Mode",
+        "description": "Adapt StorePage and ProfilePage with Kids Mode layout, large buttons, and simplified info.",
+        "details": "StorePage: large buttons, bright colors. ProfilePage: avatar, simple info, achievements/badges, mode switch, logout (parental check).",
+        "testStrategy": "UI test: both pages render correctly in Kids Mode, all actions accessible.",
+        "priority": "medium",
+        "dependencies": [
+          5,
+          6,
+          9
+        ],
+        "status": "pending",
+        "subtasks": []
+      },
+      {
+        "id": 17,
+        "title": "Accessibility and Responsiveness Enhancements",
+        "description": "Ensure all Kids Mode components are accessible and responsive.",
+        "details": "Add ARIA labels, keyboard navigation, colorblind-friendly icons. Test layouts at 375px, 768px, and max-w-6xl.",
+        "testStrategy": "Accessibility audit (axe, Lighthouse), manual keyboard testing, responsive UI tests.",
+        "priority": "high",
+        "dependencies": [
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16
+        ],
+        "status": "pending",
+        "subtasks": []
+      },
+      {
+        "id": 18,
+        "title": "Testing: Unit, Integration, and UI",
+        "description": "Write and execute tests for mode switching, achievements, nutrition logic, and UI rendering.",
+        "details": "Use Jest/React Testing Library for unit/integration tests. Cover mode logic, achievement calculations, nutrition progress, and all Kids Mode UI. Include performance and animation smoothness checks.",
+        "testStrategy": "Automated test suite: >90% coverage, manual exploratory testing for edge cases.",
+        "priority": "high",
+        "dependencies": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17
+        ],
+        "status": "pending",
+        "subtasks": []
+      },
+      {
+        "id": 19,
+        "title": "Configure Jest for TypeScript",
+        "description": "Set up Jest with TypeScript support, including coverage threshold and jsdom environment.",
+        "details": "Create `jest.config.js` using the `ts-jest` preset. Set `testEnvironment` to 'jsdom', configure coverageThreshold to 80%, and set up moduleNameMapper for aliases like @components and @features. Ensure TypeScript diagnostics are enabled and source maps are supported. Example:\n\n```js\nmodule.exports = {\n  preset: 'ts-jest',\n  testEnvironment: 'jsdom',\n  coverageThreshold: {\n    global: {\n      statements: 80,\n      branches: 80,\n      functions: 80,\n      lines: 80\n    }\n  },\n  moduleNameMapper: {\n    '^@components/(.*)$': '<rootDir>/src/components/$1',\n    '^@features/(.*)$': '<rootDir>/src/features/$1'\n  }\n};\n```\nInstall `ts-jest@^29.1.0`, `jest-environment-jsdom@^29.7.0`, and ensure `tsconfig.json` includes `types: [\"jest\"]` and strict mode enabled for best practices[2][3][4].",
+        "testStrategy": "Run `jest --coverage` and verify coverage is enforced at 80%. Confirm TypeScript errors are surfaced and module aliases resolve correctly.",
+        "priority": "high",
+        "dependencies": [],
+        "status": "pending",
+        "subtasks": []
+      },
+      {
+        "id": 20,
+        "title": "Implement Test Utilities",
+        "description": "Create reusable test utilities for rendering components and mocking context/providers.",
+        "details": "Create `src/test-utils.tsx` with a custom `render` function that wraps components in UserContext, React Query Provider, and Router Provider. Add helper functions for mocking and generating common test data. Use React Testing Library (`@testing-library/react@^14.0.0`) and `@testing-library/react-hooks@^8.0.1` for hooks testing. Example:\n\n```tsx\nimport { render } from '@testing-library/react';\nimport { UserContextProvider } from '../contexts/UserContext';\nimport { QueryClient, QueryClientProvider } from 'react-query';\nimport { BrowserRouter } from 'react-router-dom';\n\nexport function customRender(ui, options) {\n  return render(\n    <UserContextProvider>\n      <QueryClientProvider client={new QueryClient()}>\n        <BrowserRouter>{ui}</BrowserRouter>\n      </QueryClientProvider>\n    </UserContextProvider>,\n    options\n  );\n}\n```\nInclude mock helpers and data generators for consistent test setup.",
+        "testStrategy": "Write sample tests using the custom render and verify context/providers are correctly injected. Validate with both unit and integration tests.",
+        "priority": "high",
+        "dependencies": [
+          19
+        ],
+        "status": "pending",
+        "subtasks": []
+      },
+      {
+        "id": 21,
+        "title": "Set Up Global Test Setup File",
+        "description": "Configure global test setup for environment mocks and custom matchers.",
+        "details": "Create `src/setupTests.ts` and import `@testing-library/jest-dom` for extended matchers. Mock browser APIs: localStorage, sessionStorage, window.matchMedia, IntersectionObserver, and Kakao Maps API. Use Jest's `setupFilesAfterEnv` in `jest.config.js` to point to this file. Example:\n\n```js\nsetupFilesAfterEnv: ['<rootDir>/src/setupTests.ts']\n```\nFor global mocks, use `jest.spyOn` or manual stubs as needed. Reference Jest mocking best practices for consistency[5].",
+        "testStrategy": "Run tests that rely on these browser APIs and verify mocks are applied globally. Confirm custom matchers are available in all tests.",
+        "priority": "high",
+        "dependencies": [
+          19
+        ],
+        "status": "pending",
+        "subtasks": []
+      },
+      {
+        "id": 22,
+        "title": "Establish Test Directory Structure",
+        "description": "Create standardized `__tests__` directories for features, components, contexts, and hooks.",
+        "details": "For each feature and shared module, create a `__tests__` directory as specified in the PRD. Use flat structure for easy navigation. Example:\n\n- `src/features/auth/__tests__/useGoogleAuth.test.ts`\n- `src/components/ui/__tests__/Button.test.tsx`\n\nAutomate directory creation with a script if needed. Ensure all new code includes corresponding test files.",
+        "testStrategy": "Verify all directories exist and contain at least one sample test. Enforce structure via linting or PR review.",
+        "priority": "medium",
+        "dependencies": [
+          19
+        ],
+        "status": "pending",
+        "subtasks": []
+      },
+      {
+        "id": 23,
+        "title": "Prepare Mock Data Files",
+        "description": "Create mock data files for user, meal, nutrition, and API handlers.",
+        "details": "Add files under `src/__mocks__`: `userData.ts`, `mealData.ts`, `nutritionData.ts`, and `handlers.ts`. Use realistic sample data and export functions for generating edge cases. For API mocking, use MSW (`msw@^2.0.0`) and define REST handlers in `handlers.ts`. Reference MSW documentation for best practices.",
+        "testStrategy": "Write tests that import and use mock data. Validate API mocks with MSW in integration tests.",
+        "priority": "medium",
+        "dependencies": [
+          22
+        ],
+        "status": "pending",
+        "subtasks": []
+      },
+      {
+        "id": 24,
+        "title": "Configure MSW for API Mocking",
+        "description": "Set up Mock Service Worker for API mocking in tests.",
+        "details": "Install `msw@^2.0.0`. Create REST handlers in `src/__mocks__/handlers.ts`. Set up MSW server in `src/setupTests.ts` for global usage. Example:\n\n```ts\nimport { setupServer } from 'msw/node';\nimport { handlers } from './__mocks__/handlers';\nconst server = setupServer(...handlers);\nbeforeAll(() => server.listen());\nafterEach(() => server.resetHandlers());\nafterAll(() => server.close());\n```\nEnsure all API calls in tests are intercepted by MSW.",
+        "testStrategy": "Run integration tests that make API calls and verify responses are mocked. Confirm no real network requests are made.",
+        "priority": "medium",
+        "dependencies": [
+          23,
+          21
+        ],
+        "status": "pending",
+        "subtasks": []
+      },
+      {
+        "id": 25,
+        "title": "Add Required DevDependencies",
+        "description": "Install all necessary testing and CI/CD related packages.",
+        "details": "Add the following to `devDependencies` in `package.json`:\n- `@testing-library/react-hooks@^8.0.1`\n- `jest-environment-jsdom@^29.7.0`\n- `msw@^2.0.0`\n- `@types/testing-library__jest-dom@^6.0.0`\n- `jest-coverage-badges@^1.1.2`\nUse npm or yarn to install. Pin versions for reproducibility.",
+        "testStrategy": "Run `npm install` or `yarn install` and verify all packages are correctly installed and available.",
+        "priority": "medium",
+        "dependencies": [
+          19
+        ],
+        "status": "pending",
+        "subtasks": []
+      },
+      {
+        "id": 26,
+        "title": "Implement GitHub Actions CI/CD Workflows",
+        "description": "Set up CI/CD pipelines for PR testing, build validation, coverage reporting, and Lighthouse CI.",
+        "details": "Create workflow files in `.github/workflows/`:\n- `test.yml`: Runs dependency install, lint, type check, tests, and uploads coverage on PRs.\n- `build.yml`: Runs production build and uploads artifacts on PRs and pushes.\n- `coverage.yml`: Generates coverage report, uploads to Codecov, and comments on PRs.\n- `lighthouse.yml`: Builds and serves app, runs Lighthouse, and reports performance scores.\nUse latest GitHub Actions runners (`ubuntu-latest`). Reference official actions for setup-node, codecov, and Lighthouse CI. Optimize for parallel jobs and caching for speed.",
+        "testStrategy": "Open PRs and pushes to trigger workflows. Verify all steps complete successfully and reports are generated. Check coverage and Lighthouse scores in PR comments.",
+        "priority": "high",
+        "dependencies": [
+          19,
+          25
+        ],
+        "status": "pending",
+        "subtasks": []
+      },
+      {
+        "id": 27,
+        "title": "Establish TDD Workflow Rules",
+        "description": "Document and enforce TDD workflow for all new features.",
+        "details": "Create a CONTRIBUTING.md section outlining RED-GREEN-REFACTOR steps. Integrate PR checks to require test code for all new features. Optionally, use a custom GitHub Action or PR template to block merges without tests. Educate team on TDD best practices and common mistakes (see Kent C. Dodds' guides).",
+        "testStrategy": "Monitor PRs for compliance. Use automated checks to reject PRs without tests. Review test quality and adherence to TDD.",
+        "priority": "medium",
+        "dependencies": [
+          26
+        ],
+        "status": "pending",
+        "subtasks": []
+      },
+      {
+        "id": 28,
+        "title": "Write Unit and Integration Test Guidelines",
+        "description": "Document best practices for writing unit and integration tests, including naming conventions.",
+        "details": "Create a test guidelines document (e.g., TESTING.md) covering:\n- Unit test scope (functions, components, props, events, edge cases)\n- Integration test scope (component interaction, context, API calls)\n- Naming conventions (describe/it blocks in English/Korean)\n- Example test templates\nReference React Testing Library and Jest documentation for up-to-date patterns.",
+        "testStrategy": "Review new tests for guideline adherence. Use linting or PR review to enforce naming and structure.",
+        "priority": "medium",
+        "dependencies": [
+          22
+        ],
+        "status": "pending",
+        "subtasks": []
+      },
+      {
+        "id": 29,
+        "title": "Integrate Accessibility Testing",
+        "description": "Set up axe-core for automated accessibility checks in component tests.",
+        "details": "Install `jest-axe@^7.1.0` and integrate with React Testing Library. Add accessibility assertions to component tests, checking ARIA attributes and keyboard navigation. Example:\n\n```ts\nimport { axe, toHaveNoViolations } from 'jest-axe';\nexpect(await axe(container)).toHaveNoViolations();\n```\nDocument accessibility requirements in TESTING.md.",
+        "testStrategy": "Run accessibility tests on all major components. Confirm no violations and ARIA compliance.",
+        "priority": "medium",
+        "dependencies": [
+          20,
+          25
+        ],
+        "status": "pending",
+        "subtasks": []
+      },
+      {
+        "id": 30,
+        "title": "Implement Performance Testing",
+        "description": "Use React Profiler and bundle analysis tools to measure and optimize rendering performance.",
+        "details": "Integrate React Profiler in key components and measure render times. Use tools like `webpack-bundle-analyzer@^4.8.0` to monitor bundle size. Add performance assertions to tests where feasible. Document findings and optimization strategies.",
+        "testStrategy": "Run profiler and bundle analysis during CI. Track performance metrics and ensure targets (e.g., Lighthouse score >90) are met.",
+        "priority": "medium",
+        "dependencies": [
+          26
+        ],
+        "status": "pending",
+        "subtasks": []
+      },
+      {
+        "id": 31,
+        "title": "Plan for E2E Testing Integration",
+        "description": "Prepare for future E2E test adoption with Playwright or Cypress.",
+        "details": "Evaluate Playwright (`@playwright/test@^1.43.0`) and Cypress (`cypress@^13.0.0`). Draft initial test plans for login, meal addition, and Kids Mode flows. Document setup steps and required infrastructure for future implementation.",
+        "testStrategy": "Create sample E2E test scripts and validate on local/dev environments. Plan CI integration for future rollout.",
+        "priority": "low",
+        "dependencies": [
+          26
+        ],
+        "status": "pending",
+        "subtasks": []
+      }
+    ],
+    "metadata": {
+      "created": "2025-10-31T15:55:24.820Z",
+      "updated": "2025-10-31T16:28:09.015Z",
+      "description": "Tasks for master context"
+    }
+  }
+}

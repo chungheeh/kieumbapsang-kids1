@@ -1,0 +1,11 @@
+# Task ID: 2
+# Title: Implement Mode Switch UI in Settings Page
+# Status: pending
+# Dependencies: 1
+# Priority: high
+# Description: Add a toggle switch in the settings page to allow users to switch between Kids Mode and Default Mode.
+# Details:
+Use @radix-ui/switch for accessibility. On toggle, call setKidsMode and show a confirmation dialog. Update localStorage and trigger UI refresh.
+
+# Test Strategy:
+UI test: toggle switch updates mode, confirmation dialog appears, and mode persists after reload.

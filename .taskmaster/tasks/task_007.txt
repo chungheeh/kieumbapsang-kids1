@@ -1,0 +1,11 @@
+# Task ID: 7
+# Title: Implement Bottom Navigation Bar for Kids Mode
+# Status: pending
+# Dependencies: 5, 1
+# Priority: high
+# Description: Create a 4-tab bottom navigation bar with large icons and touch targets for Kids Mode.
+# Details:
+Tabs: Home, Growth, Store, Profile. Use lucide-react icons, large touch areas (min 48x48px), rounded corners, and spacing (space-y-6).
+
+# Test Strategy:
+UI test: navigation works, icons are large, accessible, and visually distinct in Kids Mode.

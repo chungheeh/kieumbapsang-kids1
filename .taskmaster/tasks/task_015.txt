@@ -1,0 +1,11 @@
+# Task ID: 15
+# Title: Implement WeeklyGoal Visualization
+# Status: pending
+# Dependencies: 9, 14
+# Priority: low
+# Description: Visualize weekly goal achievement with progress, encouragement, and reward hints.
+# Details:
+Show progress bar, percentage, and motivational messages. Indicate possible rewards for completion.
+
+# Test Strategy:
+UI test: progress and messages update as goals are met.

@@ -1,0 +1,375 @@
+b4139f58a6a9b56e4dfb0ad5262bd970
+"use strict";
+
+/* istanbul ignore next */
+function cov_tc37e5vdj() {
+  var path = "/Users/chungheehan/Downloads/yoonseon-main/src/features/meals/data/foodData.ts";
+  var hash = "e0669a8e4fb4b3f4907ce6823c13b76b42601f7e";
+  var global = new Function("return this")();
+  var gcv = "__coverage__";
+  var coverageData = {
+    path: "/Users/chungheehan/Downloads/yoonseon-main/src/features/meals/data/foodData.ts",
+    statementMap: {
+      "0": {
+        start: {
+          line: 2,
+          column: 0
+        },
+        end: {
+          line: 2,
+          column: 62
+        }
+      },
+      "1": {
+        start: {
+          line: 3,
+          column: 0
+        },
+        end: {
+          line: 3,
+          column: 48
+        }
+      },
+      "2": {
+        start: {
+          line: 5,
+          column: 0
+        },
+        end: {
+          line: 66,
+          column: 2
+        }
+      },
+      "3": {
+        start: {
+          line: 67,
+          column: 18
+        },
+        end: {
+          line: 75,
+          column: 1
+        }
+      },
+      "4": {
+        start: {
+          line: 68,
+          column: 26
+        },
+        end: {
+          line: 68,
+          column: 52
+        }
+      },
+      "5": {
+        start: {
+          line: 69,
+          column: 4
+        },
+        end: {
+          line: 70,
+          column: 18
+        }
+      },
+      "6": {
+        start: {
+          line: 70,
+          column: 8
+        },
+        end: {
+          line: 70,
+          column: 18
+        }
+      },
+      "7": {
+        start: {
+          line: 71,
+          column: 4
+        },
+        end: {
+          line: 74,
+          column: 7
+        }
+      },
+      "8": {
+        start: {
+          line: 72,
+          column: 8
+        },
+        end: {
+          line: 73,
+          column: 66
+        }
+      },
+      "9": {
+        start: {
+          line: 76,
+          column: 0
+        },
+        end: {
+          line: 76,
+          column: 34
+        }
+      }
+    },
+    fnMap: {
+      "0": {
+        name: "(anonymous_0)",
+        decl: {
+          start: {
+            line: 67,
+            column: 18
+          },
+          end: {
+            line: 67,
+            column: 19
+          }
+        },
+        loc: {
+          start: {
+            line: 67,
+            column: 35
+          },
+          end: {
+            line: 75,
+            column: 1
+          }
+        },
+        line: 67
+      },
+      "1": {
+        name: "(anonymous_1)",
+        decl: {
+          start: {
+            line: 71,
+            column: 35
+          },
+          end: {
+            line: 71,
+            column: 36
+          }
+        },
+        loc: {
+          start: {
+            line: 71,
+            column: 51
+          },
+          end: {
+            line: 74,
+            column: 5
+          }
+        },
+        line: 71
+      }
+    },
+    branchMap: {
+      "0": {
+        loc: {
+          start: {
+            line: 69,
+            column: 4
+          },
+          end: {
+            line: 70,
+            column: 18
+          }
+        },
+        type: "if",
+        locations: [{
+          start: {
+            line: 69,
+            column: 4
+          },
+          end: {
+            line: 70,
+            column: 18
+          }
+        }, {
+          start: {
+            line: undefined,
+            column: undefined
+          },
+          end: {
+            line: undefined,
+            column: undefined
+          }
+        }],
+        line: 69
+      },
+      "1": {
+        loc: {
+          start: {
+            line: 72,
+            column: 15
+          },
+          end: {
+            line: 73,
+            column: 65
+          }
+        },
+        type: "binary-expr",
+        locations: [{
+          start: {
+            line: 72,
+            column: 15
+          },
+          end: {
+            line: 72,
+            column: 64
+          }
+        }, {
+          start: {
+            line: 73,
+            column: 12
+          },
+          end: {
+            line: 73,
+            column: 65
+          }
+        }],
+        line: 72
+      }
+    },
+    s: {
+      "0": 0,
+      "1": 0,
+      "2": 0,
+      "3": 0,
+      "4": 0,
+      "5": 0,
+      "6": 0,
+      "7": 0,
+      "8": 0,
+      "9": 0
+    },
+    f: {
+      "0": 0,
+      "1": 0
+    },
+    b: {
+      "0": [0, 0],
+      "1": [0, 0]
+    },
+    inputSourceMap: {
+      file: "/Users/chungheehan/Downloads/yoonseon-main/src/features/meals/data/foodData.ts",
+      mappings: ";;;AAWA,oBAAoB;AACP,QAAA,QAAQ,GAAe;IAClC;QACE,EAAE,EAAE,GAAG;QACP,IAAI,EAAE,KAAK;QACX,QAAQ,EAAE,IAAI;QACd,WAAW,EAAE,GAAG;QAChB,QAAQ,EAAE,GAAG;QACb,OAAO,EAAE,GAAG;QACZ,KAAK,EAAE,IAAI;QACX,GAAG,EAAE,GAAG;KACT;IACD;QACE,EAAE,EAAE,GAAG;QACP,IAAI,EAAE,KAAK;QACX,QAAQ,EAAE,IAAI;QACd,WAAW,EAAE,GAAG;QAChB,QAAQ,EAAE,GAAG;QACb,OAAO,EAAE,GAAG;QACZ,KAAK,EAAE,IAAI;QACX,GAAG,EAAE,GAAG;KACT;IACD;QACE,EAAE,EAAE,GAAG;QACP,IAAI,EAAE,KAAK;QACX,QAAQ,EAAE,IAAI;QACd,WAAW,EAAE,GAAG;QAChB,QAAQ,EAAE,GAAG;QACb,OAAO,EAAE,EAAE;QACX,KAAK,EAAE,CAAC;QACR,GAAG,EAAE,EAAE;KACR;IACD;QACE,EAAE,EAAE,GAAG;QACP,IAAI,EAAE,MAAM;QACZ,QAAQ,EAAE,IAAI;QACd,WAAW,EAAE,GAAG;QAChB,QAAQ,EAAE,GAAG;QACb,OAAO,EAAE,EAAE;QACX,KAAK,EAAE,CAAC;QACR,GAAG,EAAE,GAAG;KACT;IACD;QACE,EAAE,EAAE,GAAG;QACP,IAAI,EAAE,IAAI;QACV,QAAQ,EAAE,QAAQ;QAClB,WAAW,EAAE,EAAE;QACf,QAAQ,EAAE,EAAE;QACZ,OAAO,EAAE,GAAG;QACZ,KAAK,EAAE,GAAG;QACV,GAAG,EAAE,GAAG;KACT;IACD;QACE,EAAE,EAAE,GAAG;QACP,IAAI,EAAE,IAAI;QACV,QAAQ,EAAE,QAAQ;QAClB,WAAW,EAAE,GAAG;QAChB,QAAQ,EAAE,GAAG;QACb,OAAO,EAAE,GAAG;QACZ,KAAK,EAAE,GAAG;QACV,GAAG,EAAE,GAAG;KACT;CACF,CAAC;AAEK,IAAM,WAAW,GAAG,UAAC,KAAa;IACvC,IAAM,eAAe,GAAG,KAAK,CAAC,WAAW,EAAE,CAAC,IAAI,EAAE,CAAC;IACnD,IAAI,CAAC,eAAe;QAAE,OAAO,EAAE,CAAC;IAEhC,OAAO,gBAAQ,CAAC,MAAM,CAAC,UAAA,IAAI;QACzB,OAAA,IAAI,CAAC,IAAI,CAAC,WAAW,EAAE,CAAC,QAAQ,CAAC,eAAe,CAAC;YACjD,IAAI,CAAC,QAAQ,CAAC,WAAW,EAAE,CAAC,QAAQ,CAAC,eAAe,CAAC;IADrD,CACqD,CACtD,CAAC;AACJ,CAAC,CAAC;AARW,QAAA,WAAW,eAQtB",
+      names: [],
+      sources: ["/Users/chungheehan/Downloads/yoonseon-main/src/features/meals/data/foodData.ts"],
+      sourcesContent: ["export interface FoodItem {\n  id: string;\n  name: string;\n  category: string;\n  servingSize: number; // 1\uD68C \uC81C\uACF5\uB7C9 (g)\n  calories: number;\n  protein: number;\n  carbs: number;\n  fat: number;\n}\n\n// \uC784\uC2DC \uC74C\uC2DD \uB370\uC774\uD130 (\uC54C\uD30C \uBC84\uC804)\nexport const foodData: FoodItem[] = [\n  {\n    id: '1',\n    name: '\uBC31\uBBF8\uBC25',\n    category: '\uC8FC\uC2DD',\n    servingSize: 210,\n    calories: 310,\n    protein: 5.6,\n    carbs: 68.6,\n    fat: 0.5\n  },\n  {\n    id: '2',\n    name: '\uD604\uBBF8\uBC25',\n    category: '\uC8FC\uC2DD',\n    servingSize: 210,\n    calories: 320,\n    protein: 6.7,\n    carbs: 67.5,\n    fat: 2.2\n  },\n  {\n    id: '3',\n    name: '\uC0BC\uACB9\uC0B4',\n    category: '\uC721\uB958',\n    servingSize: 100,\n    calories: 469,\n    protein: 24,\n    carbs: 0,\n    fat: 41\n  },\n  {\n    id: '4',\n    name: '\uB2ED\uAC00\uC2B4\uC0B4',\n    category: '\uC721\uB958',\n    servingSize: 100,\n    calories: 165,\n    protein: 31,\n    carbs: 0,\n    fat: 3.6\n  },\n  {\n    id: '5',\n    name: '\uACC4\uB780',\n    category: '\uB2EC\uAC40/\uC720\uC81C\uD488',\n    servingSize: 50,\n    calories: 71,\n    protein: 6.3,\n    carbs: 0.4,\n    fat: 4.7\n  },\n  {\n    id: '6',\n    name: '\uC6B0\uC720',\n    category: '\uB2EC\uAC40/\uC720\uC81C\uD488',\n    servingSize: 200,\n    calories: 125,\n    protein: 6.5,\n    carbs: 9.5,\n    fat: 6.5\n  }\n];\n\nexport const searchFoods = (query: string): FoodItem[] => {\n  const normalizedQuery = query.toLowerCase().trim();\n  if (!normalizedQuery) return [];\n  \n  return foodData.filter(food => \n    food.name.toLowerCase().includes(normalizedQuery) ||\n    food.category.toLowerCase().includes(normalizedQuery)\n  );\n};\n"],
+      version: 3
+    },
+    _coverageSchema: "1a1c01bbd47fc00a2c39e90264f33305004495a9",
+    hash: "e0669a8e4fb4b3f4907ce6823c13b76b42601f7e"
+  };
+  var coverage = global[gcv] || (global[gcv] = {});
+  if (!coverage[path] || coverage[path].hash !== hash) {
+    coverage[path] = coverageData;
+  }
+  var actualCoverage = coverage[path];
+  {
+    // @ts-ignore
+    cov_tc37e5vdj = function () {
+      return actualCoverage;
+    };
+  }
+  return actualCoverage;
+}
+cov_tc37e5vdj();
+cov_tc37e5vdj().s[0]++;
+Object.defineProperty(exports, "__esModule", {
+  value: true
+});
+/* istanbul ignore next */
+cov_tc37e5vdj().s[1]++;
+exports.searchFoods = exports.foodData = void 0;
+// 임시 음식 데이터 (알파 버전)
+/* istanbul ignore next */
+cov_tc37e5vdj().s[2]++;
+exports.foodData = [{
+  id: '1',
+  name: '백미밥',
+  category: '주식',
+  servingSize: 210,
+  calories: 310,
+  protein: 5.6,
+  carbs: 68.6,
+  fat: 0.5
+}, {
+  id: '2',
+  name: '현미밥',
+  category: '주식',
+  servingSize: 210,
+  calories: 320,
+  protein: 6.7,
+  carbs: 67.5,
+  fat: 2.2
+}, {
+  id: '3',
+  name: '삼겹살',
+  category: '육류',
+  servingSize: 100,
+  calories: 469,
+  protein: 24,
+  carbs: 0,
+  fat: 41
+}, {
+  id: '4',
+  name: '닭가슴살',
+  category: '육류',
+  servingSize: 100,
+  calories: 165,
+  protein: 31,
+  carbs: 0,
+  fat: 3.6
+}, {
+  id: '5',
+  name: '계란',
+  category: '달걀/유제품',
+  servingSize: 50,
+  calories: 71,
+  protein: 6.3,
+  carbs: 0.4,
+  fat: 4.7
+}, {
+  id: '6',
+  name: '우유',
+  category: '달걀/유제품',
+  servingSize: 200,
+  calories: 125,
+  protein: 6.5,
+  carbs: 9.5,
+  fat: 6.5
+}];
+/* istanbul ignore next */
+cov_tc37e5vdj().s[3]++;
+var searchFoods = function (query) {
+  /* istanbul ignore next */
+  cov_tc37e5vdj().f[0]++;
+  var normalizedQuery =
+  /* istanbul ignore next */
+  (cov_tc37e5vdj().s[4]++, query.toLowerCase().trim());
+  /* istanbul ignore next */
+  cov_tc37e5vdj().s[5]++;
+  if (!normalizedQuery) {
+    /* istanbul ignore next */
+    cov_tc37e5vdj().b[0][0]++;
+    cov_tc37e5vdj().s[6]++;
+    return [];
+  } else
+  /* istanbul ignore next */
+  {
+    cov_tc37e5vdj().b[0][1]++;
+  }
+  cov_tc37e5vdj().s[7]++;
+  return exports.foodData.filter(function (food) {
+    /* istanbul ignore next */
+    cov_tc37e5vdj().f[1]++;
+    cov_tc37e5vdj().s[8]++;
+    return /* istanbul ignore next */(cov_tc37e5vdj().b[1][0]++, food.name.toLowerCase().includes(normalizedQuery)) ||
+    /* istanbul ignore next */
+    (cov_tc37e5vdj().b[1][1]++, food.category.toLowerCase().includes(normalizedQuery));
+  });
+};
+/* istanbul ignore next */
+cov_tc37e5vdj().s[9]++;
+exports.searchFoods = searchFoods;
+//# sourceMappingURL=data:application/json;charset=utf-8;base64,eyJ2ZXJzaW9uIjozLCJuYW1lcyI6WyJjb3ZfdGMzN2U1dmRqIiwiYWN0dWFsQ292ZXJhZ2UiLCJzIiwiZXhwb3J0cyIsImZvb2REYXRhIiwiaWQiLCJuYW1lIiwiY2F0ZWdvcnkiLCJzZXJ2aW5nU2l6ZSIsImNhbG9yaWVzIiwicHJvdGVpbiIsImNhcmJzIiwiZmF0Iiwic2VhcmNoRm9vZHMiLCJxdWVyeSIsImYiLCJub3JtYWxpemVkUXVlcnkiLCJ0b0xvd2VyQ2FzZSIsInRyaW0iLCJiIiwiZmlsdGVyIiwiZm9vZCIsImluY2x1ZGVzIl0sInNvdXJjZXMiOlsiL1VzZXJzL2NodW5naGVlaGFuL0Rvd25sb2Fkcy95b29uc2Vvbi1tYWluL3NyYy9mZWF0dXJlcy9tZWFscy9kYXRhL2Zvb2REYXRhLnRzIl0sInNvdXJjZXNDb250ZW50IjpbImV4cG9ydCBpbnRlcmZhY2UgRm9vZEl0ZW0ge1xuICBpZDogc3RyaW5nO1xuICBuYW1lOiBzdHJpbmc7XG4gIGNhdGVnb3J5OiBzdHJpbmc7XG4gIHNlcnZpbmdTaXplOiBudW1iZXI7IC8vIDHtmowg7KCc6rO165+JIChnKVxuICBjYWxvcmllczogbnVtYmVyO1xuICBwcm90ZWluOiBudW1iZXI7XG4gIGNhcmJzOiBudW1iZXI7XG4gIGZhdDogbnVtYmVyO1xufVxuXG4vLyDsnoTsi5wg7J2M7IudIOuNsOydtO2EsCAo7JWM7YyMIOuyhOyghClcbmV4cG9ydCBjb25zdCBmb29kRGF0YTogRm9vZEl0ZW1bXSA9IFtcbiAge1xuICAgIGlkOiAnMScsXG4gICAgbmFtZTogJ+uwseuvuOuwpScsXG4gICAgY2F0ZWdvcnk6ICfso7zsi50nLFxuICAgIHNlcnZpbmdTaXplOiAyMTAsXG4gICAgY2Fsb3JpZXM6IDMxMCxcbiAgICBwcm90ZWluOiA1LjYsXG4gICAgY2FyYnM6IDY4LjYsXG4gICAgZmF0OiAwLjVcbiAgfSxcbiAge1xuICAgIGlkOiAnMicsXG4gICAgbmFtZTogJ+2YhOuvuOuwpScsXG4gICAgY2F0ZWdvcnk6ICfso7zsi50nLFxuICAgIHNlcnZpbmdTaXplOiAyMTAsXG4gICAgY2Fsb3JpZXM6IDMyMCxcbiAgICBwcm90ZWluOiA2LjcsXG4gICAgY2FyYnM6IDY3LjUsXG4gICAgZmF0OiAyLjJcbiAgfSxcbiAge1xuICAgIGlkOiAnMycsXG4gICAgbmFtZTogJ+yCvOqyueyCtCcsXG4gICAgY2F0ZWdvcnk6ICfsnKHrpZgnLFxuICAgIHNlcnZpbmdTaXplOiAxMDAsXG4gICAgY2Fsb3JpZXM6IDQ2OSxcbiAgICBwcm90ZWluOiAyNCxcbiAgICBjYXJiczogMCxcbiAgICBmYXQ6IDQxXG4gIH0sXG4gIHtcbiAgICBpZDogJzQnLFxuICAgIG5hbWU6ICfri63qsIDsirTsgrQnLFxuICAgIGNhdGVnb3J5OiAn7Jyh66WYJyxcbiAgICBzZXJ2aW5nU2l6ZTogMTAwLFxuICAgIGNhbG9yaWVzOiAxNjUsXG4gICAgcHJvdGVpbjogMzEsXG4gICAgY2FyYnM6IDAsXG4gICAgZmF0OiAzLjZcbiAgfSxcbiAge1xuICAgIGlkOiAnNScsXG4gICAgbmFtZTogJ+qzhOuegCcsXG4gICAgY2F0ZWdvcnk6ICfri6zqsYAv7Jyg7KCc7ZKIJyxcbiAgICBzZXJ2aW5nU2l6ZTogNTAsXG4gICAgY2Fsb3JpZXM6IDcxLFxuICAgIHByb3RlaW46IDYuMyxcbiAgICBjYXJiczogMC40LFxuICAgIGZhdDogNC43XG4gIH0sXG4gIHtcbiAgICBpZDogJzYnLFxuICAgIG5hbWU6ICfsmrDsnKAnLFxuICAgIGNhdGVnb3J5OiAn64us6rGAL+ycoOygnO2SiCcsXG4gICAgc2VydmluZ1NpemU6IDIwMCxcbiAgICBjYWxvcmllczogMTI1LFxuICAgIHByb3RlaW46IDYuNSxcbiAgICBjYXJiczogOS41LFxuICAgIGZhdDogNi41XG4gIH1cbl07XG5cbmV4cG9ydCBjb25zdCBzZWFyY2hGb29kcyA9IChxdWVyeTogc3RyaW5nKTogRm9vZEl0ZW1bXSA9PiB7XG4gIGNvbnN0IG5vcm1hbGl6ZWRRdWVyeSA9IHF1ZXJ5LnRvTG93ZXJDYXNlKCkudHJpbSgpO1xuICBpZiAoIW5vcm1hbGl6ZWRRdWVyeSkgcmV0dXJuIFtdO1xuICBcbiAgcmV0dXJuIGZvb2REYXRhLmZpbHRlcihmb29kID0+IFxuICAgIGZvb2QubmFtZS50b0xvd2VyQ2FzZSgpLmluY2x1ZGVzKG5vcm1hbGl6ZWRRdWVyeSkgfHxcbiAgICBmb29kLmNhdGVnb3J5LnRvTG93ZXJDYXNlKCkuaW5jbHVkZXMobm9ybWFsaXplZFF1ZXJ5KVxuICApO1xufTtcbiJdLCJtYXBwaW5ncyI6Ijs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7O0lBdUJFO0lBQUFBLGFBQUEsWUFBQUEsQ0FBQTtNQUFBLE9BQUFDLGNBQUE7SUFBQTtFQUFBO0VBQUEsT0FBQUEsY0FBQTtBQUFBO0FBQUFELGFBQUE7QUFBQUEsYUFBQSxHQUFBRSxDQUFBOzs7Ozs7O0FBWkY7QUFBQTtBQUFBRixhQUFBLEdBQUFFLENBQUE7QUFDYUMsT0FBQSxDQUFBQyxRQUFRLEdBQWUsQ0FDbEM7RUFDRUMsRUFBRSxFQUFFLEdBQUc7RUFDUEMsSUFBSSxFQUFFLEtBQUs7RUFDWEMsUUFBUSxFQUFFLElBQUk7RUFDZEMsV0FBVyxFQUFFLEdBQUc7RUFDaEJDLFFBQVEsRUFBRSxHQUFHO0VBQ2JDLE9BQU8sRUFBRSxHQUFHO0VBQ1pDLEtBQUssRUFBRSxJQUFJO0VBQ1hDLEdBQUcsRUFBRTtDQUNOLEVBQ0Q7RUFDRVAsRUFBRSxFQUFFLEdBQUc7RUFDUEMsSUFBSSxFQUFFLEtBQUs7RUFDWEMsUUFBUSxFQUFFLElBQUk7RUFDZEMsV0FBVyxFQUFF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

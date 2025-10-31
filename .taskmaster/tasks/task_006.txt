@@ -1,0 +1,11 @@
+# Task ID: 6
+# Title: Implement ChildHeader Component
+# Status: pending
+# Dependencies: 5, 3
+# Priority: high
+# Description: Create a Kids Mode header with avatar, greeting, mode switch, and gradient background.
+# Details:
+Use Dicebear API for avatar, display friendly greeting with emoji, include mode switch button, apply gradient background. Use larger, bold typography.
+
+# Test Strategy:
+Component test: renders avatar, greeting, switch; responsive and accessible.
