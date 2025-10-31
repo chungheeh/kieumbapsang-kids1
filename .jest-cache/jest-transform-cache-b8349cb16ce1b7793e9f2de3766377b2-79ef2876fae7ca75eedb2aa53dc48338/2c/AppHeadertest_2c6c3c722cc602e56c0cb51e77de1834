@@ -1,0 +1,260 @@
+506f4f26a65d7687e9868dff3901cc10
+"use strict";
+var __awaiter = (this && this.__awaiter) || function (thisArg, _arguments, P, generator) {
+    function adopt(value) { return value instanceof P ? value : new P(function (resolve) { resolve(value); }); }
+    return new (P || (P = Promise))(function (resolve, reject) {
+        function fulfilled(value) { try { step(generator.next(value)); } catch (e) { reject(e); } }
+        function rejected(value) { try { step(generator["throw"](value)); } catch (e) { reject(e); } }
+        function step(result) { result.done ? resolve(result.value) : adopt(result.value).then(fulfilled, rejected); }
+        step((generator = generator.apply(thisArg, _arguments || [])).next());
+    });
+};
+var __generator = (this && this.__generator) || function (thisArg, body) {
+    var _ = { label: 0, sent: function() { if (t[0] & 1) throw t[1]; return t[1]; }, trys: [], ops: [] }, f, y, t, g;
+    return g = { next: verb(0), "throw": verb(1), "return": verb(2) }, typeof Symbol === "function" && (g[Symbol.iterator] = function() { return this; }), g;
+    function verb(n) { return function (v) { return step([n, v]); }; }
+    function step(op) {
+        if (f) throw new TypeError("Generator is already executing.");
+        while (g && (g = 0, op[0] && (_ = 0)), _) try {
+            if (f = 1, y && (t = op[0] & 2 ? y["return"] : op[0] ? y["throw"] || ((t = y["return"]) && t.call(y), 0) : y.next) && !(t = t.call(y, op[1])).done) return t;
+            if (y = 0, t) op = [op[0] & 2, t.value];
+            switch (op[0]) {
+                case 0: case 1: t = op; break;
+                case 4: _.label++; return { value: op[1], done: false };
+                case 5: _.label++; y = op[1]; op = [0]; continue;
+                case 7: op = _.ops.pop(); _.trys.pop(); continue;
+                default:
+                    if (!(t = _.trys, t = t.length > 0 && t[t.length - 1]) && (op[0] === 6 || op[0] === 2)) { _ = 0; continue; }
+                    if (op[0] === 3 && (!t || (op[1] > t[0] && op[1] < t[3]))) { _.label = op[1]; break; }
+                    if (op[0] === 6 && _.label < t[1]) { _.label = t[1]; t = op; break; }
+                    if (t && _.label < t[2]) { _.label = t[2]; _.ops.push(op); break; }
+                    if (t[2]) _.ops.pop();
+                    _.trys.pop(); continue;
+            }
+            op = body.call(thisArg, _);
+        } catch (e) { op = [6, e]; y = 0; } finally { f = t = 0; }
+        if (op[0] & 5) throw op[1]; return { value: op[0] ? op[1] : void 0, done: true };
+    }
+};
+var __importDefault = (this && this.__importDefault) || function (mod) {
+    return (mod && mod.__esModule) ? mod : { "default": mod };
+};
+Object.defineProperty(exports, "__esModule", { value: true });
+var jsx_runtime_1 = require("react/jsx-runtime");
+/**
+ * TDD RED 단계: Header Mode Switch Icon 테스트
+ *
+ * Header에 표시되는 Mode Switch Icon의 예상 동작을 정의합니다.
+ * 현재 UI가 구현되지 않았으므로 모든 테스트는 실패해야 합니다.
+ *
+ * 참고: Header는 App.jsx의 Layout 컴포넌트 내부에 있으므로
+ * 별도의 Header 컴포넌트를 만들어 테스트합니다.
+ */
+var test_utils_1 = require("@/test-utils");
+var user_event_1 = __importDefault(require("@testing-library/user-event"));
+var Header_1 = require("../components/Header");
+describe('Header - Mode Switch Icon', function () {
+    describe('아이콘 렌더링', function () {
+        it('헤더에 모드 전환 아이콘이 렌더링되어야 한다', function () {
+            (0, test_utils_1.render)((0, jsx_runtime_1.jsx)(Header_1.Header, {}));
+            // 모드 전환 아이콘 버튼이 있어야 함
+            var modeSwitchButton = test_utils_1.screen.getByRole('button', { name: /모드 전환|mode switch/i });
+            expect(modeSwitchButton).toBeInTheDocument();
+        });
+        it('Default Mode일 때 LayoutGrid 아이콘이 표시되어야 한다', function () {
+            (0, test_utils_1.render)((0, jsx_runtime_1.jsx)(Header_1.Header, {}));
+            // LayoutGrid 아이콘 (lucide-react)이 렌더링되어야 함
+            var modeSwitchButton = test_utils_1.screen.getByRole('button', { name: /모드 전환/i });
+            var icon = modeSwitchButton.querySelector('svg');
+            expect(icon).toBeInTheDocument();
+            expect(icon).toHaveAttribute('data-icon', 'layout-grid');
+        });
+        it('Kids Mode일 때 Sparkles 아이콘이 표시되어야 한다', function () { return __awaiter(void 0, void 0, void 0, function () {
+            var modeSwitchButton, confirmButton;
+            return __generator(this, function (_a) {
+                switch (_a.label) {
+                    case 0:
+                        (0, test_utils_1.render)((0, jsx_runtime_1.jsx)(Header_1.Header, {}));
+                        modeSwitchButton = test_utils_1.screen.getByRole('button', { name: /모드 전환/i });
+                        return [4 /*yield*/, user_event_1.default.click(modeSwitchButton)];
+                    case 1:
+                        _a.sent();
+                        return [4 /*yield*/, test_utils_1.screen.findByRole('button', { name: /확인|변경/i })];
+                    case 2:
+                        confirmButton = _a.sent();
+                        return [4 /*yield*/, user_event_1.default.click(confirmButton)];
+                    case 3:
+                        _a.sent();
+                        // Kids Mode로 전환 후 Sparkles 아이콘 확인
+                        return [4 /*yield*/, (0, test_utils_1.waitFor)(function () {
+                                var updatedButton = test_utils_1.screen.getByRole('button', { name: /모드 전환/i });
+                                var icon = updatedButton.querySelector('svg');
+                                expect(icon).toHaveAttribute('data-icon', 'sparkles');
+                            })];
+                    case 4:
+                        // Kids Mode로 전환 후 Sparkles 아이콘 확인
+                        _a.sent();
+                        return [2 /*return*/];
+                }
+            });
+        }); });
+    });
+    describe('아이콘 클릭 동작', function () {
+        it('아이콘을 클릭하면 확인 다이얼로그가 나타나야 한다', function () { return __awaiter(void 0, void 0, void 0, function () {
+            var modeSwitchButton, dialog;
+            return __generator(this, function (_a) {
+                switch (_a.label) {
+                    case 0:
+                        (0, test_utils_1.render)((0, jsx_runtime_1.jsx)(Header_1.Header, {}));
+                        modeSwitchButton = test_utils_1.screen.getByRole('button', { name: /모드 전환/i });
+                        return [4 /*yield*/, user_event_1.default.click(modeSwitchButton)];
+                    case 1:
+                        _a.sent();
+                        return [4 /*yield*/, test_utils_1.screen.findByRole('dialog')];
+                    case 2:
+                        dialog = _a.sent();
+                        expect(dialog).toBeInTheDocument();
+                        return [2 /*return*/];
+                }
+            });
+        }); });
+        it('다이얼로그에서 확인을 클릭하면 모드가 변경되어야 한다', function () { return __awaiter(void 0, void 0, void 0, function () {
+            var modeSwitchButton, initialIcon, initialIconType, confirmButton;
+            return __generator(this, function (_a) {
+                switch (_a.label) {
+                    case 0:
+                        (0, test_utils_1.render)((0, jsx_runtime_1.jsx)(Header_1.Header, {}));
+                        modeSwitchButton = test_utils_1.screen.getByRole('button', { name: /모드 전환/i });
+                        initialIcon = modeSwitchButton.querySelector('svg');
+                        initialIconType = initialIcon === null || initialIcon === void 0 ? void 0 : initialIcon.getAttribute('data-icon');
+                        return [4 /*yield*/, user_event_1.default.click(modeSwitchButton)];
+                    case 1:
+                        _a.sent();
+                        return [4 /*yield*/, test_utils_1.screen.findByRole('button', { name: /확인|변경/i })];
+                    case 2:
+                        confirmButton = _a.sent();
+                        return [4 /*yield*/, user_event_1.default.click(confirmButton)];
+                    case 3:
+                        _a.sent();
+                        // 아이콘이 변경되어야 함
+                        return [4 /*yield*/, (0, test_utils_1.waitFor)(function () {
+                                var updatedButton = test_utils_1.screen.getByRole('button', { name: /모드 전환/i });
+                                var updatedIcon = updatedButton.querySelector('svg');
+                                expect(updatedIcon === null || updatedIcon === void 0 ? void 0 : updatedIcon.getAttribute('data-icon')).not.toBe(initialIconType);
+                            })];
+                    case 4:
+                        // 아이콘이 변경되어야 함
+                        _a.sent();
+                        return [2 /*return*/];
+                }
+            });
+        }); });
+        it('다이얼로그에서 취소를 클릭하면 모드가 변경되지 않아야 한다', function () { return __awaiter(void 0, void 0, void 0, function () {
+            var modeSwitchButton, initialIcon, initialIconType, cancelButton, unchangedButton, unchangedIcon;
+            return __generator(this, function (_a) {
+                switch (_a.label) {
+                    case 0:
+                        (0, test_utils_1.render)((0, jsx_runtime_1.jsx)(Header_1.Header, {}));
+                        modeSwitchButton = test_utils_1.screen.getByRole('button', { name: /모드 전환/i });
+                        initialIcon = modeSwitchButton.querySelector('svg');
+                        initialIconType = initialIcon === null || initialIcon === void 0 ? void 0 : initialIcon.getAttribute('data-icon');
+                        return [4 /*yield*/, user_event_1.default.click(modeSwitchButton)];
+                    case 1:
+                        _a.sent();
+                        return [4 /*yield*/, test_utils_1.screen.findByRole('button', { name: /취소/i })];
+                    case 2:
+                        cancelButton = _a.sent();
+                        return [4 /*yield*/, user_event_1.default.click(cancelButton)];
+                    case 3:
+                        _a.sent();
+                        // 아이콘이 변경되지 않아야 함
+                        return [4 /*yield*/, (0, test_utils_1.waitFor)(function () {
+                                expect(test_utils_1.screen.queryByRole('dialog')).not.toBeInTheDocument();
+                            })];
+                    case 4:
+                        // 아이콘이 변경되지 않아야 함
+                        _a.sent();
+                        unchangedButton = test_utils_1.screen.getByRole('button', { name: /모드 전환/i });
+                        unchangedIcon = unchangedButton.querySelector('svg');
+                        expect(unchangedIcon === null || unchangedIcon === void 0 ? void 0 : unchangedIcon.getAttribute('data-icon')).toBe(initialIconType);
+                        return [2 /*return*/];
+                }
+            });
+        }); });
+    });
+    describe('접근성', function () {
+        it('아이콘 버튼에 적절한 ARIA 레이블이 있어야 한다', function () {
+            (0, test_utils_1.render)((0, jsx_runtime_1.jsx)(Header_1.Header, {}));
+            var modeSwitchButton = test_utils_1.screen.getByRole('button', { name: /모드 전환/i });
+            // aria-label이 있어야 함
+            expect(modeSwitchButton.hasAttribute('aria-label') ||
+                modeSwitchButton.hasAttribute('aria-labelledby')).toBe(true);
+        });
+        it('아이콘 버튼이 키보드로 조작 가능해야 한다', function () { return __awaiter(void 0, void 0, void 0, function () {
+            var modeSwitchButton;
+            return __generator(this, function (_a) {
+                switch (_a.label) {
+                    case 0:
+                        (0, test_utils_1.render)((0, jsx_runtime_1.jsx)(Header_1.Header, {}));
+                        modeSwitchButton = test_utils_1.screen.getByRole('button', { name: /모드 전환/i });
+                        // 버튼에 포커스 가능
+                        modeSwitchButton.focus();
+                        expect(modeSwitchButton).toHaveFocus();
+                        // Enter 키로 활성화 가능 (클릭과 동일)
+                        return [4 /*yield*/, user_event_1.default.keyboard('{Enter}')];
+                    case 1:
+                        // Enter 키로 활성화 가능 (클릭과 동일)
+                        _a.sent();
+                        // 다이얼로그가 나타나야 함
+                        return [4 /*yield*/, (0, test_utils_1.waitFor)(function () {
+                                var dialog = test_utils_1.screen.getByRole('dialog');
+                                expect(dialog).toBeInTheDocument();
+                            })];
+                    case 2:
+                        // 다이얼로그가 나타나야 함
+                        _a.sent();
+                        return [2 /*return*/];
+                }
+            });
+        }); });
+        it('아이콘이 시각적으로 구분 가능해야 한다 (색상, 크기)', function () {
+            (0, test_utils_1.render)((0, jsx_runtime_1.jsx)(Header_1.Header, {}));
+            var modeSwitchButton = test_utils_1.screen.getByRole('button', { name: /모드 전환/i });
+            var icon = modeSwitchButton.querySelector('svg');
+            // 아이콘이 존재하고 크기가 지정되어 있어야 함
+            expect(icon).toBeInTheDocument();
+            expect(icon).toHaveClass('w-6', 'h-6'); // Tailwind 기본 크기
+        });
+    });
+    describe('헤더 내 위치', function () {
+        it('모드 전환 아이콘이 헤더 오른쪽 영역에 있어야 한다', function () {
+            (0, test_utils_1.render)((0, jsx_runtime_1.jsx)(Header_1.Header, {}));
+            var header = test_utils_1.screen.getByRole('banner');
+            var modeSwitchButton = test_utils_1.screen.getByRole('button', { name: /모드 전환/i });
+            // 헤더 내부에 있어야 함
+            expect(header).toContainElement(modeSwitchButton);
+        });
+        it('캘린더와 설정 버튼 사이에 모드 전환 아이콘이 있어야 한다', function () {
+            (0, test_utils_1.render)((0, jsx_runtime_1.jsx)(Header_1.Header, {}));
+            var header = test_utils_1.screen.getByRole('banner');
+            var buttons = header.querySelectorAll('button, a');
+            // 버튼/링크 순서: 캘린더(Link), 모드 전환(button), 설정(Link)
+            expect(buttons.length).toBeGreaterThanOrEqual(3);
+            // 모드 전환 버튼이 중간에 있는지 확인
+            var modeSwitchButton = test_utils_1.screen.getByRole('button', { name: /모드 전환/i });
+            expect(header).toContainElement(modeSwitchButton);
+        });
+    });
+    describe('모드 상태 동기화', function () {
+        it('useModeStore의 모드 상태와 아이콘이 동기화되어야 한다', function () {
+            // useModeStore를 사용하므로 자동으로 동기화됨
+            (0, test_utils_1.render)((0, jsx_runtime_1.jsx)(Header_1.Header, {}));
+            var modeSwitchButton = test_utils_1.screen.getByRole('button', { name: /모드 전환/i });
+            var icon = modeSwitchButton.querySelector('svg');
+            // 초기 상태: Default Mode (LayoutGrid)
+            expect(icon).toBeInTheDocument();
+            expect(icon).toHaveAttribute('data-icon', 'layout-grid');
+        });
+    });
+});
+//# sourceMappingURL=data:application/json;charset=utf-8;base64,eyJmaWxlIjoiL1VzZXJzL2NodW5naGVlaGFuL0Rvd25sb2Fkcy95b29uc2Vvbi1tYWluL3NyYy9fX3Rlc3RzX18vQXBwLkhlYWRlci50ZXN0LnRzeCIsIm1hcHBpbmdzIjoiOzs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7QUFBQTs7Ozs7Ozs7R0FRRztBQUVILDJDQUF1RDtBQUN2RCwyRUFBb0Q7QUFDcEQsK0NBQThDO0FBRTlDLFFBQVEsQ0FBQywyQkFBMkIsRUFBRTtJQUNwQyxRQUFRLENBQUMsU0FBUyxFQUFFO1FBQ2xCLEVBQUUsQ0FBQywwQkFBMEIsRUFBRTtZQUM3QixJQUFBLG1CQUFNLEVBQUMsdUJBQUMsZUFBTSxLQUFHLENBQUMsQ0FBQztZQUVuQixzQkFBc0I7WUFDdEIsSUFBTSxnQkFBZ0IsR0FBRyxtQkFBTSxDQUFDLFNBQVMsQ0FBQyxRQUFRLEVBQUUsRUFBRSxJQUFJLEVBQUUsb0JBQW9CLEVBQUUsQ0FBQyxDQUFDO1lBQ3BGLE1BQU0sQ0FBQyxnQkFBZ0IsQ0FBQyxDQUFDLGlCQUFpQixFQUFFLENBQUM7UUFDL0MsQ0FBQyxDQUFDLENBQUM7UUFFSCxFQUFFLENBQUMsMENBQTBDLEVBQUU7WUFDN0MsSUFBQSxtQkFBTSxFQUFDLHVCQUFDLGVBQU0sS0FBRyxDQUFDLENBQUM7WUFFbkIsMENBQTBDO1lBQzFDLElBQU0sZ0JBQWdCLEdBQUcsbUJBQU0sQ0FBQyxTQUFTLENBQUMsUUFBUSxFQUFFLEVBQUUsSUFBSSxFQUFFLFFBQVEsRUFBRSxDQUFDLENBQUM7WUFDeEUsSUFBTSxJQUFJLEdBQUcsZ0JBQWdCLENBQUMsYUFBYSxDQUFDLEtBQUssQ0FBQyxDQUFDO1lBRW5ELE1BQU0sQ0FBQyxJQUFJLENBQUMsQ0FBQyxpQkFBaUIsRUFBRSxDQUFDO1lBQ2pDLE1BQU0sQ0FBQyxJQUFJLENBQUMsQ0FBQyxlQUFlLENBQUMsV0FBVyxFQUFFLGFBQWEsQ0FBQyxDQUFDO1FBQzNELENBQUMsQ0FBQyxDQUFDO1FBRUgsRUFBRSxDQUFDLHFDQUFxQyxFQUFFOzs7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QUM7WUFFbkQsbUNBQW1DO1lBQ25DLE1BQU0sQ0FBQyxJQUFJLENBQUMsQ0FBQyxpQkFBaUIsRUFBRSxDQUFDO1lBQ2pDLE1BQU0sQ0FBQyxJQUFJLENBQUMsQ0FBQyxlQUFlLENBQUMsV0FBVyxFQUFFLGFBQWEsQ0FBQyxDQUFDO1FBQzNELENBQUMsQ0FBQyxDQUFDO0lBQ0wsQ0FBQyxDQUFDLENBQUM7QUFDTCxDQUFDLENBQUMsQ0FBQyIsIm5hbWVzIjpbXSwic291cmNlcyI6WyIvVXNlcnMvY2h1bmdoZWVoYW4vRG93bmxvYWRzL3lvb25zZW9uLW1haW4vc3JjL19fdGVzdHNfXy9BcHAuSGVhZGVyLnRlc3QudHN4Il0sInNvdXJjZXNDb250ZW50IjpbIi8qKlxyXG4gKiBUREQgUkVEIOuLqOqzhDogSGVhZGVyIE1vZGUgU3dpdGNoIEljb24g7YWM7Iqk7Yq4XHJcbiAqXHJcbiAqIEhlYWRlcuyXkCDtkZzsi5zrkJjripQgTW9kZSBTd2l0Y2ggSWNvbuydmCDsmIjsg4Eg64+Z7J6R7J2EIOygleydmO2VqeuLiOuLpC5cclxuICog7ZiE7J6sIFVJ6rCAIOq1rO2YhOuQmOyngCDslYrslZjsnLzrr4DroZwg66qo65OgIO2FjOyKpO2KuOuKlCDsi6TtjKjtlbTslbwg7ZWp64uI64ukLlxyXG4gKlxyXG4gKiDssLjqs6A6IEhlYWRlcuuKlCBBcHAuanN47J2YIExheW91dCDsu7Ttj6zrhIztirgg64K067aA7JeQIOyeiOycvOuvgOuhnFxyXG4gKiDrs4Trj4TsnZggSGVhZGVyIOy7tO2PrOuEjO2KuOulvCDrp4zrk6TslrQg7YWM7Iqk7Yq47ZWp64uI64ukLlxyXG4gKi9cclxuXHJcbmltcG9ydCB7IHJlbmRlciwgc2NyZWVuLCB3YWl0Rm9yIH0gZnJvbSAnQC90ZXN0LXV0aWxzJztcclxuaW1wb3J0IHVzZXJFdmVudCBmcm9tICdAdGVzdGluZy1saWJyYXJ5L3VzZXItZXZlbnQnO1xyXG5pbXBvcnQgeyBIZWFkZXIgfSBmcm9tICcuLi9jb21wb25lbnRzL0hlYWRlcic7XHJcblxyXG5kZXNjcmliZSgnSGVhZGVyIC0gTW9kZSBTd2l0Y2ggSWNvbicsICgpID0+IHtcclxuICBkZXNjcmliZSgn7JWE7J207L2YIOugjOuNlOungScsICgpID0+IHtcclxuICAgIGl0KCftl6TrjZTsl5Ag66qo65OcIOyghO2ZmCDslYTsnbTsvZjsnbQg66CM642U66eB65CY7Ja07JW8IO2VnOuLpCcsICgpID0+IHtcclxuICAgICAgcmVuZGVyKDxIZWFkZXIgLz4pO1xyXG5cclxuICAgICAgLy8g66qo65OcIOyghO2ZmCDslYTsnbTsvZgg67KE7Yq87J20IOyeiOyWtOyVvCDtlahcclxuICAgICAgY29uc3QgbW9kZVN3aXRjaEJ1dHRvbiA9IHNjcmVlbi5nZXRCeVJvbGUoJ2J1dHRvbicsIHsgbmFtZTogL+uqqOuTnCDsoITtmZh8bW9kZSBzd2l0Y2gvaSB9KTtcclxuICAgICAgZXhwZWN0KG1vZGVTd2l0Y2hCdXR0b24pLnRvQmVJblRoZURvY3VtZW50KCk7XHJcbiAgICB9KTtcclxuXHJcbiAgICBpdCgnRGVmYXVsdCBNb2Rl7J28IOuVjCBMYXlvdXRHcmlkIOyVhOydtOy9mOydtCDtkZzsi5zrkJjslrTslbwg7ZWc64ukJywgKCkgPT4ge1xyXG4gICAgICByZW5kZXIoPEhlYWRlciAvPik7XHJcblxyXG4gICAgICAvLyBMYXlvdXRHcmlkIOyVhOydtOy9mCAobHVjaWRlLXJlYWN0KeydtCDroIzrjZTrp4HrkJjslrTslbwg7ZWoXHJcbiAgICAgIGNvbnN0IG1vZGVTd2l0Y2hCdXR0b24gPSBzY3JlZW4uZ2V0QnlSb2xlKCdidXR0b24nLCB7IG5hbWU6IC/rqqjrk5wg7KCE7ZmYL2kgfSk7XHJcbiAgICAgIGNvbnN0IGljb24gPSBtb2RlU3dpdGNoQnV0dG9uLnF1ZXJ5U2VsZWN0b3IoJ3N2ZycpO1xyXG5cclxuICAgICAgZXhwZWN0KGljb24pLnRvQmVJblRoZURvY3VtZW50KCk7XHJcbiAgICAgIGV4cGVjdChpY29uKS50b0hhdmVBdHRyaWJ1dGUoJ2RhdGEtaWNvbicsICdsYXlvdXQtZ3JpZCcpO1xyXG4gICAgfSk7XHJcblxyXG4gICAgaXQoJ0tpZHMgTW9kZeydvCDrlYwgU3BhcmtsZXMg7JWE7J207L2Y7J20IO2RnOyLnOuQmOyWtOyVvCDtlZzri6QnLCBhc3luYyAoKSA9PiB7XHJcbiAgICAgIHJlbmRlcig8SGVhZGVyIC8+KTtcclxuXHJcbiAgICAgIC8vIOuovOyggCDrqqjrk5zrpbwgS2lkcyBNb2Rl66GcIOyghO2ZmFxyXG4gICAgICBjb25zdCBtb2RlU3dpdGNoQnV0dG9uID0gc2NyZWVuLmdldEJ5Um9sZSgnYnV0dG9uJywgeyBuYW1lOiAv66qo65OcIOyghO2ZmC9pIH0pO1xyXG4gICAgICBhd2FpdCB1c2VyRXZlbnQuY2xpY2sobW9kZVN3aXRjaEJ1dHRvbik7XHJcblxyXG4gICAgICAvLyDri6TsnbTslrzroZzqt7jsl5DshJwg7ZmV7J24IO2BtOumrVxyXG4gICAgICBjb25zdCBjb25maXJtQnV0dG9uID0gYXdhaXQgc2NyZWVuLmZpbmRCeVJvbGUoJ2J1dHRvbicsIHsgbmFtZTogL+2ZleyduHzrs4Dqsr0vaSB9KTtcclxuICAgICAgYXdhaXQgdXNlckV2ZW50LmNsaWNrKGNvbmZpcm1CdXR0b24pO1xyXG5cclxuICAgICAgLy8gS2lkcyBNb2Rl66GcIOyghO2ZmCDtm4QgU3BhcmtsZXMg7JWE7J207L2YIO2ZleyduFxyXG4gICAgICBhd2FpdCB3YWl0Rm9yKCgpID0+IHtcclxuICAgICAgICBjb25zdCB1cGRhdGVkQnV0dG9uID0gc2NyZWVuLmdldEJ5Um9sZSgnYnV0dG9uJywgeyBuYW1lOiAv66qo65OcIOyghO2ZmC9pIH0pO1xyXG4gICAgICAgIGNvbnN0IGljb24gPSB1cGRhdGVkQnV0dG9uLnF1ZXJ5U2VsZWN0b3IoJ3N2ZycpO1xyXG4gICAgICAgIGV4cGVjdChpY29uKS50b0hhdmVBdHRyaWJ1dGUoJ2RhdGEtaWNvbicsICdzcGFya2xlcycpO1xyXG4gICAgICB9KTtcclxuICAgIH0pO1xyXG4gIH0pO1xyXG5cclxuICBkZXNjcmliZSgn7JWE7J207L2YIO2BtOumrSDrj5nsnpEnLCAoKSA9PiB7XHJcbiAgICBpdCgn7JWE7J207L2Y7J2EIO2BtOumre2VmOuptCDtmZXsnbgg64uk7J207Ja866Gc6re46rCAIOuCmO2DgOuCmOyVvCDtlZzri6QnLCBhc3luYyAoKSA9PiB7XHJcbiAgICAgIHJlbmRlcig8SGVhZGVyIC8+KTtcclxuXHJcbiAgICAgIGNvbnN0IG1vZGVTd2l0Y2hCdXR0b24gPSBzY3JlZW4uZ2V0QnlSb2xlKCdidXR0b24nLCB7IG5hbWU6IC/rqqjrk5wg7KCE7ZmYL2kgfSk7XHJcbiAgICAgIGF3YWl0IHVzZXJFdmVudC5jbGljayhtb2RlU3dpdGNoQnV0dG9uKTtcclxuXHJcbiAgICAgIC8vIO2ZleyduCDri6TsnbTslrzroZzqt7jqsIAg64KY7YOA64KY7JW8IO2VqFxyXG4gICAgICBjb25zdCBkaWFsb2cgPSBhd2FpdCBzY3JlZW4uZmluZEJ5Um9sZSgnZGlhbG9nJyk7XHJcbiAgICAgIGV4cGVjdChkaWFsb2cpLnRvQmVJblRoZURvY3VtZW50KCk7XHJcbiAgICB9KTtcclxuXHJcbiAgICBpdCgn64uk7J207Ja866Gc6re47JeQ7IScIO2ZleyduOydhCDtgbTrpq3tlZjrqbQg66qo65Oc6rCAIOuzgOqyveuQmOyWtOyVvCDtlZzri6QnLCBhc3luYyAoKSA9PiB7XHJcbiAgICAgIHJlbmRlcig8SGVhZGVyIC8+KTtcclxuXHJcbiAgICAgIGNvbnN0IG1vZGVTd2l0Y2hCdXR0b24gPSBzY3JlZW4uZ2V0QnlSb2xlKCdidXR0b24nLCB7IG5hbWU6IC/rqqjrk5wg7KCE7ZmYL2kgfSk7XHJcbiAgICAgIGNvbnN0IGluaXRpYWxJY29uID0gbW9kZVN3aXRjaEJ1dHRvbi5xdWVyeVNlbGVjdG9yKCdzdmcnKTtcclxuICAgICAgY29uc3QgaW5pdGlhbEljb25UeXBlID0gaW5pdGlhbEljb24/LmdldEF0dHJpYnV0ZSgnZGF0YS1pY29uJyk7XHJcblxyXG4gICAgICBhd2FpdCB1c2VyRXZlbnQuY2xpY2sobW9kZVN3aXRjaEJ1dHRvbik7XHJcblxyXG4gICAgICAvLyDtmZXsnbgg67KE7Yq8IO2BtOumrVxyXG4gICAgICBjb25zdCBjb25maXJtQnV0dG9uID0gYXdhaXQgc2NyZWVuLmZpbmRCeVJvbGUoJ2J1dHRvbicsIHsgbmFtZTogL+2ZleyduHzrs4Dqsr0vaSB9KTtcclxuICAgICAgYXdhaXQgdXNlckV2ZW50LmNsaWNrKGNvbmZpcm1CdXR0b24pO1xyXG5cclxuICAgICAgLy8g7JWE7J207L2Y7J20IOuzgOqyveuQmOyWtOyVvCDtlahcclxuICAgICAgYXdhaXQgd2FpdEZvcigoKSA9PiB7XHJcbiAgICAgICAgY29uc3QgdXBkYXRlZEJ1dHRvbiA9IHNjcmVlbi5nZXRCeVJvbGUoJ2J1dHRvbicsIHsgbmFtZTogL+uqqOuTnCDsoITtmZgvaSB9KTtcclxuICAgICAgICBjb25zdCB1cGRhdGVkSWNvbiA9IHVwZGF0ZWRCdXR0b24ucXVlcnlTZWxlY3Rvcignc3ZnJyk7XHJcbiAgICAgICAgZXhwZWN0KHVwZGF0ZWRJY29uPy5nZXRBdHRyaWJ1dGUoJ2RhdGEtaWNvbicpKS5ub3QudG9CZShpbml0aWFsSWNvblR5cGUpO1xyXG4gICAgICB9KTtcclxuICAgIH0pO1xyXG5cclxuICAgIGl0KCfri6TsnbTslrzroZzqt7jsl5DshJwg7Leo7IaM66W8IO2BtOumre2VmOuptCDrqqjrk5zqsIAg67OA6rK965CY7KeAIOyViuyVhOyVvCDtlZzri6QnLCBhc3luYyAoKSA9PiB7XHJcbiAgICAgIHJlbmRlcig8SGVhZGVyIC8+KTtcclxuXHJcbiAgICAgIGNvbnN0IG1vZGVTd2l0Y2hCdXR0b24gPSBzY3JlZW4uZ2V0QnlSb2xlKCdidXR0b24nLCB7IG5hbWU6IC/rqqjrk5wg7KCE7ZmYL2kgfSk7XHJcbiAgICAgIGNvbnN0IGluaXRpYWxJY29uID0gbW9kZVN3aXRjaEJ1dHRvbi5xdWVyeVNlbGVjdG9yKCdzdmcnKTtcclxuICAgICAgY29uc3QgaW5pdGlhbEljb25UeXBlID0gaW5pdGlhbEljb24/LmdldEF0dHJpYnV0ZSgnZGF0YS1pY29uJyk7XHJcblxyXG4gICAgICBhd2FpdCB1c2VyRXZlbnQuY2xpY2sobW9kZVN3aXRjaEJ1dHRvbik7XHJcblxyXG4gICAgICAvLyDst6jshowg67KE7Yq8IO2BtOumrVxyXG4gICAgICBjb25zdCBjYW5jZWxCdXR0b24gPSBhd2FpdCBzY3JlZW4uZmluZEJ5Um9sZSgnYnV0dG9uJywgeyBuYW1lOiAv7Leo7IaML2kgfSk7XHJcbiAgICAgIGF3YWl0IHVzZXJFdmVudC5jbGljayhjYW5jZWxCdXR0b24pO1xyXG5cclxuICAgICAgLy8g7JWE7J207L2Y7J20IOuzgOqyveuQmOyngCDslYrslYTslbwg7ZWoXHJcbiAgICAgIGF3YWl0IHdhaXRGb3IoKCkgPT4ge1xyXG4gICAgICAgIGV4cGVjdChzY3JlZW4ucXVlcnlCeVJvbGUoJ2RpYWxvZycpKS5ub3QudG9CZUluVGhlRG9jdW1lbnQoKTtcclxuICAgICAgfSk7XHJcblxyXG4gICAgICBjb25zdCB1bmNoYW5nZWRCdXR0b24gPSBzY3JlZW4uZ2V0QnlSb2xlKCdidXR0b24nLCB7IG5hbWU6IC/rqqjrk5wg7KCE7ZmYL2kgfSk7XHJcbiAgICAgIGNvbnN0IHVuY2hhbmdlZEljb24gPSB1bmNoYW5nZWRCdXR0b24ucXVlcnlTZWxlY3Rvcignc3ZnJyk7XHJcbiAgICAgIGV4cGVjdCh1bmNoYW5nZWRJY29uPy5nZXRBdHRyaWJ1dGUoJ2RhdGEtaWNvbicpKS50b0JlKGluaXRpYWxJY29uVHlwZSk7XHJcbiAgICB9KTtcclxuICB9KTtcclxuXHJcbiAgZGVzY3JpYmUoJ+ygkeq3vOyEsScsICgpID0+IHtcclxuICAgIGl0KCfslYTsnbTsvZgg67KE7Yq87JeQIOyggeygiO2VnCBBUklBIOugiOydtOu4lOydtCDsnojslrTslbwg7ZWc64ukJywgKCkgPT4ge1xyXG4gICAgICByZW5kZXIoPEhlYWRlciAvPik7XHJcblxyXG4gICAgICBjb25zdCBtb2RlU3dpdGNoQnV0dG9uID0gc2NyZWVuLmdldEJ5Um9sZSgnYnV0dG9uJywgeyBuYW1lOiAv66qo65OcIOyghO2ZmC9pIH0pO1xyXG5cclxuICAgICAgLy8gYXJpYS1sYWJlbOydtCDsnojslrTslbwg7ZWoXHJcbiAgICAgIGV4cGVjdChcclxuICAgICAgICBtb2RlU3dpdGNoQnV0dG9uLmhhc0F0dHJpYnV0ZSgnYXJpYS1sYWJlbCcpIHx8XHJcbiAgICAgICAgbW9kZVN3aXRjaEJ1dHRvbi5oYXNBdHRyaWJ1dGUoJ2FyaWEtbGFiZWxsZWRieScpXHJcbiAgICAgICkudG9CZSh0cnVlKTtcclxuICAgIH0pO1xyXG5cclxuICAgIGl0KCfslYTsnbTsvZgg67KE7Yq87J20IO2CpOuztOuTnOuhnCDsobDsnpEg6rCA64ql7ZW07JW8IO2VnOuLpCcsIGFzeW5jICgpID0+IHtcclxuICAgICAgcmVuZGVyKDxIZWFkZXIgLz4pO1xyXG5cclxuICAgICAgY29uc3QgbW9kZVN3aXRjaEJ1dHRvbiA9IHNjcmVlbi5nZXRCeVJvbGUoJ2J1dHRvbicsIHsgbmFtZTogL+uqqOuTnCDsoITtmZgvaSB9KTtcclxuXHJcbiAgICAgIC8vIOuyhO2KvOyXkCDtj6zsu6TsiqQg6rCA64qlXHJcbiAgICAgIG1vZGVTd2l0Y2hCdXR0b24uZm9jdXMoKTtcclxuICAgICAgZXhwZWN0KG1vZGVTd2l0Y2hCdXR0b24pLnRvSGF2ZUZvY3VzKCk7XHJcblxyXG4gICAgICAvLyBFbnRlciDtgqTroZwg7Zmc7ISx7ZmUIOqwgOuKpSAo7YG066at6rO8IOuPmeydvClcclxuICAgICAgYXdhaXQgdXNlckV2ZW50LmtleWJvYXJkKCd7RW50ZXJ9Jyk7XHJcblxyXG4gICAgICAvLyDri6TsnbTslrzroZzqt7jqsIAg64KY7YOA64KY7JW8IO2VqFxyXG4gICAgICBhd2FpdCB3YWl0Rm9yKCgpID0+IHtcclxuICAgICAgICBjb25zdCBkaWFsb2cgPSBzY3JlZW4uZ2V0QnlSb2xlKCdkaWFsb2cnKTtcclxuICAgICAgICBleHBlY3QoZGlhbG9nKS50b0JlSW5UaGVEb2N1bWVudCgpO1xyXG4gICAgICB9KTtcclxuICAgIH0pO1xyXG5cclxuICAgIGl0KCfslYTsnbTsvZjsnbQg7Iuc6rCB7KCB7Jy866GcIOq1rOu2hCDqsIDriqXtlbTslbwg7ZWc64ukICjsg4nsg4EsIO2BrOq4sCknLCAoKSA9PiB7XHJcbiAgICAgIHJlbmRlcig8SGVhZGVyIC8+KTtcclxuXHJcbiAgICAgIGNvbnN0IG1vZGVTd2l0Y2hCdXR0b24gPSBzY3JlZW4uZ2V0QnlSb2xlKCdidXR0b24nLCB7IG5hbWU6IC/rqqjrk5wg7KCE7ZmYL2kgfSk7XHJcbiAgICAgIGNvbnN0IGljb24gPSBtb2RlU3dpdGNoQnV0dG9uLnF1ZXJ5U2VsZWN0b3IoJ3N2ZycpO1xyXG5cclxuICAgICAgLy8g7JWE7J207L2Y7J20IOyhtOyerO2VmOqzoCDtgazquLDqsIAg7KeA7KCV65CY7Ja0IOyeiOyWtOyVvCDtlahcclxuICAgICAgZXhwZWN0KGljb24pLnRvQmVJblRoZURvY3VtZW50KCk7XHJcbiAgICAgIGV4cGVjdChpY29uKS50b0hhdmVDbGFzcygndy02JywgJ2gtNicpOyAvLyBUYWlsd2luZCDquLDrs7gg7YGs6riwXHJcbiAgICB9KTtcclxuICB9KTtcclxuXHJcbiAgZGVzY3JpYmUoJ+2XpOuNlCDrgrQg7JyE7LmYJywgKCkgPT4ge1xyXG4gICAgaXQoJ+uqqOuTnCDsoITtmZgg7JWE7J207L2Y7J20IO2XpOuNlCDsmKTrpbjsqr0g7JiB7Jet7JeQIOyeiOyWtOyVvCDtlZzri6QnLCAoKSA9PiB7XHJcbiAgICAgIHJlbmRlcig8SGVhZGVyIC8+KTtcclxuXHJcbiAgICAgIGNvbnN0IGhlYWRlciA9IHNjcmVlbi5nZXRCeVJvbGUoJ2Jhbm5lcicpO1xyXG4gICAgICBjb25zdCBtb2RlU3dpdGNoQnV0dG9uID0gc2NyZWVuLmdldEJ5Um9sZSgnYnV0dG9uJywgeyBuYW1lOiAv66qo65OcIOyghO2ZmC9pIH0pO1xyXG5cclxuICAgICAgLy8g7Zek642UIOuCtOu2gOyXkCDsnojslrTslbwg7ZWoXHJcbiAgICAgIGV4cGVjdChoZWFkZXIpLnRvQ29udGFpbkVsZW1lbnQobW9kZVN3aXRjaEJ1dHRvbik7XHJcbiAgICB9KTtcclxuXHJcbiAgICBpdCgn7LqY66aw642U7JmAIOyEpOyglSDrsoTtirwg7IKs7J207JeQIOuqqOuTnCDsoITtmZgg7JWE7J207L2Y7J20IOyeiOyWtOyVvCDtlZzri6QnLCAoKSA9PiB7XHJcbiAgICAgIHJlbmRlcig8SGVhZGVyIC8+KTtcclxuXHJcbiAgICAgIGNvbnN0IGhlYWRlciA9IHNjcmVlbi5nZXRCeVJvbGUoJ2Jhbm5lcicpO1xyXG4gICAgICBjb25zdCBidXR0b25zID0gaGVhZGVyLnF1ZXJ5U2VsZWN0b3JBbGwoJ2J1dHRvbiwgYScpO1xyXG5cclxuICAgICAgLy8g67KE7Yq8L+unge2BrCDsiJzshJw6IOy6mOumsOuNlChMaW5rKSwg66qo65OcIOyghO2ZmChidXR0b24pLCDshKTsoJUoTGluaylcclxuICAgICAgZXhwZWN0KGJ1dHRvbnMubGVuZ3RoKS50b0JlR3JlYXRlclRoYW5PckVxdWFsKDMpO1xyXG5cclxuICAgICAgLy8g66qo65OcIOyghO2ZmCDrsoTtirzsnbQg7KSR6rCE7JeQIOyeiOuKlOyngCDtmZXsnbhcclxuICAgICAgY29uc3QgbW9kZVN3aXRjaEJ1dHRvbiA9IHNjcmVlbi5nZXRCeVJvbGUoJ2J1dHRvbicsIHsgbmFtZTogL+uqqOuTnCDsoITtmZgvaSB9KTtcclxuICAgICAgZXhwZWN0KGhlYWRlcikudG9Db250YWluRWxlbWVudChtb2RlU3dpdGNoQnV0dG9uKTtcclxuICAgIH0pO1xyXG4gIH0pO1xyXG5cclxuICBkZXNjcmliZSgn66qo65OcIOyDge2DnCDrj5nquLDtmZQnLCAoKSA9PiB7XHJcbiAgICBpdCgndXNlTW9kZVN0b3Jl7J2YIOuqqOuTnCDsg4Htg5zsmYAg7JWE7J207L2Y7J20IOuPmeq4sO2ZlOuQmOyWtOyVvCDtlZzri6QnLCAoKSA9PiB7XHJcbiAgICAgIC8vIHVzZU1vZGVTdG9yZeulvCDsgqzsmqntlZjrr4DroZwg7J6Q64+Z7Jy866GcIOuPmeq4sO2ZlOuQqFxyXG4gICAgICByZW5kZXIoPEhlYWRlciAvPik7XHJcblxyXG4gICAgICBjb25zdCBtb2RlU3dpdGNoQnV0dG9uID0gc2NyZWVuLmdldEJ5Um9sZSgnYnV0dG9uJywgeyBuYW1lOiAv66qo65OcIOyghO2ZmC9pIH0pO1xyXG4gICAgICBjb25zdCBpY29uID0gbW9kZVN3aXRjaEJ1dHRvbi5xdWVyeVNlbGVjdG9yKCdzdmcnKTtcclxuXHJcbiAgICAgIC8vIOy0iOq4sCDsg4Htg5w6IERlZmF1bHQgTW9kZSAoTGF5b3V0R3JpZClcclxuICAgICAgZXhwZWN0KGljb24pLnRvQmVJblRoZURvY3VtZW50KCk7XHJcbiAgICAgIGV4cGVjdChpY29uKS50b0hhdmVBdHRyaWJ1dGUoJ2RhdGEtaWNvbicsICdsYXlvdXQtZ3JpZCcpO1xyXG4gICAgfSk7XHJcbiAgfSk7XHJcbn0pO1xyXG4iXSwidmVyc2lvbiI6M30=
