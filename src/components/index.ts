@@ -16,9 +16,9 @@ export { GrowthCharts } from './GrowthCharts';
 export { HealthTipSection } from './HealthTipSection';
 
 // UI Components
-export { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter } from './ui/card';
+export { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter } from './ui/Card';
 export { Badge } from './ui/badge';
-export { Button } from './ui/button';
+export { Button } from './ui/Button';
 export { ImageWithFallback } from './ui/ImageWithFallback';
 export { Input } from './ui/Input';
 export { Label } from './ui/label';

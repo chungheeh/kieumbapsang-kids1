@@ -25,7 +25,7 @@ export const handlers = [
   // 사용자 정보 업데이트
   http.put(`${API_BASE_URL}/api/user/:userId`, async ({ request, params }) => {
     const { userId } = params;
-    const body = await request.json();
+    const body = (await request.json()) as Record<string, unknown>;
 
     return HttpResponse.json({
       ...defaultUser,

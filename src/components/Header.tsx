@@ -13,7 +13,7 @@
 import React, { useState, useCallback, useMemo } from 'react';
 import { Link } from 'react-router-dom';
 import { Sparkles, LayoutGrid } from 'lucide-react';
-import { useModeStore } from '@/stores/useModeStore';
+import { useModeStore } from '../stores/useModeStore';
 import { ConfirmDialog } from './ui/ConfirmDialog';
 
 /** 모드 이름 상수 */

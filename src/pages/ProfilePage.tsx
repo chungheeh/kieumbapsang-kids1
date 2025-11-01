@@ -12,7 +12,7 @@
  * - 로그아웃 버튼
  */
 
-import { Card } from '../components/ui/card';
+import { Card } from '../components/ui/Card';
 import { Button } from '../components/ui/Button';
 import { Badge } from '../components/ui/badge';
 import { Avatar, AvatarImage, AvatarFallback } from '../components/ui/avatar';

@@ -7,7 +7,7 @@
 
 import React, { useState, useCallback, useMemo } from 'react';
 import * as Switch from '@radix-ui/react-switch';
-import { useModeStore } from '@/stores/useModeStore';
+import { useModeStore } from '../../stores/useModeStore';
 import { ConfirmDialog } from './ConfirmDialog';
 
 /** 모드 이름 상수 */

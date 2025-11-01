@@ -12,7 +12,7 @@
  */
 
 import { useState } from 'react';
-import { Card } from './ui/card';
+import { Card } from './ui/Card';
 import { Button } from './ui/Button';
 import { Ruler, Weight, TrendingUp, ChevronLeft, ChevronRight } from 'lucide-react';
 import {

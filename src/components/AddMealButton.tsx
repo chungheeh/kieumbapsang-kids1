@@ -11,7 +11,7 @@
  */
 
 import React from 'react';
-import { Card } from './ui/card';
+import { Card } from './ui/Card';
 import { Camera, PlusCircle, MapPin } from 'lucide-react';
 
 /**

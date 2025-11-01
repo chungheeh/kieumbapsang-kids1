@@ -17,11 +17,6 @@ const createTestQueryClient = () =>
         retry: false,
       },
     },
-    logger: {
-      log: console.log,
-      warn: console.warn,
-      error: () => {}, // 테스트 중 에러 로그 억제
-    },
   });
 
 // AllTheProviders: 모든 Context Provider를 포함하는 래퍼 컴포넌트
