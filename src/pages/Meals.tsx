@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, Profiler } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useSearchParams } from 'react-router-dom';
 import { MealCard, Meal } from '../features/meals/components/MealCard';
@@ -6,6 +6,7 @@ import { AddMealModal } from '../features/meals/components/AddMealModal';
 import { ConfirmModal } from '../components/ui/ConfirmModal';
 import { NutritionChart } from '../features/meals/components/NutritionChart';
 import { useMeals } from '../features/meals/hooks/useMeals';
+import { globalPerformanceCollector } from '../lib/profiler';
 
 const getPeriodFromTime = (time: string): string => {
   const hour = parseInt(time.split(':')[0], 10);
@@ -108,12 +109,13 @@ export const MealsPage: React.FC = () => {
   };
 
   return (
-    <motion.div 
-      className="container mx-auto px-4 py-6 max-w-lg"
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
-      transition={{ duration: 0.5, staggerChildren: 0.1 }}
-    >
+    <Profiler id="Meals" onRender={globalPerformanceCollector.collect}>
+      <motion.div
+        className="container mx-auto px-4 py-6 max-w-lg"
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ duration: 0.5, staggerChildren: 0.1 }}
+      >
       <motion.div 
         className="flex items-center justify-between mb-6"
         initial={{ opacity: 0, y: 20 }}
@@ -275,5 +277,6 @@ export const MealsPage: React.FC = () => {
         message={`${mealToDelete?.name || ''} 기록을 삭제하시겠습니까?`}
       />
     </motion.div>
+    </Profiler>
   );
 };

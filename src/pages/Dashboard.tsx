@@ -1,10 +1,11 @@
-import React from 'react';
+import React, { Profiler } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { useNavigate } from 'react-router-dom';
 import { Card, CardHeader, CardTitle, CardContent } from '../components/ui/Card';
 import { PieChart, Pie, Cell, ResponsiveContainer } from 'recharts';
 import { motion, AnimatePresence, Variants } from 'framer-motion';
 import { useUser } from '../contexts/UserContext';
+import { globalPerformanceCollector } from '../lib/profiler';
 
 const containerVariants: Variants = {
   hidden: { opacity: 0 },
@@ -76,12 +77,13 @@ export const DashboardPage: React.FC = () => {
   }
 
   return (
-    <motion.div 
-      className="container mx-auto px-4 py-6 space-y-6 max-w-lg"
-      variants={containerVariants}
-      initial="hidden"
-      animate="visible"
-    >
+    <Profiler id="Dashboard" onRender={globalPerformanceCollector.collect}>
+      <motion.div
+        className="container mx-auto px-4 py-6 space-y-6 max-w-lg"
+        variants={containerVariants}
+        initial="hidden"
+        animate="visible"
+      >
 
       {/* 오늘의 섭취 칼로리 */}
       <motion.div variants={itemVariants}>
@@ -266,6 +268,7 @@ export const DashboardPage: React.FC = () => {
         </AnimatePresence>
       </motion.div>
     </motion.div>
+    </Profiler>
   );
 };
 
