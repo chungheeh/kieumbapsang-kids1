@@ -154,7 +154,7 @@ export function ProfilePage({ onLogout }: ProfilePageProps) {
   return (
     <div className="space-y-6">
       {/* Page Header */}
-      <div>
+      <div className="text-center">
         <h1 className="text-gray-900 mb-2">내 정보</h1>
         <p className="text-gray-600">프로필과 설정을 관리해요</p>
       </div>

@@ -234,7 +234,7 @@ export function StorePage() {
   return (
     <div className="space-y-6">
       {/* Page Header */}
-      <div>
+      <div className="text-center">
         <h1 className="text-gray-900 mb-2">가맹점 찾기</h1>
         <p className="text-gray-600">급식카드를 쓸 수 있는 곳을 찾아봐요</p>
       </div>

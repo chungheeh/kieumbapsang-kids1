@@ -94,7 +94,7 @@ export function GrowthPage() {
   return (
     <div className="space-y-6">
       {/* Page Header */}
-      <div>
+      <div className="text-center">
         <h1 className="text-gray-900 mb-2">성장 기록</h1>
         <p className="text-gray-600">내가 얼마나 자랐는지 확인해봐요!</p>
       </div>
