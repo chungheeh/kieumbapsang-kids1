@@ -1,11 +1,36 @@
 // Jest 테스트 환경 전역 설정 파일
 import '@testing-library/jest-dom';
 
+// Fetch API polyfill for Node.js test environment (required for MSW)
+import 'whatwg-fetch';
+
 // TextEncoder/TextDecoder polyfill for Jest environment
 if (typeof global.TextEncoder === 'undefined') {
   const { TextEncoder, TextDecoder } = require('util');
   global.TextEncoder = TextEncoder;
   global.TextDecoder = TextDecoder as any;
+}
+
+// Web Streams API polyfill for MSW
+if (typeof global.TransformStream === 'undefined') {
+  const { TransformStream, ReadableStream, WritableStream } = require('web-streams-polyfill/dist/ponyfill');
+  global.TransformStream = TransformStream;
+  global.ReadableStream = ReadableStream;
+  global.WritableStream = WritableStream;
+}
+
+// BroadcastChannel polyfill for MSW
+if (typeof global.BroadcastChannel === 'undefined') {
+  global.BroadcastChannel = class BroadcastChannel {
+    constructor(public name: string) {}
+    postMessage() {}
+    close() {}
+    addEventListener() {}
+    removeEventListener() {}
+    dispatchEvent() { return true; }
+    onmessage = null;
+    onmessageerror = null;
+  } as any;
 }
 
 // localStorage Mock
@@ -147,6 +172,31 @@ beforeAll(() => {
 afterAll(() => {
   console.error = originalError;
   console.warn = originalWarn;
+});
+
+// MSW (Mock Service Worker) Setup
+// Import MSW server and handlers
+import { setupServer } from 'msw/node';
+import { handlers } from './__mocks__/handlers';
+
+// Create MSW server with handlers
+export const server = setupServer(...handlers);
+
+// Start MSW server before all tests
+beforeAll(() => {
+  server.listen({
+    onUnhandledRequest: 'warn', // Warn about unhandled requests
+  });
+});
+
+// Reset handlers after each test
+afterEach(() => {
+  server.resetHandlers();
+});
+
+// Close MSW server after all tests
+afterAll(() => {
+  server.close();
 });
 
 // 각 테스트 후 모든 Mock 초기화

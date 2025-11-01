@@ -287,12 +287,10 @@ export const handlers = [
       total: 2,
     });
   }),
-];
 
-/**
- * 에러 핸들러 (테스트용)
- */
-export const errorHandlers = [
+  /**
+   * 에러 핸들러 (테스트용)
+   */
   // 서버 에러
   http.get(`${API_BASE_URL}/api/error/500`, () => {
     return HttpResponse.json(

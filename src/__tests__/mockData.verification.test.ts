@@ -272,14 +272,13 @@ describe('Mock Data Files Verification', () => {
     });
   });
 
-  // handlers.ts 테스트는 Task 24에서 MSW 설정 후 활성화 예정
-  describe.skip('handlers.ts', () => {
-    // MSW handlers 테스트는 setupTests.ts에 fetch polyfill이 추가된 후 활성화
-    // Task 24: Configure MSW for API Mocking에서 처리 예정
-
-    it('should exist and be importable after Task 24', () => {
-      // Task 24에서 MSW 설정 완료 후 이 테스트 활성화
-      expect(true).toBe(true);
+  // handlers.ts 테스트 - Task 24에서 MSW 설정 완료
+  describe('handlers.ts', () => {
+    it('should export handlers array', async () => {
+      const { handlers } = await import('../__mocks__/handlers');
+      expect(handlers).toBeDefined();
+      expect(Array.isArray(handlers)).toBe(true);
+      expect(handlers.length).toBeGreaterThan(0);
     });
   });
 
