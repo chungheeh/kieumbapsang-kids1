@@ -249,6 +249,12 @@ function App() {
                 element={<ModeAwareRoute kidsComponent={GrowthPage} defaultComponent={NutritionAnalysisPage} />}
               />
 
+              {/* Kids Mode 전용 - 성장기록 페이지 */}
+              <Route
+                path="/growth"
+                element={<ModeAwareRoute kidsComponent={GrowthPage} defaultComponent={NutritionAnalysisPage} />}
+              />
+
               {/* 모드별 라우팅 - 가맹점 찾기 페이지 */}
               <Route
                 path="/stores"
