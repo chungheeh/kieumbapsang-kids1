@@ -7,6 +7,7 @@
 
 import React, { useState, useCallback, useMemo } from 'react';
 import * as Switch from '@radix-ui/react-switch';
+import { useNavigate } from 'react-router-dom';
 import { useModeStore } from '../../stores/useModeStore';
 import { ConfirmDialog } from './ConfirmDialog';
 
@@ -78,6 +79,7 @@ export interface ModeSwitchProps {
  */
 export const ModeSwitch: React.FC<ModeSwitchProps> = ({ className }) => {
   const { isKidsMode, setKidsMode } = useModeStore();
+  const navigate = useNavigate();
   const [isDialogOpen, setIsDialogOpen] = useState(false);
   const [pendingMode, setPendingMode] = useState<boolean | null>(null);
 
@@ -95,14 +97,17 @@ export const ModeSwitch: React.FC<ModeSwitchProps> = ({ className }) => {
   /**
    * 모드 변경 확인 핸들러
    * 사용자가 다이얼로그에서 '변경'을 선택했을 때 실제로 모드를 변경합니다.
+   * 모드 변경 후 해당 모드의 홈 화면으로 자동 이동합니다.
    */
   const handleConfirm = useCallback(() => {
     if (pendingMode !== null) {
       setKidsMode(pendingMode);
+      // 모드 변경 후 해당 모드의 홈 화면으로 이동
+      navigate('/home');
     }
     setPendingMode(null);
     setIsDialogOpen(false);
-  }, [pendingMode, setKidsMode]);
+  }, [pendingMode, setKidsMode, navigate]);
 
   /**
    * 모드 변경 취소 핸들러
