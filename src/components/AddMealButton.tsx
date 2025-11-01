@@ -10,9 +10,11 @@
  * - 아이콘 크기: w-16 h-16 (컨테이너), w-8 h-8 (아이콘)
  */
 
-import React from 'react';
+import React, { useState } from 'react';
 import { Card } from './ui/Card';
 import { Camera, PlusCircle, MapPin } from 'lucide-react';
+import { AddMealModal } from '../features/meals/components/AddMealModal';
+import { Meal } from '../features/meals/components/MealCard';
 
 /**
  * AddMealButton Props 인터페이스
@@ -41,20 +43,32 @@ export interface AddMealButtonProps {
  * ```
  */
 export const AddMealButton: React.FC<AddMealButtonProps> = ({ onNavigateToStore }) => {
+  const [isModalOpen, setIsModalOpen] = useState(false);
+
   /**
    * 사진으로 추가 버튼 클릭 핸들러
+   * AddMealModal을 열어 카메라로 식사를 추가합니다.
    */
   const handleCameraClick = () => {
-    // TODO: CameraModal 열기
-    console.log('사진으로 추가');
+    setIsModalOpen(true);
   };
 
   /**
    * 직접 입력하기 버튼 클릭 핸들러
+   * AddMealModal을 열어 수동으로 식사를 입력합니다.
    */
   const handleManualInputClick = () => {
-    // TODO: ManualInputModal 열기
-    console.log('직접 입력하기');
+    setIsModalOpen(true);
+  };
+
+  /**
+   * 식사 추가 제출 핸들러
+   * @param meal - 추가할 식사 데이터
+   */
+  const handleMealSubmit = (meal: Meal) => {
+    console.log('식사 추가:', meal);
+    setIsModalOpen(false);
+    // TODO: 실제 식사 데이터 저장 로직 구현
   };
 
   return (
@@ -100,6 +114,13 @@ export const AddMealButton: React.FC<AddMealButtonProps> = ({ onNavigateToStore 
           <p className="text-sm text-gray-600">근처에서 급식카드를 쓸 수 있는 곳</p>
         </div>
       </Card>
+
+      {/* 식사 추가 모달 */}
+      <AddMealModal
+        isOpen={isModalOpen}
+        onClose={() => setIsModalOpen(false)}
+        onSubmit={handleMealSubmit}
+      />
     </div>
   );
 };

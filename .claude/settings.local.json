@@ -26,6 +26,8 @@
     "server-sequential-thinking",
     "playwright",
     "taskmaster-ai",
-    "magic"
-  ]
+    "magic",
+    "sequential-thinking"
+  ],
+  "enableAllProjectMcpServers": true
 }

@@ -114,6 +114,38 @@ describe('AddMealButton', () => {
 
       expect(onNavigateToStore).toHaveBeenCalledTimes(1);
     });
+
+    it('사진으로 추가 버튼 클릭 시 모달이 열려야 한다', async () => {
+      render(<AddMealButton />);
+
+      // 모달이 처음에는 보이지 않아야 함
+      expect(screen.queryByText(/식사 추가/i)).not.toBeInTheDocument();
+
+      // 사진으로 추가 버튼 클릭
+      const cameraButton = screen.getByText(/사진으로 추가/i).closest('.cursor-pointer');
+      if (cameraButton) {
+        await userEvent.click(cameraButton);
+      }
+
+      // 모달이 열려야 함
+      expect(screen.getByText(/식사 추가/i)).toBeInTheDocument();
+    });
+
+    it('직접 입력하기 버튼 클릭 시 모달이 열려야 한다', async () => {
+      render(<AddMealButton />);
+
+      // 모달이 처음에는 보이지 않아야 함
+      expect(screen.queryByText(/식사 추가/i)).not.toBeInTheDocument();
+
+      // 직접 입력하기 버튼 클릭
+      const manualButton = screen.getByText(/직접 입력하기/i).closest('.cursor-pointer');
+      if (manualButton) {
+        await userEvent.click(manualButton);
+      }
+
+      // 모달이 열려야 함
+      expect(screen.getByText(/식사 추가/i)).toBeInTheDocument();
+    });
   });
 
   describe('접근성', () => {
