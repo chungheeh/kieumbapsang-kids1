@@ -1,6 +1,10 @@
 // Jest 테스트 환경 전역 설정 파일
 import '@testing-library/jest-dom';
 
+// jest-axe for accessibility testing
+import { toHaveNoViolations } from 'jest-axe';
+expect.extend(toHaveNoViolations);
+
 // Fetch API polyfill for Node.js test environment (required for MSW)
 import 'whatwg-fetch';
 
