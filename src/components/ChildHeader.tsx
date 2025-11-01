@@ -70,8 +70,10 @@ export const ChildHeader: React.FC<ChildHeaderProps> = ({ className }) => {
 
   /**
    * 사용자 이름 또는 기본값
+   * 성을 제외하고 이름만 표시 (예: 신짱구 → 짱구)
    */
-  const userName = userInfo.name || '친구';
+  const fullName = userInfo.name || '친구';
+  const userName = fullName.length > 1 ? fullName.substring(1) : fullName;
 
   /**
    * 한국어 조사 결정 (야/이)
