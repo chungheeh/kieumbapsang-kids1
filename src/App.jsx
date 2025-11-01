@@ -49,7 +49,7 @@ const KidsLayout = ({ children }) => {
       <ChildHeader />
 
       {/* 메인 콘텐츠 영역 */}
-      <main className="flex-grow pt-20 pb-24 px-4">
+      <main className="flex-grow pt-4 pb-24 px-4">
         <div className="max-w-lg mx-auto">
           {children}
         </div>
