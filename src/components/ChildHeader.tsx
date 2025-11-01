@@ -1,97 +1,145 @@
 /**
- * ChildHeader 컴포넌트 (시안 기반)
+ * ChildHeader 컴포넌트
  *
  * Kids Mode 전용 헤더 컴포넌트
- *
- * **시안 디자인 스펙:**
- * - 그라데이션 배경: from-green-400 via-emerald-400 to-teal-400
- * - 아바타: w-12 h-12 border-4 border-white
- * - 인사말: "안녕! 👋" (고정)
- * - 이름: "사용자명야" (님 제거)
- * - 모드 전환 버튼: LayoutGrid 아이콘
+ * - Dicebear API를 사용한 귀여운 아바타
+ * - 친근한 인사말 + 이모지
+ * - 모드 전환 버튼 (기본 모드로 전환)
+ * - 밝은 그라데이션 배경
+ * - 큰 타이포그래피로 가독성 향상
  */
 
-import React, { useState, useCallback } from 'react';
-import { useModeStore } from '@/stores/useModeStore';
+import React, { useState, useCallback, useMemo } from 'react';
+import { Avatar, AvatarFallback, AvatarImage } from './ui/avatar';
+import { Button } from './ui/Button';
+import { LayoutGrid } from 'lucide-react';
+import { useModeStore } from '../stores/useModeStore';
+import { useUser } from '../contexts/UserContext';
 import { ConfirmDialog } from './ui/ConfirmDialog';
 
-/**
- * ChildHeader Props 인터페이스
- */
+/** 다이얼로그 텍스트 상수 */
+const DIALOG_TEXT = {
+  TITLE: '기본 모드로 변경',
+  DESCRIPTION: '밝고 재미있는 키즈 모드를 종료하고\n심플한 기본 모드로 변경하시겠어요?',
+  CONFIRM: '변경하기',
+  CANCEL: '취소',
+} as const;
+
+/** UI 텍스트 상수 */
+const UI_TEXT = {
+  GREETING: '안녕! 👋',
+  MODE_SWITCH_ARIA: '기본 모드로 변경',
+} as const;
+
+/** ChildHeader Props 인터페이스 */
 export interface ChildHeaderProps {
   /**
-   * 사용자 이름 (필수)
-   */
-  userName: string;
-
-  /**
-   * 추가 CSS 클래스명 (선택적)
+   * 추가 CSS 클래스명
+   * @example "shadow-xl"
    */
   className?: string;
 }
 
 /**
- * Dicebear API를 사용하여 아바타 URL 생성
- *
- * @param userName - 사용자 이름 (시드로 사용)
- * @returns Dicebear 아바타 이미지 URL
- */
-const generateAvatarUrl = (userName: string): string => {
-  // 시안: adventurer 스타일 사용
-  const encodedName = encodeURIComponent(userName);
-  return `https://api.dicebear.com/7.x/adventurer/svg?seed=${encodedName}`;
-};
-
-/**
- * 고정 인사말 (시안 기준)
- */
-const GREETING = '안녕! 👋';
-
-/**
  * ChildHeader 컴포넌트
  *
- * Kids Mode에서 사용되는 헤더로 다음 요소를 포함합니다:
- * - Dicebear 아바타
- * - 친근한 인사말 + 사용자 이름
- * - 기본 모드로 전환 버튼
- * - Kids Mode 그라데이션 배경
+ * Kids Mode에서 사용되는 헤더 컴포넌트로 다음 요소를 포함합니다:
+ * - 사용자 아바타 (Dicebear API)
+ * - 친근한 인사말 ("안녕! 👋 {이름}야/이")
+ * - 기본 모드 전환 버튼 (LayoutGrid 아이콘)
+ * - 밝은 그라데이션 배경
+ *
+ * **주요 기능:**
+ * - UserContext에서 사용자 이름 가져오기
+ * - Dicebear API로 개인화된 아바타 생성
+ * - 모드 전환 버튼 클릭 시 확인 다이얼로그 표시
+ * - 확인 시 Kids Mode → Default Mode 전환
  *
  * @param {ChildHeaderProps} props - 컴포넌트 속성
  * @returns {React.ReactElement} ChildHeader UI
  *
  * @example
  * ```tsx
- * <ChildHeader userName="철수" />
+ * <ChildHeader />
  * ```
  */
-export const ChildHeader: React.FC<ChildHeaderProps> = ({ userName, className }) => {
+export const ChildHeader: React.FC<ChildHeaderProps> = ({ className }) => {
   const { toggleMode } = useModeStore();
+  const { userInfo } = useUser();
   const [isDialogOpen, setIsDialogOpen] = useState(false);
 
   /**
-   * 아바타 URL (userName 기반)
+   * 사용자 이름 또는 기본값
    */
-  const avatarUrl = generateAvatarUrl(userName);
+  const userName = userInfo.name || '친구';
+
+  /**
+   * 한국어 조사 결정 (야/이)
+   * 받침이 있으면 "이", 없으면 "야"
+   */
+  const getPostposition = useCallback((name: string): string => {
+    if (!name || name.length === 0) return '야';
+
+    const lastChar = name.charCodeAt(name.length - 1);
+
+    // 한글 유니코드 범위 체크: 0xAC00 ~ 0xD7A3
+    if (lastChar < 0xAC00 || lastChar > 0xD7A3) {
+      // 한글이 아닌 경우 기본값
+      return '야';
+    }
+
+    // 받침 검사: (charCode - 0xAC00) % 28
+    // 0이면 받침 없음, 0이 아니면 받침 있음
+    const jongseongIndex = (lastChar - 0xAC00) % 28;
+    return jongseongIndex !== 0 ? '이' : '야';
+  }, []);
+
+  /**
+   * 인사말 텍스트
+   */
+  const greetingText = useMemo(
+    () => `${userName}${getPostposition(userName)}`,
+    [userName, getPostposition]
+  );
+
+  /**
+   * Dicebear 아바타 URL
+   * seed에 사용자 이름을 사용하여 일관된 아바타 생성
+   */
+  const avatarUrl = useMemo(
+    () => `https://api.dicebear.com/7.x/adventurer/svg?seed=${encodeURIComponent(userName)}`,
+    [userName]
+  );
+
+  /**
+   * 아바타 fallback 텍스트 (이름의 첫 글자)
+   */
+  const avatarFallback = useMemo(
+    () => userName.charAt(0) || '😊',
+    [userName]
+  );
 
   /**
    * 모드 전환 버튼 클릭 핸들러
+   * 확인 다이얼로그를 표시합니다.
    */
-  const handleSwitchMode = useCallback(() => {
+  const handleModeToggle = useCallback(() => {
     setIsDialogOpen(true);
   }, []);
 
   /**
    * 모드 전환 확인 핸들러
+   * toggleMode를 호출하여 기본 모드로 전환합니다.
    */
   const handleConfirm = useCallback(() => {
     toggleMode();
   }, [toggleMode]);
 
   /**
-   * 취소 핸들러
+   * 모드 전환 취소 핸들러
    */
   const handleCancel = useCallback(() => {
-    // 다이얼로그만 닫힘
+    // 다이얼로그만 닫힘, onOpenChange가 처리
   }, []);
 
   return (
@@ -102,41 +150,37 @@ export const ChildHeader: React.FC<ChildHeaderProps> = ({ userName, className })
       >
         <div className="max-w-6xl mx-auto">
           <div className="flex items-center justify-between">
-            {/* 아바타 + 인사말 */}
+            {/* 왼쪽: 아바타 + 인사말 */}
             <div className="flex items-center gap-3">
-              <img
-                src={avatarUrl}
-                alt={`${userName} 아바타`}
-                className="w-12 h-12 rounded-full border-4 border-white"
-              />
+              <Avatar className="w-12 h-12 border-4 border-white shadow-md">
+                <AvatarImage
+                  src={avatarUrl}
+                  alt={`${userName}의 아바타`}
+                />
+                <AvatarFallback>{avatarFallback}</AvatarFallback>
+              </Avatar>
               <div>
-                <p className="text-white/90 text-sm">{GREETING}</p>
-                <h2 className="text-white">{userName}야</h2>
+                <p className="text-white/90 text-sm font-medium">
+                  {UI_TEXT.GREETING}
+                </p>
+                <h2 className="text-white text-lg font-bold">
+                  {greetingText}
+                </h2>
               </div>
             </div>
 
-            {/* 모드 전환 아이콘 버튼 */}
-            <button
-              onClick={handleSwitchMode}
-              className="p-2 text-white hover:bg-white/20 rounded-lg transition-colors focus:outline-none focus:ring-2 focus:ring-white focus:ring-offset-2 focus:ring-offset-emerald-400"
-              type="button"
-              aria-label="모드 전환"
-            >
-              <svg
-                className="w-5 h-5"
-                fill="none"
-                stroke="currentColor"
-                viewBox="0 0 24 24"
-                aria-hidden="true"
+            {/* 오른쪽: 모드 전환 버튼 */}
+            <div className="flex items-center gap-3">
+              <Button
+                size="icon"
+                variant="ghost"
+                className="text-white hover:bg-white/20 hover:scale-110 transition-all duration-200 focus-visible:outline-2 focus-visible:outline-white focus-visible:outline-offset-2"
+                onClick={handleModeToggle}
+                aria-label={UI_TEXT.MODE_SWITCH_ARIA}
               >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth={2}
-                  d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"
-                />
-              </svg>
-            </button>
+                <LayoutGrid className="w-5 h-5" aria-hidden="true" />
+              </Button>
+            </div>
           </div>
         </div>
       </header>
@@ -145,12 +189,12 @@ export const ChildHeader: React.FC<ChildHeaderProps> = ({ userName, className })
       <ConfirmDialog
         open={isDialogOpen}
         onOpenChange={setIsDialogOpen}
-        title="모드 변경"
-        description="Kids Mode에서 기본 모드로 변경하시겠습니까?"
+        title={DIALOG_TEXT.TITLE}
+        description={DIALOG_TEXT.DESCRIPTION}
         onConfirm={handleConfirm}
         onCancel={handleCancel}
-        confirmText="변경"
-        cancelText="취소"
+        confirmText={DIALOG_TEXT.CONFIRM}
+        cancelText={DIALOG_TEXT.CANCEL}
       />
     </>
   );
