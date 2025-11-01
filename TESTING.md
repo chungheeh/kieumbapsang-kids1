@@ -10,6 +10,7 @@
 - [단위 테스트 (Unit Tests)](#단위-테스트-unit-tests)
 - [통합 테스트 (Integration Tests)](#통합-테스트-integration-tests)
 - [UI 컴포넌트 테스트](#ui-컴포넌트-테스트)
+- [접근성 테스트 (Accessibility Tests)](#접근성-테스트-accessibility-tests)
 - [모킹 가이드](#모킹-가이드)
 - [테스트 템플릿](#테스트-템플릿)
 - [테스트 실행](#테스트-실행)
@@ -21,6 +22,7 @@
 - **Jest**: JavaScript 테스트 프레임워크
 - **React Testing Library**: React 컴포넌트 테스트
 - **@testing-library/user-event**: 사용자 상호작용 시뮬레이션
+- **jest-axe**: 접근성 자동 검증 (WCAG 준수 확인)
 - **MSW (Mock Service Worker)**: API 모킹
 
 ### 설정 파일
@@ -436,6 +438,302 @@ screen.getByTestId('custom-element');
 // ❌ 지양: querySelector (DOM 구조에 의존)
 container.querySelector('.button');
 ```
+
+## 접근성 테스트 (Accessibility Tests)
+
+### 범위
+
+- WCAG 준수 확인
+- ARIA 속성 검증
+- 키보드 접근성
+- 스크린 리더 호환성
+- 색상 대비 및 포커스 표시
+
+### 작성 원칙
+
+1. **자동 검증 우선**: jest-axe로 기본 접근성 검증
+2. **ARIA 속성 검증**: aria-label, aria-current, aria-hidden 등
+3. **키보드 접근성**: tabIndex, focus 스타일 확인
+4. **별도 테스트 파일**: `*.a11y.test.tsx` 네이밍 컨벤션 사용
+
+### jest-axe 사용법
+
+#### 설정 (setupTests.ts)
+
+```typescript
+// jest-axe 커스텀 매처 추가
+import { toHaveNoViolations } from 'jest-axe';
+expect.extend(toHaveNoViolations);
+```
+
+#### 기본 사용 예제
+
+```typescript
+// src/components/ui/__tests__/Button.a11y.test.tsx
+import React from 'react';
+import { render } from '@testing-library/react';
+import { axe } from 'jest-axe';
+import { Button } from '../Button';
+
+describe('Button Accessibility Tests', () => {
+  it('should have no accessibility violations (default variant)', async () => {
+    const { container } = render(<Button>Click me</Button>);
+
+    const results = await axe(container);
+    expect(results).toHaveNoViolations();
+  });
+
+  it('should have no accessibility violations (disabled state)', async () => {
+    const { container } = render(<Button disabled>Disabled Button</Button>);
+
+    const results = await axe(container);
+    expect(results).toHaveNoViolations();
+  });
+
+  it('should be keyboard accessible', async () => {
+    const { container } = render(<Button>Keyboard Test</Button>);
+
+    const results = await axe(container);
+    expect(results).toHaveNoViolations();
+
+    // 버튼이 키보드로 접근 가능한지 확인
+    const button = container.querySelector('button');
+    expect(button).toBeInTheDocument();
+    expect(button).not.toHaveAttribute('tabIndex', '-1');
+  });
+
+  it('should have proper focus styles', async () => {
+    const { container, getByText } = render(<Button>Focus Test</Button>);
+
+    const button = getByText('Focus Test');
+
+    // focus-visible 클래스 확인
+    expect(button.className).toContain('focus-visible:outline-none');
+    expect(button.className).toContain('focus-visible:ring-2');
+
+    const results = await axe(container);
+    expect(results).toHaveNoViolations();
+  });
+});
+```
+
+### ARIA 속성 테스트
+
+#### aria-label 검증
+
+```typescript
+it('should have accessible navigation links', async () => {
+  const { container, getByLabelText } = renderWithRouter(<ChildBottomNav />);
+
+  const results = await axe(container);
+  expect(results).toHaveNoViolations();
+
+  // 모든 링크가 aria-label을 가져야 함
+  expect(getByLabelText('홈')).toBeInTheDocument();
+  expect(getByLabelText('성장기록')).toBeInTheDocument();
+  expect(getByLabelText('가맹점')).toBeInTheDocument();
+  expect(getByLabelText('내정보')).toBeInTheDocument();
+});
+```
+
+#### aria-current 검증 (활성 페이지)
+
+```typescript
+it('should mark active page with aria-current', async () => {
+  const { container, getByLabelText } = renderWithRouter(
+    <ChildBottomNav />,
+    '/home'
+  );
+
+  const results = await axe(container);
+  expect(results).toHaveNoViolations();
+
+  // 활성 탭은 aria-current="page"를 가져야 함
+  const homeLink = getByLabelText('홈');
+  expect(homeLink).toHaveAttribute('aria-current', 'page');
+
+  // 비활성 탭은 aria-current를 가지지 않음
+  const growthLink = getByLabelText('성장기록');
+  expect(growthLink).not.toHaveAttribute('aria-current');
+});
+```
+
+#### aria-hidden 검증 (장식용 아이콘)
+
+```typescript
+it('should have accessible icons (aria-hidden)', async () => {
+  const { container } = renderWithRouter(<ChildBottomNav />);
+
+  const results = await axe(container);
+  expect(results).toHaveNoViolations();
+
+  // 장식용 아이콘은 aria-hidden="true"를 가져야 함
+  const icons = container.querySelectorAll('svg[aria-hidden="true"]');
+  expect(icons.length).toBe(4); // 4개 탭
+});
+```
+
+### 폼 접근성 테스트
+
+```typescript
+// src/components/ui/__tests__/Input.a11y.test.tsx
+it('should maintain accessibility in forms', async () => {
+  const { container } = render(
+    <form>
+      <div>
+        <label htmlFor="username">사용자명</label>
+        <Input id="username" name="username" required />
+      </div>
+      <div>
+        <label htmlFor="email">이메일</label>
+        <Input id="email" name="email" type="email" required />
+      </div>
+      <div>
+        <label htmlFor="password">비밀번호</label>
+        <Input
+          id="password"
+          name="password"
+          type="password"
+          required
+          helperText="8자 이상 입력하세요"
+        />
+      </div>
+    </form>
+  );
+
+  const results = await axe(container);
+  expect(results).toHaveNoViolations();
+});
+
+it('should have proper label association', async () => {
+  const { container } = render(
+    <div>
+      <label htmlFor="test-input">테스트 입력</label>
+      <Input id="test-input" />
+    </div>
+  );
+
+  const results = await axe(container);
+  expect(results).toHaveNoViolations();
+
+  const input = container.querySelector('#test-input');
+  expect(input).toBeInTheDocument();
+  expect(input).toHaveAttribute('id', 'test-input');
+});
+```
+
+### 네비게이션 접근성 테스트
+
+```typescript
+// src/components/__tests__/ChildBottomNav.a11y.test.tsx
+it('should have proper navigation role', async () => {
+  const { container } = renderWithRouter(<ChildBottomNav />);
+
+  const nav = container.querySelector('nav');
+  expect(nav).toHaveAttribute('role', 'navigation');
+  expect(nav).toHaveAttribute('aria-label', 'Kids Mode 메인 네비게이션');
+
+  const results = await axe(container);
+  expect(results).toHaveNoViolations();
+});
+
+it('should have proper semantic structure', async () => {
+  const { container } = renderWithRouter(<ChildBottomNav />);
+
+  const results = await axe(container);
+  expect(results).toHaveNoViolations();
+
+  // nav 요소가 존재해야 함
+  const nav = container.querySelector('nav');
+  expect(nav).toBeInTheDocument();
+
+  // 4개의 링크가 존재해야 함
+  const links = container.querySelectorAll('a');
+  expect(links.length).toBe(4);
+});
+```
+
+### 키보드 접근성 테스트
+
+```typescript
+it('should be keyboard accessible', async () => {
+  const { container, getByLabelText } = renderWithRouter(<ChildBottomNav />);
+
+  const results = await axe(container);
+  expect(results).toHaveNoViolations();
+
+  // 모든 링크가 키보드로 접근 가능해야 함
+  const homeLink = getByLabelText('홈');
+  expect(homeLink).not.toHaveAttribute('tabIndex', '-1');
+});
+
+it('should have proper focus styles', async () => {
+  const { container, getByLabelText } = renderWithRouter(<ChildBottomNav />);
+
+  const results = await axe(container);
+  expect(results).toHaveNoViolations();
+
+  const homeLink = getByLabelText('홈');
+  expect(homeLink.className).toContain('focus:outline-none');
+  expect(homeLink.className).toContain('focus:ring-2');
+});
+```
+
+### 접근성 테스트 체크리스트
+
+#### ✅ 필수 검증 항목
+
+1. **자동 검증**
+   - [ ] `axe(container)` 실행 및 위반 사항 0개 확인
+
+2. **ARIA 속성**
+   - [ ] `aria-label` (인터랙티브 요소)
+   - [ ] `aria-current` (활성 페이지/탭)
+   - [ ] `aria-hidden` (장식용 아이콘)
+   - [ ] `aria-invalid` (폼 에러 상태)
+   - [ ] `role` 속성 (banner, navigation 등)
+
+3. **키보드 접근성**
+   - [ ] `tabIndex` 검증 (접근 가능/불가능)
+   - [ ] 포커스 스타일 (`focus-visible:ring-2`)
+   - [ ] disabled 상태 처리
+
+4. **폼 요소**
+   - [ ] label과 input 연결 (`htmlFor`, `id`)
+   - [ ] 에러 메시지 연결 (`aria-describedby`)
+   - [ ] 필수 필드 표시 (`required`, `aria-required`)
+
+5. **semantic HTML**
+   - [ ] 적절한 HTML 요소 사용 (`<button>`, `<nav>`, `<header>`)
+   - [ ] 제목 계층 구조 (`<h1>` ~ `<h6>`)
+
+### 접근성 테스트 실행
+
+```bash
+# 모든 접근성 테스트 실행
+npm test -- --testPathPattern="a11y.test.tsx"
+
+# 특정 컴포넌트의 접근성 테스트
+npm test -- Button.a11y.test.tsx
+
+# 커버리지와 함께 실행
+npm test -- --testPathPattern="a11y.test.tsx" --coverage
+```
+
+### 주요 WCAG 기준
+
+- **WCAG 2.1 Level AA** 준수 목표
+- **색상 대비**: 4.5:1 이상 (일반 텍스트), 3:1 이상 (큰 텍스트)
+- **키보드 접근성**: 모든 기능을 키보드로 사용 가능
+- **포커스 표시**: 포커스된 요소가 명확하게 표시
+- **대체 텍스트**: 이미지와 아이콘에 적절한 alt 또는 aria-label
+
+### 참고 자료
+
+- [jest-axe GitHub](https://github.com/nickcolley/jest-axe)
+- [axe-core Rules](https://github.com/dequelabs/axe-core/blob/develop/doc/rule-descriptions.md)
+- [WCAG 2.1 Guidelines](https://www.w3.org/WAI/WCAG21/quickref/)
+- [ARIA Authoring Practices](https://www.w3.org/WAI/ARIA/apg/)
 
 ## 모킹 가이드
 
