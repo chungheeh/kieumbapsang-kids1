@@ -391,7 +391,7 @@
           15,
           16
         ],
-        "status": "pending",
+        "status": "done",
         "subtasks": []
       },
       {
@@ -420,8 +420,106 @@
           16,
           17
         ],
-        "status": "pending",
-        "subtasks": []
+        "status": "done",
+        "subtasks": [
+          {
+            "id": 1,
+            "title": "Test Basic React UI Components (Button, Card, Input, etc.)",
+            "description": "Write unit and snapshot tests for foundational UI components such as Button, Card, and Input using Jest and React Testing Library.",
+            "dependencies": [],
+            "details": "Render each component with various props, verify correct rendering, simulate user interactions (e.g., clicks, input changes), and use snapshot testing to detect UI regressions. Ensure accessibility attributes are present.",
+            "status": "done",
+            "testStrategy": "Automated tests: render with different props, simulate events, assert DOM output and snapshots."
+          },
+          {
+            "id": 2,
+            "title": "Test Kids Mode UI Components (ChildHeader, AchievementBadge, GrowthStats, etc.)",
+            "description": "Develop unit and integration tests for all Kids Mode-specific UI components, ensuring correct rendering and interaction.",
+            "dependencies": [
+              1
+            ],
+            "details": "Render each Kids Mode component with representative props and context. Simulate user actions (e.g., badge unlock, stats update) and verify UI updates. Use snapshot tests for visual consistency.",
+            "status": "done",
+            "testStrategy": "Automated tests: render with mock data, simulate interactions, assert DOM changes and snapshots."
+          },
+          {
+            "id": 3,
+            "title": "Test Mode Switching Logic and State Management",
+            "description": "Write integration tests for mode switching logic, ensuring correct state transitions and UI updates between modes.",
+            "dependencies": [
+              1,
+              2
+            ],
+            "details": "Simulate user actions that trigger mode changes (e.g., toggling Kids Mode). Assert that the correct UI and state are rendered for each mode. Mock context/state providers as needed.",
+            "status": "done",
+            "testStrategy": "Automated tests: simulate mode switch, assert state and UI, check for regressions."
+          },
+          {
+            "id": 4,
+            "title": "Test Achievements Calculation Logic",
+            "description": "Create unit tests for achievement calculation functions, verifying correct badge unlocks and progress computation.",
+            "dependencies": [
+              1
+            ],
+            "details": "Test achievement logic with various user data scenarios. Assert that correct achievements are unlocked and progress is calculated as expected. Mock dependencies as needed.",
+            "status": "done",
+            "testStrategy": "Automated tests: provide mock user data, assert achievement outputs, test edge cases."
+          },
+          {
+            "id": 5,
+            "title": "Test Nutrition Analysis and Imbalance Detection Logic",
+            "description": "Write unit tests for nutrition analysis functions, ensuring accurate detection of nutritional imbalances and correct progress calculations.",
+            "dependencies": [
+              1
+            ],
+            "details": "Provide mock nutrition data to analysis functions. Assert correct detection of deficiencies/excesses and progress metrics. Cover edge cases (e.g., missing data, extreme values).",
+            "status": "done",
+            "testStrategy": "Automated tests: mock nutrition input, assert analysis results, test edge cases."
+          },
+          {
+            "id": 6,
+            "title": "Test UserContext and Global State Management",
+            "description": "Develop integration tests for UserContext and global state, verifying correct propagation and updates across components.",
+            "dependencies": [
+              1,
+              2,
+              3
+            ],
+            "details": "Wrap components in mocked UserContext providers. Simulate state changes (e.g., login, profile update) and assert correct state propagation and UI updates.",
+            "status": "done",
+            "testStrategy": "Automated tests: mock context, simulate state changes, assert UI and state updates."
+          },
+          {
+            "id": 7,
+            "title": "Test Performance and Animation Smoothness",
+            "description": "Implement tests to measure rendering performance and animation smoothness, especially in Kids Mode UI and achievement unlock flows.",
+            "dependencies": [
+              2,
+              3,
+              4
+            ],
+            "details": "Use React Profiler and Jest performance assertions to measure render times. For animations, use jest timers and assert animation callbacks are triggered as expected. Optionally, use snapshot tests for animated states.",
+            "status": "done",
+            "testStrategy": "Automated tests: measure render times, assert animation callbacks, check for performance regressions."
+          },
+          {
+            "id": 8,
+            "title": "Review and Ensure >90% Test Coverage",
+            "description": "Run coverage analysis to ensure all critical logic and UI paths are tested, and add missing tests to achieve >90% coverage.",
+            "dependencies": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            "details": "Use Jest's coverage tools to identify untested code. Write additional tests for uncovered branches, edge cases, and error handling. Document coverage results.",
+            "status": "done",
+            "testStrategy": "Run `jest --coverage`, review report, add tests for uncovered lines/branches."
+          }
+        ]
       },
       {
         "id": 19,
@@ -444,7 +542,7 @@
         "dependencies": [
           19
         ],
-        "status": "pending",
+        "status": "done",
         "subtasks": []
       },
       {
@@ -457,7 +555,7 @@
         "dependencies": [
           19
         ],
-        "status": "pending",
+        "status": "done",
         "subtasks": []
       },
       {
@@ -470,7 +568,7 @@
         "dependencies": [
           19
         ],
-        "status": "pending",
+        "status": "done",
         "subtasks": []
       },
       {
@@ -483,7 +581,7 @@
         "dependencies": [
           22
         ],
-        "status": "pending",
+        "status": "done",
         "subtasks": []
       },
       {
@@ -497,7 +595,7 @@
           23,
           21
         ],
-        "status": "pending",
+        "status": "done",
         "subtasks": []
       },
       {
@@ -510,7 +608,7 @@
         "dependencies": [
           19
         ],
-        "status": "pending",
+        "status": "done",
         "subtasks": []
       },
       {
@@ -524,7 +622,7 @@
           19,
           25
         ],
-        "status": "pending",
+        "status": "done",
         "subtasks": []
       },
       {
@@ -537,8 +635,65 @@
         "dependencies": [
           26
         ],
-        "status": "pending",
-        "subtasks": []
+        "status": "done",
+        "subtasks": [
+          {
+            "id": 1,
+            "title": "Draft CONTRIBUTING.md Section Detailing TDD (RED-GREEN-REFACTOR)",
+            "description": "Add a clear section to CONTRIBUTING.md that explains the TDD workflow, emphasizing the RED-GREEN-REFACTOR cycle and expectations for all new features.",
+            "dependencies": [],
+            "details": "Summarize the TDD process: start with a failing test (RED), write minimal code to pass (GREEN), then refactor (REFACTOR). Include concise examples and reference authoritative guides. Ensure the section is easy to follow for both new and experienced contributors.",
+            "status": "done",
+            "testStrategy": "Review CONTRIBUTING.md for clarity and completeness. Ask a team member to follow the steps for a sample feature and provide feedback."
+          },
+          {
+            "id": 2,
+            "title": "Create or Update PR Template to Require Test Code",
+            "description": "Design a pull request template that prompts contributors to include tests for all new features and explicitly confirm TDD steps were followed.",
+            "dependencies": [
+              1
+            ],
+            "details": "Add checklist items to the PR template: 'Have you written tests before implementation?', 'Does your PR include both code and corresponding tests?', and 'Did you follow the RED-GREEN-REFACTOR cycle?'. Place the template in .github/pull_request_template.md.",
+            "status": "done",
+            "testStrategy": "Open a test PR and verify that the template appears and prompts for TDD compliance. Confirm that contributors cannot easily skip the checklist."
+          },
+          {
+            "id": 3,
+            "title": "Integrate GitHub Action to Block PRs Without Tests",
+            "description": "Set up a GitHub Action that checks for the presence of test files or test code in PRs and blocks merges if missing.",
+            "dependencies": [
+              2
+            ],
+            "details": "Configure a workflow in .github/workflows/ that scans PR diffs for test file changes (e.g., files in __tests__ or *.test.*). Optionally, use community actions or write a custom script. Ensure the action fails if no new or updated tests are detected when code changes are present.",
+            "status": "done",
+            "testStrategy": "Submit PRs with and without test changes. Confirm that PRs without tests are blocked and those with tests pass the check."
+          },
+          {
+            "id": 4,
+            "title": "Document TDD Best Practices and Common Mistakes",
+            "description": "Create a TDD guide (e.g., TDD_GUIDE.md) summarizing best practices, common pitfalls, and references to expert resources like Kent C. Dodds.",
+            "dependencies": [
+              1
+            ],
+            "details": "Include practical tips for effective TDD, such as writing small, focused tests, avoiding over-specification, and iterating quickly. List common mistakes (e.g., skipping refactor, writing tests after code). Link to external guides for deeper learning.",
+            "status": "done",
+            "testStrategy": "Have team members read the guide and answer a short quiz or checklist to confirm understanding. Gather feedback for improvements."
+          },
+          {
+            "id": 5,
+            "title": "Educate Team on TDD Workflow and Enforcement",
+            "description": "Conduct a team session or distribute materials to ensure all members understand the TDD workflow, enforcement mechanisms, and available documentation.",
+            "dependencies": [
+              1,
+              2,
+              3,
+              4
+            ],
+            "details": "Host a workshop or share a recorded walkthrough covering the new CONTRIBUTING.md section, PR template, GitHub Action, and TDD guide. Address questions and demonstrate the workflow with a live coding example.",
+            "status": "done",
+            "testStrategy": "Survey team members post-session to assess understanding. Monitor subsequent PRs for improved TDD adherence."
+          }
+        ]
       },
       {
         "id": 28,
@@ -550,7 +705,7 @@
         "dependencies": [
           22
         ],
-        "status": "pending",
+        "status": "done",
         "subtasks": []
       },
       {
@@ -578,7 +733,60 @@
           26
         ],
         "status": "pending",
-        "subtasks": []
+        "subtasks": [
+          {
+            "id": 1,
+            "title": "Integrate React Profiler into Key Components",
+            "description": "Wrap selected high-impact components with the React Profiler to capture render timing and performance data.",
+            "dependencies": [],
+            "details": "Identify components with complex logic or frequent updates. Import and use the React Profiler component, providing a unique id and an onRender callback to log or store render metrics. Ensure React version is 16.5 or later. Optionally, install the React Developer Tools extension for interactive profiling.[1][3]",
+            "status": "done",
+            "testStrategy": "Verify profiler callback is triggered on component renders and logs timing data as expected."
+          },
+          {
+            "id": 2,
+            "title": "Analyze Profiler Data and Identify Bottlenecks",
+            "description": "Review profiler output to detect unnecessary renders and slow components.",
+            "dependencies": [
+              1
+            ],
+            "details": "Use the Profiler callback logs or the React DevTools Profiler tab to inspect render durations, flamegraphs, and ranked views. Focus on components with high actualDuration or frequent re-renders. Document components or interactions with performance issues.[2][3]\n<info added on 2025-11-01T16:05:08.098Z>\nPERFORMANCE_ANALYSIS.md 및 PERFORMANCE_ISSUES_IDENTIFIED.md 문서를 작성하여 성능 분석 결과와 주요 병목 현상, 코드 문제를 정리함. 실시간 분석 가이드에는 window.__PERFORMANCE_COLLECTOR__ API 활용법, 브라우저 콘솔에서의 메트릭 조회, React DevTools Profiler 사용법, 성능 문제 패턴 및 해결 워크플로우가 포함됨. 정적 코드 분석 결과로 총 8개의 성능 문제가 식별되었으며, 주요 컴포넌트별로 상세 내역을 기록함. 최적화 우선순위는 PieChart 데이터, 주간 데이터, MealCard memo 적용(높음), 가맹점 목록 및 영양소 비교 데이터, Meals 인라인 객체(중간), 인라인 콜백 함수(낮음)로 분류됨. 다음 단계에서 이 우선순위에 따라 최적화를 적용할 예정임.\n</info added on 2025-11-01T16:05:08.098Z>",
+            "status": "done",
+            "testStrategy": "Confirm that profiler data highlights slow or frequently re-rendering components; document findings."
+          },
+          {
+            "id": 3,
+            "title": "Apply Performance Optimizations",
+            "description": "Optimize identified bottlenecks using memoization, code splitting, and other React best practices.",
+            "dependencies": [
+              2
+            ],
+            "details": "Implement React.memo, useMemo, and useCallback where appropriate to reduce unnecessary renders. Use React.lazy and Suspense for code splitting and lazy loading of heavy components. Refactor or restructure components as needed to improve performance.[2][4][6]",
+            "status": "in-progress",
+            "testStrategy": "Re-profile optimized components to verify reduced render times and fewer unnecessary renders."
+          },
+          {
+            "id": 4,
+            "title": "Set Up and Run Bundle Analysis",
+            "description": "Integrate and execute bundle analysis tools to monitor and optimize JavaScript bundle size.",
+            "dependencies": [],
+            "details": "Install and configure webpack-bundle-analyzer (e.g., version ^4.8.0). Run the analyzer to generate bundle reports. Identify large dependencies or code splits that can be optimized. Document bundle size before and after optimizations.",
+            "status": "done",
+            "testStrategy": "Validate that bundle analysis reports are generated and reflect changes after optimizations."
+          },
+          {
+            "id": 5,
+            "title": "Document Findings, Optimizations, and Add Performance Assertions",
+            "description": "Summarize profiling and bundle analysis results, describe optimizations, and add performance assertions to tests where feasible.",
+            "dependencies": [
+              3,
+              4
+            ],
+            "details": "Create documentation outlining profiling findings, bottlenecks, and applied optimizations. Add performance assertions to automated tests (e.g., render time thresholds, bundle size limits). Ensure documentation is accessible to the team.",
+            "status": "pending",
+            "testStrategy": "Review documentation for completeness and clarity. Run tests to ensure performance assertions are enforced."
+          }
+        ]
       },
       {
         "id": 31,
@@ -596,7 +804,7 @@
     ],
     "metadata": {
       "created": "2025-10-31T15:55:24.820Z",
-      "updated": "2025-11-01T04:47:42.776Z",
+      "updated": "2025-11-01T16:05:32.299Z",
       "description": "Tasks for master context"
     }
   }

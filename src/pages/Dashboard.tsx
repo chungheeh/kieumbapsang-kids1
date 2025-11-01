@@ -1,4 +1,4 @@
-import React, { Profiler } from 'react';
+import React, { Profiler, useMemo, useCallback } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { useNavigate } from 'react-router-dom';
 import { Card, CardHeader, CardTitle, CardContent } from '../components/ui/Card';
@@ -72,6 +72,46 @@ export const DashboardPage: React.FC = () => {
     queryFn: fetchDashboardData,
   });
 
+  // 영양소 비율 데이터 메모이제이션 (PieChart용)
+  const nutritionData = useMemo(() => [
+    { name: '탄수화물', value: 60, color: '#3B82F6' },
+    { name: '단백질', value: 20, color: '#10B981' },
+    { name: '지방', value: 20, color: '#F59E0B' }
+  ], []);
+
+  // 근처 가맹점 데이터 메모이제이션
+  const nearbyStores = useMemo(() => [
+    {
+      id: 1,
+      name: '키즈 키친',
+      address: '서대문구 연희동 123-45',
+      tel: '02-1234-5678',
+      district: '서대문구',
+      dong: '연희동'
+    },
+    {
+      id: 2,
+      name: '영양만점 식당',
+      address: '서대문구 창천동 56-78',
+      tel: '02-2345-6789',
+      district: '서대문구',
+      dong: '창천동'
+    },
+    {
+      id: 3,
+      name: '성장맘 레스토랑',
+      address: '서대문구 대현동 90-12',
+      tel: '02-3456-7890',
+      district: '서대문구',
+      dong: '대현동'
+    }
+  ], []);
+
+  // 가맹점 클릭 핸들러 메모이제이션
+  const handleStoreClick = useCallback(() => {
+    navigate('/stores');
+  }, [navigate]);
+
   if (isLoading) {
     return <div className="p-8 text-center">로딩 중...</div>;
   }
@@ -110,22 +150,14 @@ export const DashboardPage: React.FC = () => {
                   <ResponsiveContainer width="100%" height="100%">
                     <PieChart>
                       <Pie
-                        data={[
-                          { name: '탄수화물', value: 60, color: '#3B82F6' },
-                          { name: '단백질', value: 20, color: '#10B981' },
-                          { name: '지방', value: 20, color: '#F59E0B' }
-                        ]}
+                        data={nutritionData}
                         cx="50%"
                         cy="50%"
                         innerRadius={50}
                         outerRadius={70}
                         dataKey="value"
                       >
-                        {[
-                          { name: '탄수화물', color: '#3B82F6' },
-                          { name: '단백질', color: '#10B981' },
-                          { name: '지방', color: '#F59E0B' }
-                        ].map((entry, index) => (
+                        {nutritionData.map((entry, index) => (
                           <Cell key={`cell-${index}`} fill={entry.color} />
                         ))}
                       </Pie>
@@ -175,32 +207,7 @@ export const DashboardPage: React.FC = () => {
           </CardHeader>
           <CardContent className="pt-0">
             <div className="space-y-4">
-              {[
-                {
-                  id: 1,
-                  name: '키즈 키친',
-                  address: '서대문구 연희동 123-45',
-                  tel: '02-1234-5678',
-                  district: '서대문구',
-                  dong: '연희동'
-                },
-                {
-                  id: 2,
-                  name: '영양만점 식당',
-                  address: '서대문구 창천동 56-78',
-                  tel: '02-2345-6789',
-                  district: '서대문구',
-                  dong: '창천동'
-                },
-                {
-                  id: 3,
-                  name: '성장맘 레스토랑',
-                  address: '서대문구 대현동 90-12',
-                  tel: '02-3456-7890',
-                  district: '서대문구',
-                  dong: '대현동'
-                }
-              ].map((store) => (
+              {nearbyStores.map((store) => (
                 <motion.div
                   key={store.id}
                   className="flex items-center p-3 bg-gray-50 rounded-lg hover:bg-gray-100 transition-colors cursor-pointer"
@@ -209,9 +216,7 @@ export const DashboardPage: React.FC = () => {
                   initial={{ opacity: 0, y: 20 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.5, delay: 0.1 }}
-                  onClick={() => {
-                    navigate('/stores');
-                  }}
+                  onClick={handleStoreClick}
                 >
                   <div className="flex-1">
                     <div className="flex items-center justify-between">

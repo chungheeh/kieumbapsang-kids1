@@ -1,4 +1,4 @@
-import React, { useState, useEffect, Profiler } from 'react';
+import React, { useState, useEffect, Profiler, useMemo, useCallback } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useSearchParams } from 'react-router-dom';
 import { MealCard, Meal } from '../features/meals/components/MealCard';
@@ -56,39 +56,66 @@ export const MealsPage: React.FC = () => {
   const selectedDateMeals = getMealsByDate(selectedDate);
 
   // 어제 날짜의 식사 기록 가져오기
-  const yesterday = new Date(selectedDate);
-  yesterday.setDate(yesterday.getDate() - 1);
+  const yesterday = useMemo(() => {
+    const date = new Date(selectedDate);
+    date.setDate(date.getDate() - 1);
+    return date;
+  }, [selectedDate]);
+
   const yesterdayMeals = getMealsByDate(yesterday);
 
-  const handleDeleteConfirm = () => {
+  // 식사 데이터에 기본 시간 추가 (메모이제이션)
+  const selectedDateMealsWithTime = useMemo(
+    () => selectedDateMeals.map(meal => ({
+      ...meal,
+      time: meal.time || '12:00'
+    })),
+    [selectedDateMeals]
+  );
+
+  const yesterdayMealsWithTime = useMemo(
+    () => yesterdayMeals.map(meal => ({
+      ...meal,
+      time: meal.time || '12:00'
+    })),
+    [yesterdayMeals]
+  );
+
+  // 삭제 확인 핸들러 메모이제이션
+  const handleDeleteConfirm = useCallback(() => {
     if (mealToDelete) {
       const date = selectedDateMeals.includes(mealToDelete) ? selectedDate : yesterday;
       deleteMeal(date, mealToDelete.id);
       setMealToDelete(null);
     }
-  };
+  }, [mealToDelete, selectedDateMeals, selectedDate, yesterday, deleteMeal]);
 
-  const handleDelete = (meal: Meal) => {
+  // 삭제 핸들러 메모이제이션
+  const handleDelete = useCallback((meal: Meal) => {
     setMealToDelete(meal);
-  };
+  }, []);
 
-  const handleEdit = (meal: Meal) => {
+  // 수정 핸들러 메모이제이션
+  const handleEdit = useCallback((meal: Meal) => {
     setSelectedMeal(meal);
     setIsAddModalOpen(true);
-  };
+  }, []);
 
-  const handleModalClose = () => {
+  // 모달 닫기 핸들러 메모이제이션
+  const handleModalClose = useCallback(() => {
     setIsAddModalOpen(false);
     setSelectedMeal(null);
-  };
+  }, []);
 
-  const handleMealUpdate = (updatedMeal: Meal) => {
+  // 식사 업데이트 핸들러 메모이제이션
+  const handleMealUpdate = useCallback((updatedMeal: Meal) => {
     if (selectedMeal) {
       const date = selectedDateMeals.includes(selectedMeal) ? selectedDate : yesterday;
       updateMeal(date, selectedMeal.id, updatedMeal);
     }
-    handleModalClose();
-  };
+    setIsAddModalOpen(false);
+    setSelectedMeal(null);
+  }, [selectedMeal, selectedDateMeals, selectedDate, yesterday, updateMeal]);
 
   const formatDate = (date: Date) => {
     const today = new Date();
@@ -185,8 +212,8 @@ export const MealsPage: React.FC = () => {
                 <h2 className="text-lg font-semibold">{formatDate(selectedDate)}의 식사</h2>
               </div>
               <div className="divide-y divide-gray-100">
-                {selectedDateMeals.length > 0 ? (
-                  selectedDateMeals.map((meal) => (
+                {selectedDateMealsWithTime.length > 0 ? (
+                  selectedDateMealsWithTime.map((meal) => (
                     <motion.div
                       key={meal.id}
                       initial={{ opacity: 0, y: 10 }}
@@ -195,13 +222,10 @@ export const MealsPage: React.FC = () => {
                       transition={{ duration: 0.3 }}
                     >
                       <MealCard
-                        meal={{
-                          ...meal,
-                          time: meal.time || '12:00' // 기본값 설정
-                        }}
+                        meal={meal}
                         accentColor="text-emerald-500"
-                        onDelete={() => handleDelete(meal)}
-                        onEdit={() => handleEdit(meal)}
+                        onDelete={handleDelete}
+                        onEdit={handleEdit}
                       />
                     </motion.div>
                   ))
@@ -228,8 +252,8 @@ export const MealsPage: React.FC = () => {
                 <h2 className="text-lg font-semibold">{formatDate(yesterday)}의 식사</h2>
               </div>
               <div className="divide-y divide-gray-100">
-                {yesterdayMeals.length > 0 ? (
-                  yesterdayMeals.map((meal) => (
+                {yesterdayMealsWithTime.length > 0 ? (
+                  yesterdayMealsWithTime.map((meal) => (
                     <motion.div
                       key={meal.id}
                       initial={{ opacity: 0, y: 10 }}
@@ -238,13 +262,10 @@ export const MealsPage: React.FC = () => {
                       transition={{ duration: 0.3 }}
                     >
                       <MealCard
-                        meal={{
-                          ...meal,
-                          time: meal.time || '12:00' // 기본값 설정
-                        }}
+                        meal={meal}
                         accentColor="text-emerald-500"
-                        onDelete={() => handleDelete(meal)}
-                        onEdit={() => handleEdit(meal)}
+                        onDelete={handleDelete}
+                        onEdit={handleEdit}
                       />
                     </motion.div>
                   ))

@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, memo } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 
 type NutrientRowProps = {
@@ -8,11 +8,12 @@ type NutrientRowProps = {
   indent?: boolean;
 };
 
-const NutrientRow: React.FC<NutrientRowProps> = ({ 
-  label, 
-  amount, 
-  percentage, 
-  indent = false 
+// NutrientRow 컴포넌트도 memo로 최적화
+const NutrientRow = memo<NutrientRowProps>(({
+  label,
+  amount,
+  percentage,
+  indent = false
 }) => (
   <div className={`flex items-center justify-between p-2 ${indent ? 'pl-6' : ''}`}>
     <span className="text-sm">{label}</span>
@@ -23,7 +24,7 @@ const NutrientRow: React.FC<NutrientRowProps> = ({
       )}
     </div>
   </div>
-);
+));
 
 export type Meal = {
   id: string;
@@ -50,11 +51,12 @@ type MealCardProps = {
   onEdit: (meal: Meal) => void;
 };
 
-export const MealCard: React.FC<MealCardProps> = ({ 
-  meal, 
-  accentColor, 
+// MealCard를 memo로 감싸서 불필요한 재렌더링 방지
+export const MealCard = memo<MealCardProps>(({
+  meal,
+  accentColor,
   onDelete,
-  onEdit 
+  onEdit
 }) => {
   const [isExpanded, setIsExpanded] = useState(false);
 
@@ -253,4 +255,14 @@ export const MealCard: React.FC<MealCardProps> = ({
       </AnimatePresence>
     </motion.div>
   );
-};
+}, (prevProps, nextProps) => {
+  // 커스텀 비교 함수: meal의 핵심 데이터만 비교하여 최적화
+  return (
+    prevProps.meal.id === nextProps.meal.id &&
+    prevProps.meal.name === nextProps.meal.name &&
+    prevProps.meal.calories === nextProps.meal.calories &&
+    prevProps.meal.amount === nextProps.meal.amount &&
+    prevProps.accentColor === nextProps.accentColor
+    // onDelete, onEdit는 함수이므로 비교하지 않음
+  );
+});

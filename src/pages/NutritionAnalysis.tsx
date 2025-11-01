@@ -1,4 +1,4 @@
-import React, { useState, useEffect, Profiler } from 'react';
+import React, { useState, useEffect, Profiler, useMemo } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Card, CardHeader, CardTitle, CardContent } from '../components/ui/Card';
 import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, BarChart, Bar, Cell } from 'recharts';
@@ -49,27 +49,27 @@ export const NutritionAnalysisPage: React.FC = () => {
   const bmiStatus = getBMIStatus(bmi);
   const bmiColor = getBMIColor(bmi);
 
-  // BMI 범위 데이터
-  const bmiRanges = [
+  // BMI 범위 데이터 (bmi 값에 따라 재계산)
+  const bmiRanges = useMemo(() => [
     { range: '저체중', min: 0, max: 18.5, current: bmi <= 18.5 ? bmi : null },
     { range: '정상', min: 18.5, max: 23, current: bmi > 18.5 && bmi <= 23 ? bmi : null },
     { range: '과체중', min: 23, max: 25, current: bmi > 23 && bmi <= 25 ? bmi : null },
     { range: '비만', min: 25, max: 35, current: bmi > 25 ? bmi : null },
-  ];
+  ], [bmi]);
 
-  // 임시 데이터
-  const weeklyData = [
-    { day: '월', protein: 75, carbs: 240, fat: 63, '단백질': 75, '탄수화물': 240, '지방': 63 },
-    { day: '화', protein: 82, carbs: 250, fat: 70, '단백질': 82, '탄수화물': 250, '지방': 70 },
-    { day: '수', protein: 76, carbs: 235, fat: 64, '단백질': 76, '탄수화물': 235, '지방': 64 },
-    { day: '목', protein: 85, carbs: 255, fat: 72, '단백질': 85, '탄수화물': 255, '지방': 72 },
-    { day: '금', protein: 80, carbs: 248, fat: 68, '단백질': 80, '탄수화물': 248, '지방': 68 },
-    { day: '토', protein: 70, carbs: 230, fat: 61, '단백질': 70, '탄수화물': 230, '지방': 61 },
-    { day: '일', protein: 78, carbs: 244, fat: 66, '단백질': 78, '탄수화물': 244, '지방': 66 },
-  ];
+  // 주간 데이터 메모이제이션 (중복 키 제거)
+  const weeklyData = useMemo(() => [
+    { day: '월', 단백질: 75, 탄수화물: 240, 지방: 63 },
+    { day: '화', 단백질: 82, 탄수화물: 250, 지방: 70 },
+    { day: '수', 단백질: 76, 탄수화물: 235, 지방: 64 },
+    { day: '목', 단백질: 85, 탄수화물: 255, 지방: 72 },
+    { day: '금', 단백질: 80, 탄수화물: 248, 지방: 68 },
+    { day: '토', 단백질: 70, 탄수화물: 230, 지방: 61 },
+    { day: '일', 단백질: 78, 탄수화물: 244, 지방: 66 },
+  ], []);
 
-  // 영양소 섭취량 비교 데이터 (권장량 대비)
-  const nutritionComparisonData = [
+  // 영양소 섭취량 비교 데이터 메모이제이션 (권장량 대비)
+  const nutritionComparisonData = useMemo(() => [
     {
       name: '칼로리',
       current: 1850,
@@ -118,7 +118,7 @@ export const NutritionAnalysisPage: React.FC = () => {
       color: '#EF4444',
       status: '과다'
     },
-  ];
+  ], []);
 
   const getStatusColor = (status: string) => {
     switch(status) {
