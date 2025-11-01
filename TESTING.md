@@ -11,6 +11,7 @@
 - [통합 테스트 (Integration Tests)](#통합-테스트-integration-tests)
 - [UI 컴포넌트 테스트](#ui-컴포넌트-테스트)
 - [접근성 테스트 (Accessibility Tests)](#접근성-테스트-accessibility-tests)
+- [E2E 테스트 (End-to-End Tests)](#e2e-테스트-end-to-end-tests)
 - [모킹 가이드](#모킹-가이드)
 - [테스트 템플릿](#테스트-템플릿)
 - [테스트 실행](#테스트-실행)
@@ -1059,6 +1060,831 @@ describe('AsyncComponent', () => {
   });
 });
 ```
+
+## E2E 테스트 (End-to-End Tests)
+
+E2E 테스트는 사용자 플로우를 처음부터 끝까지 검증하는 테스트입니다. 이 프로젝트에서는 **Cypress**를 1순위로 권장하며, 크로스 브라우저 및 모바일 테스트가 필요한 경우 **Playwright**를 대안으로 고려할 수 있습니다.
+
+### 도구 비교 및 선택
+
+자세한 비교 분석은 [E2E Testing Evaluation](./docs/E2E_TESTING_EVALUATION.md)을 참조하세요.
+
+- **1순위 권장: Cypress**
+  - React 19.1과 완벽 호환
+  - 실시간 리로드 및 Time Travel Debugging
+  - 직관적인 API와 낮은 학습 곡선
+  - 기존 MSW와 유사한 네트워크 모킹
+
+- **2순위 대안: Playwright**
+  - 크로스 브라우저 테스트 (Chrome, Firefox, Safari)
+  - 모바일 에뮬레이션 및 터치 제스처 지원
+  - 병렬 실행 성능 우수 (무료)
+  - Headless 모드 CI/CD 최적화
+
+### Cypress 설치 및 설정
+
+#### 1. 설치
+
+```bash
+# Cypress 설치
+npm install --save-dev cypress@^13.0.0
+
+# TypeScript 지원
+npm install --save-dev @cypress/webpack-preprocessor ts-loader
+
+# Accessibility 테스트
+npm install --save-dev cypress-axe axe-core
+```
+
+#### 2. 초기화
+
+```bash
+# Cypress 설정 파일 및 디렉토리 생성
+npx cypress open
+```
+
+실행 후 자동으로 생성되는 디렉토리:
+```
+cypress/
+├── e2e/              # E2E 테스트 파일
+├── fixtures/         # 테스트 데이터
+├── support/          # 커스텀 명령어 및 설정
+└── downloads/        # 다운로드 파일
+```
+
+#### 3. Cypress 설정 (cypress.config.ts)
+
+프로젝트 루트에 `cypress.config.ts` 생성:
+
+```typescript
+import { defineConfig } from 'cypress';
+
+export default defineConfig({
+  e2e: {
+    // 베이스 URL 설정
+    baseUrl: 'http://localhost:3000',
+
+    // 뷰포트 크기 (모바일 우선)
+    viewportWidth: 375,
+    viewportHeight: 667,
+
+    // 재시도 설정
+    retries: {
+      runMode: 2,    // CI에서 2번 재시도
+      openMode: 0    // 로컬에서는 재시도 없음
+    },
+
+    // 테스트 파일 패턴
+    specPattern: 'cypress/e2e/**/*.cy.{js,jsx,ts,tsx}',
+
+    // 비디오 녹화 (실패 시만)
+    video: true,
+    videoCompression: 32,
+    videosFolder: 'cypress/videos',
+
+    // 스크린샷 설정
+    screenshotOnRunFailure: true,
+    screenshotsFolder: 'cypress/screenshots',
+
+    // 타임아웃 설정
+    defaultCommandTimeout: 10000,
+    pageLoadTimeout: 30000,
+
+    setupNodeEvents(on, config) {
+      // 플러그인 로드
+      return config;
+    },
+  },
+
+  // 컴포넌트 테스트 설정 (선택 사항)
+  component: {
+    devServer: {
+      framework: 'react',
+      bundler: 'webpack',
+    },
+    specPattern: 'src/**/*.cy.{js,jsx,ts,tsx}',
+  },
+});
+```
+
+#### 4. TypeScript 지원 (cypress/tsconfig.json)
+
+```json
+{
+  "compilerOptions": {
+    "target": "ES2020",
+    "lib": ["ES2020", "DOM"],
+    "types": ["cypress", "node"],
+    "moduleResolution": "node",
+    "resolveJsonModule": true,
+    "esModuleInterop": true,
+    "strict": true
+  },
+  "include": [
+    "**/*.ts",
+    "**/*.tsx"
+  ]
+}
+```
+
+#### 5. 커스텀 명령어 설정 (cypress/support/commands.ts)
+
+```typescript
+/// <reference types="cypress" />
+
+// Google OAuth 로그인 Mock
+Cypress.Commands.add('loginWithGoogle', (user = {
+  name: '테스트 사용자',
+  email: 'test@example.com',
+  googleId: 'mock-google-id-12345'
+}) => {
+  cy.intercept('POST', '**/auth/google/callback', {
+    statusCode: 200,
+    body: {
+      token: 'mock-jwt-token',
+      user: user
+    }
+  }).as('googleAuth');
+
+  cy.visit('/login');
+  cy.get('[data-testid="google-login-btn"]').click();
+  cy.wait('@googleAuth');
+});
+
+// 접근성 테스트
+import 'cypress-axe';
+
+Cypress.Commands.add('checkA11y', (context?: string | Node, options?: any) => {
+  cy.injectAxe();
+  cy.checkA11y(context, {
+    runOnly: ['wcag2a', 'wcag2aa'],
+    ...options
+  });
+});
+
+// TypeScript 타입 선언
+declare global {
+  namespace Cypress {
+    interface Chainable {
+      loginWithGoogle(user?: { name: string; email: string; googleId: string }): Chainable<void>;
+      checkA11y(context?: string | Node, options?: any): Chainable<void>;
+    }
+  }
+}
+
+export {};
+```
+
+#### 6. E2E 테스트 예제 (cypress/e2e/login.cy.ts)
+
+```typescript
+describe('Login Flow', () => {
+  beforeEach(() => {
+    // 로컬스토리지 및 쿠키 초기화
+    cy.clearLocalStorage();
+    cy.clearCookies();
+  });
+
+  it('should login with Google and navigate to dashboard', () => {
+    // Google OAuth Mock
+    cy.intercept('POST', '**/auth/google/callback', {
+      statusCode: 200,
+      body: {
+        token: 'mock-jwt-token',
+        user: {
+          name: '테스트 사용자',
+          email: 'test@example.com'
+        }
+      }
+    }).as('googleAuth');
+
+    // Start 페이지 방문
+    cy.visit('/');
+    cy.contains('시작하기').click();
+
+    // Login 페이지
+    cy.url().should('include', '/login');
+    cy.get('[data-testid="google-login-btn"]').click();
+
+    // OAuth 완료 대기
+    cy.wait('@googleAuth');
+
+    // Additional Info 페이지로 이동
+    cy.url().should('include', '/additional-info');
+
+    // 추가 정보 입력
+    cy.get('input[name="name"]').type('테스트 사용자');
+    cy.get('input[name="birthDate"]').type('2010-01-15');
+    cy.get('input[name="height"]').type('145');
+    cy.get('input[name="weight"]').type('38');
+    cy.get('button[type="submit"]').click();
+
+    // Dashboard로 이동 확인
+    cy.url().should('include', '/home');
+    cy.contains('테스트 사용자').should('be.visible');
+  });
+
+  it('should have no accessibility violations on login page', () => {
+    cy.visit('/login');
+    cy.checkA11y();
+  });
+});
+```
+
+#### 7. 식사 추가 테스트 예제 (cypress/e2e/meal-tracking.cy.ts)
+
+```typescript
+describe('Meal Tracking Flow', () => {
+  beforeEach(() => {
+    // 로그인 상태로 시작
+    cy.loginWithGoogle();
+    cy.visit('/home');
+  });
+
+  it('should add a new meal and see it in the meal list', () => {
+    // FAB 버튼 클릭
+    cy.get('[data-testid="add-meal-fab"]').click();
+
+    // 식사 정보 입력
+    cy.get('select[name="mealType"]').select('점심');
+    cy.get('input[name="date"]').type('2025-11-02');
+    cy.get('input[name="time"]').type('12:30');
+
+    // 음식 항목 추가
+    cy.get('[data-testid="add-food-btn"]').click();
+    cy.get('input[name="foodName"]').type('현미밥');
+    cy.get('input[name="amount"]').type('210');
+    cy.get('select[name="unit"]').select('g');
+
+    // 저장
+    cy.get('button[type="submit"]').click();
+
+    // 성공 토스트 확인
+    cy.contains('식사가 추가되었습니다').should('be.visible');
+
+    // Meals 페이지에서 확인
+    cy.visit('/meals');
+    cy.contains('현미밥').should('be.visible');
+    cy.contains('210g').should('be.visible');
+  });
+
+  it('should display nutrition analysis chart', () => {
+    cy.visit('/stats');
+
+    // 차트 렌더링 확인
+    cy.get('canvas').should('be.visible');
+
+    // 영양소 데이터 표시 확인
+    cy.contains('칼로리').should('be.visible');
+    cy.contains('단백질').should('be.visible');
+    cy.contains('탄수화물').should('be.visible');
+
+    // 접근성 검증
+    cy.checkA11y();
+  });
+});
+```
+
+#### 8. 실행 명령어
+
+package.json에 스크립트 추가:
+
+```json
+{
+  "scripts": {
+    "cypress:open": "cypress open",
+    "cypress:run": "cypress run",
+    "cypress:run:chrome": "cypress run --browser chrome",
+    "cypress:run:firefox": "cypress run --browser firefox",
+    "test:e2e": "start-server-and-test start http://localhost:3000 cypress:run"
+  }
+}
+```
+
+```bash
+# Interactive 모드 (개발 시 권장)
+npm run cypress:open
+
+# Headless 모드 (CI/CD)
+npm run cypress:run
+
+# 특정 브라우저
+npm run cypress:run:chrome
+
+# 앱 시작 + E2E 테스트 실행
+npm run test:e2e
+```
+
+---
+
+### Playwright 설치 및 설정
+
+#### 1. 설치
+
+```bash
+# Playwright 설치 (브라우저 자동 설치 포함)
+npm install --save-dev @playwright/test@^1.43.0
+
+# 브라우저 설치 (Chrome, Firefox, WebKit)
+npx playwright install
+
+# 의존성만 설치 (이미 설치된 경우)
+npx playwright install-deps
+```
+
+#### 2. 초기화
+
+```bash
+# Playwright 설정 파일 생성
+npx playwright init
+```
+
+생성되는 파일/디렉토리:
+```
+tests/                     # E2E 테스트 파일
+tests-examples/            # 예제 테스트
+playwright.config.ts       # 설정 파일
+```
+
+#### 3. Playwright 설정 (playwright.config.ts)
+
+```typescript
+import { defineConfig, devices } from '@playwright/test';
+
+export default defineConfig({
+  // 테스트 디렉토리
+  testDir: './tests',
+
+  // 병렬 실행 설정
+  fullyParallel: true,
+
+  // CI에서만 재시도
+  retries: process.env.CI ? 2 : 0,
+
+  // 워커 수 (병렬 처리)
+  workers: process.env.CI ? 1 : undefined,
+
+  // Reporter 설정
+  reporter: [
+    ['html'],
+    ['list'],
+    ['junit', { outputFile: 'test-results/junit.xml' }]
+  ],
+
+  // 공통 설정
+  use: {
+    // 베이스 URL
+    baseURL: 'http://localhost:3000',
+
+    // 스크린샷 (실패 시만)
+    screenshot: 'only-on-failure',
+
+    // 비디오 녹화 (실패 시만)
+    video: 'retain-on-failure',
+
+    // Trace (실패 시 디버깅용)
+    trace: 'on-first-retry',
+  },
+
+  // 프로젝트별 설정 (브라우저/디바이스)
+  projects: [
+    {
+      name: 'chromium',
+      use: { ...devices['Desktop Chrome'] },
+    },
+    {
+      name: 'firefox',
+      use: { ...devices['Desktop Firefox'] },
+    },
+    {
+      name: 'webkit',
+      use: { ...devices['Desktop Safari'] },
+    },
+    {
+      name: 'Mobile Chrome',
+      use: { ...devices['Pixel 5'] },
+    },
+    {
+      name: 'Mobile Safari',
+      use: { ...devices['iPhone 12'] },
+    },
+  ],
+
+  // 개발 서버 자동 시작
+  webServer: {
+    command: 'npm start',
+    url: 'http://localhost:3000',
+    reuseExistingServer: !process.env.CI,
+    timeout: 120000,
+  },
+});
+```
+
+#### 4. Playwright Fixtures (tests/fixtures.ts)
+
+```typescript
+import { test as base } from '@playwright/test';
+
+type TestUser = {
+  name: string;
+  email: string;
+  googleId: string;
+};
+
+// 커스텀 픽스처 정의
+export const test = base.extend<{
+  authenticatedPage: any;
+}>({
+  authenticatedPage: async ({ page }, use) => {
+    // Google OAuth Mock
+    await page.route('**/auth/google/callback', (route) => {
+      route.fulfill({
+        status: 200,
+        contentType: 'application/json',
+        body: JSON.stringify({
+          token: 'mock-jwt-token',
+          user: {
+            name: '테스트 사용자',
+            email: 'test@example.com',
+            googleId: 'mock-google-id-12345'
+          }
+        })
+      });
+    });
+
+    await page.goto('/login');
+    await page.click('[data-testid="google-login-btn"]');
+    await page.waitForURL('**/home');
+
+    await use(page);
+  },
+});
+
+export { expect } from '@playwright/test';
+```
+
+#### 5. E2E 테스트 예제 (tests/login.spec.ts)
+
+```typescript
+import { test, expect } from '@playwright/test';
+
+test.describe('Login Flow', () => {
+  test.beforeEach(async ({ page }) => {
+    // 스토리지 초기화
+    await page.context().clearCookies();
+  });
+
+  test('should login with Google and navigate to dashboard', async ({ page }) => {
+    // Google OAuth Mock
+    await page.route('**/auth/google/callback', (route) => {
+      route.fulfill({
+        status: 200,
+        contentType: 'application/json',
+        body: JSON.stringify({
+          token: 'mock-jwt-token',
+          user: {
+            name: '테스트 사용자',
+            email: 'test@example.com'
+          }
+        })
+      });
+    });
+
+    // Start 페이지 방문
+    await page.goto('/');
+    await page.click('text=시작하기');
+
+    // Login 페이지
+    await expect(page).toHaveURL(/.*login/);
+    await page.click('[data-testid="google-login-btn"]');
+
+    // Additional Info 페이지
+    await expect(page).toHaveURL(/.*additional-info/);
+
+    // 추가 정보 입력
+    await page.fill('input[name="name"]', '테스트 사용자');
+    await page.fill('input[name="birthDate"]', '2010-01-15');
+    await page.fill('input[name="height"]', '145');
+    await page.fill('input[name="weight"]', '38');
+    await page.click('button[type="submit"]');
+
+    // Dashboard로 이동 확인
+    await expect(page).toHaveURL(/.*home/);
+    await expect(page.locator('text=테스트 사용자')).toBeVisible();
+  });
+
+  test('should have no accessibility violations', async ({ page }) => {
+    const { AxeBuilder } = await import('@axe-core/playwright');
+
+    await page.goto('/login');
+
+    const results = await new AxeBuilder({ page })
+      .withTags(['wcag2a', 'wcag2aa'])
+      .analyze();
+
+    expect(results.violations).toEqual([]);
+  });
+});
+```
+
+#### 6. Kids Mode 테스트 예제 (tests/kids-mode.spec.ts)
+
+```typescript
+import { test, expect } from './fixtures';
+
+test.describe('Kids Mode', () => {
+  test('should toggle Kids Mode and display child-friendly UI', async ({ authenticatedPage: page }) => {
+    await page.goto('/home');
+
+    // Kids Mode 토글 클릭
+    await page.click('[data-testid="kids-mode-toggle"]');
+
+    // ChildHeader 렌더링 확인
+    await expect(page.locator('[data-testid="child-header"]')).toBeVisible();
+
+    // ChildBottomNav 확인
+    const nav = page.locator('nav[aria-label="Kids Mode 메인 네비게이션"]');
+    await expect(nav).toBeVisible();
+
+    // 4개 탭 확인
+    await expect(page.locator('a[aria-label="홈"]')).toBeVisible();
+    await expect(page.locator('a[aria-label="성장기록"]')).toBeVisible();
+    await expect(page.locator('a[aria-label="가맹점"]')).toBeVisible();
+    await expect(page.locator('a[aria-label="내정보"]')).toBeVisible();
+
+    // active 탭 aria-current 확인
+    const homeLink = page.locator('a[aria-label="홈"]');
+    await expect(homeLink).toHaveAttribute('aria-current', 'page');
+
+    // 기본 모드로 복귀
+    await page.click('button[aria-label="기본 모드로 변경"]');
+    await expect(page.locator('[data-testid="child-header"]')).not.toBeVisible();
+  });
+
+  test('should navigate growth page and display chart', async ({ authenticatedPage: page }) => {
+    await page.goto('/home');
+    await page.click('[data-testid="kids-mode-toggle"]');
+
+    // 성장기록 탭 클릭
+    await page.click('a[aria-label="성장기록"]');
+    await expect(page).toHaveURL(/.*growth/);
+
+    // 차트 렌더링 확인
+    const canvas = page.locator('canvas');
+    await expect(canvas).toBeVisible();
+
+    // 성장 데이터 표시 확인
+    await expect(page.locator('text=/신장|체중/')).toBeVisible();
+  });
+});
+```
+
+#### 7. 실행 명령어
+
+package.json에 스크립트 추가:
+
+```json
+{
+  "scripts": {
+    "playwright:test": "playwright test",
+    "playwright:test:chromium": "playwright test --project=chromium",
+    "playwright:test:firefox": "playwright test --project=firefox",
+    "playwright:test:webkit": "playwright test --project=webkit",
+    "playwright:test:mobile": "playwright test --project='Mobile Chrome' --project='Mobile Safari'",
+    "playwright:report": "playwright show-report",
+    "playwright:ui": "playwright test --ui",
+    "playwright:debug": "playwright test --debug"
+  }
+}
+```
+
+```bash
+# 모든 브라우저에서 테스트 실행
+npm run playwright:test
+
+# 특정 브라우저
+npm run playwright:test:chromium
+
+# UI 모드 (인터랙티브)
+npm run playwright:ui
+
+# 디버그 모드
+npm run playwright:debug
+
+# HTML 리포트 보기
+npm run playwright:report
+```
+
+---
+
+### CI/CD 통합
+
+#### GitHub Actions (Cypress)
+
+`.github/workflows/e2e-cypress.yml`:
+
+```yaml
+name: Cypress E2E Tests
+
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+    branches: [main]
+
+jobs:
+  cypress-run:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        browser: [chrome, firefox]
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v3
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v3
+        with:
+          node-version: '18'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build app
+        run: npm run build
+
+      - name: Run Cypress tests
+        uses: cypress-io/github-action@v5
+        with:
+          browser: ${{ matrix.browser }}
+          start: npm start
+          wait-on: 'http://localhost:3000'
+          wait-on-timeout: 120
+          config-file: cypress.config.ts
+
+      - name: Upload screenshots
+        if: failure()
+        uses: actions/upload-artifact@v3
+        with:
+          name: cypress-screenshots-${{ matrix.browser }}
+          path: cypress/screenshots
+
+      - name: Upload videos
+        if: failure()
+        uses: actions/upload-artifact@v3
+        with:
+          name: cypress-videos-${{ matrix.browser }}
+          path: cypress/videos
+```
+
+#### GitHub Actions (Playwright)
+
+`.github/workflows/e2e-playwright.yml`:
+
+```yaml
+name: Playwright E2E Tests
+
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+    branches: [main]
+
+jobs:
+  playwright-run:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        shard: [1, 2, 3, 4]
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v3
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v3
+        with:
+          node-version: '18'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Install Playwright browsers
+        run: npx playwright install --with-deps
+
+      - name: Run Playwright tests
+        run: npx playwright test --shard=${{ matrix.shard }}/4
+
+      - name: Upload test results
+        if: failure()
+        uses: actions/upload-artifact@v3
+        with:
+          name: playwright-report-${{ matrix.shard }}
+          path: playwright-report/
+          retention-days: 30
+```
+
+---
+
+### 문제 해결 (Troubleshooting)
+
+#### Cypress
+
+**문제: "cy.visit() failed trying to load"**
+```bash
+# 해결: baseUrl 확인
+# cypress.config.ts에서 baseUrl이 올바른지 확인
+baseUrl: 'http://localhost:3000'
+
+# 또는 앱이 실행 중인지 확인
+npm start
+```
+
+**문제: "Timed out retrying"**
+```typescript
+// 해결: 타임아웃 증가
+cy.get('[data-testid="slow-element"]', { timeout: 30000 })
+  .should('be.visible');
+```
+
+**문제: Flaky 테스트 (간헐적 실패)**
+```typescript
+// 해결 1: 명시적 대기
+cy.wait('@apiCall');
+
+// 해결 2: 조건 대기
+cy.get('[data-testid="loading"]').should('not.exist');
+cy.get('[data-testid="content"]').should('be.visible');
+
+// 해결 3: 재시도 설정
+retries: {
+  runMode: 2,
+  openMode: 0
+}
+```
+
+#### Playwright
+
+**문제: "Browser not found"**
+```bash
+# 해결: 브라우저 재설치
+npx playwright install
+npx playwright install-deps
+```
+
+**문제: "page.goto: Timeout 30000ms exceeded"**
+```typescript
+// 해결: 타임아웃 증가
+await page.goto('/', { timeout: 60000 });
+
+// 또는 네트워크 대기
+await page.goto('/', { waitUntil: 'networkidle' });
+```
+
+**문제: CI에서 테스트 실패 (로컬에서는 성공)**
+```typescript
+// 해결 1: 헤드리스 모드 테스트
+npx playwright test --headed
+
+// 해결 2: 스크린샷 확인
+screenshot: 'on',
+video: 'on',
+
+// 해결 3: Trace 활성화
+trace: 'on',
+```
+
+---
+
+### 베스트 프랙티스
+
+#### ✅ E2E 테스트 작성 원칙
+
+1. **Critical Path 우선**: 로그인, 결제, 핵심 기능부터 테스트
+2. **사용자 관점**: 실제 사용자 시나리오를 기반으로 작성
+3. **독립성 유지**: 각 테스트는 독립적으로 실행 가능해야 함
+4. **명시적 대기**: `cy.wait()` 대신 `cy.get().should()` 사용
+5. **Data Attributes 사용**: `data-testid` 속성으로 요소 선택
+6. **Mock 전략**: 외부 API는 Mock 처리 (Google OAuth, Kakao Maps)
+7. **성능 고려**: 전체 테스트 실행 시간 15분 이내 목표
+
+#### ❌ 피해야 할 패턴
+
+1. querySelector, XPath 사용 지양
+2. 고정 sleep/wait 사용하지 않기
+3. 하드코딩된 URL 대신 baseUrl 사용
+4. 테스트 간 의존성 만들지 않기
+5. 과도한 E2E 테스트 (단위 테스트로 충분한 경우)
+
+---
+
+### 추가 참고 자료
+
+- [E2E 테스트 계획](./docs/E2E_TEST_PLAN.md)
+- [E2E 도구 비교 분석](./docs/E2E_TESTING_EVALUATION.md)
+- [Cypress 공식 문서](https://docs.cypress.io/)
+- [Playwright 공식 문서](https://playwright.dev/)
 
 ## 테스트 실행
 
