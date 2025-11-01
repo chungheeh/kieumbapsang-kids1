@@ -1,0 +1,187 @@
+name: Require Tests
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+    branches: [main, master, develop]
+
+jobs:
+  check-tests:
+    name: Check for Test Files
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # 전체 히스토리를 가져와 diff 확인
+
+      - name: Get changed files
+        id: changed-files
+        uses: tj-actions/changed-files@v41
+        with:
+          files: |
+            src/**/*.{ts,tsx,js,jsx}
+            !src/**/*.test.{ts,tsx,js,jsx}
+            !src/**/__tests__/**
+            !src/**/__mocks__/**
+            !src/**/test-utils.{ts,tsx}
+            !src/setupTests.ts
+
+      - name: Get changed test files
+        id: changed-test-files
+        uses: tj-actions/changed-files@v41
+        with:
+          files: |
+            src/**/*.test.{ts,tsx,js,jsx}
+            src/**/__tests__/**/*.{ts,tsx,js,jsx}
+
+      - name: Check if tests are required
+        id: check-tests
+        run: |
+          echo "Changed source files:"
+          echo "${{ steps.changed-files.outputs.all_changed_files }}"
+          echo ""
+          echo "Changed test files:"
+          echo "${{ steps.changed-test-files.outputs.all_changed_files }}"
+          echo ""
+
+          # 소스 파일이 변경되었는지 확인
+          if [ "${{ steps.changed-files.outputs.any_changed }}" == "true" ]; then
+            echo "source_changed=true" >> $GITHUB_OUTPUT
+            echo "✅ Source files were changed"
+          else
+            echo "source_changed=false" >> $GITHUB_OUTPUT
+            echo "ℹ️ No source files changed"
+          fi
+
+          # 테스트 파일이 변경되었는지 확인
+          if [ "${{ steps.changed-test-files.outputs.any_changed }}" == "true" ]; then
+            echo "tests_changed=true" >> $GITHUB_OUTPUT
+            echo "✅ Test files were changed"
+          else
+            echo "tests_changed=false" >> $GITHUB_OUTPUT
+            echo "⚠️ No test files changed"
+          fi
+
+      - name: Comment PR with test requirement
+        if: steps.check-tests.outputs.source_changed == 'true' && steps.check-tests.outputs.tests_changed == 'false'
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const comment = `## ⚠️ 테스트 파일이 누락되었습니다
+
+            이 PR에서 소스 코드가 변경되었지만, 테스트 파일 변경이 감지되지 않았습니다.
+
+            ### TDD 워크플로우를 따라주세요
+
+            모든 새로운 기능과 버그 수정은 **TDD (Test-Driven Development)** 방식으로 개발되어야 합니다:
+
+            1. 🔴 **RED**: 실패하는 테스트를 먼저 작성
+            2. 🟢 **GREEN**: 테스트를 통과하는 최소한의 코드 작성
+            3. 🔵 **REFACTOR**: 코드 리팩토링 및 테스트 재확인
+
+            ### 다음 파일에 해당하는 테스트를 추가해주세요
+
+            **변경된 소스 파일:**
+            \`\`\`
+            ${{ steps.changed-files.outputs.all_changed_files }}
+            \`\`\`
+
+            ### 테스트 파일 위치 예시
+
+            - \`src/components/Button.tsx\` → \`src/components/__tests__/Button.test.tsx\`
+            - \`src/features/auth/LoginForm.tsx\` → \`src/features/auth/__tests__/LoginForm.test.tsx\`
+            - \`src/lib/utils.ts\` → \`src/lib/__tests__/utils.test.ts\`
+
+            ### 참고 문서
+
+            - [CONTRIBUTING.md](${context.payload.repository.html_url}/blob/${context.payload.pull_request.head.ref}/CONTRIBUTING.md#tdd-workflow)
+            - [테스트 작성 가이드](${context.payload.repository.html_url}/blob/${context.payload.pull_request.head.ref}/CONTRIBUTING.md#테스트-작성-가이드)
+
+            이 체크는 **테스트 파일이 추가되면 자동으로 통과**됩니다.
+            `;
+
+            // 기존 코멘트가 있는지 확인
+            const comments = await github.rest.issues.listComments({
+              issue_number: context.issue.number,
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+            });
+
+            const botComment = comments.data.find(comment =>
+              comment.user.type === 'Bot' &&
+              comment.body.includes('테스트 파일이 누락되었습니다')
+            );
+
+            if (botComment) {
+              // 기존 코멘트 업데이트
+              await github.rest.issues.updateComment({
+                comment_id: botComment.id,
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                body: comment
+              });
+            } else {
+              // 새 코멘트 생성
+              await github.rest.issues.createComment({
+                issue_number: context.issue.number,
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                body: comment
+              });
+            }
+
+      - name: Fail if tests are missing
+        if: steps.check-tests.outputs.source_changed == 'true' && steps.check-tests.outputs.tests_changed == 'false'
+        run: |
+          echo "::error::소스 코드가 변경되었지만 테스트 파일이 없습니다. TDD 워크플로우를 따라 테스트를 먼저 작성해주세요."
+          exit 1
+
+      - name: Success comment
+        if: steps.check-tests.outputs.source_changed == 'true' && steps.check-tests.outputs.tests_changed == 'true'
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const comment = `## ✅ 테스트 파일이 포함되어 있습니다
+
+            TDD 워크플로우를 따라주셔서 감사합니다!
+
+            **변경된 소스 파일:**
+            \`\`\`
+            ${{ steps.changed-files.outputs.all_changed_files }}
+            \`\`\`
+
+            **변경된 테스트 파일:**
+            \`\`\`
+            ${{ steps.changed-test-files.outputs.all_changed_files }}
+            \`\`\`
+
+            이제 테스트가 통과하는지 확인해주세요. 🧪
+            `;
+
+            // 기존 경고 코멘트 삭제
+            const comments = await github.rest.issues.listComments({
+              issue_number: context.issue.number,
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+            });
+
+            const botComment = comments.data.find(comment =>
+              comment.user.type === 'Bot' &&
+              comment.body.includes('테스트 파일이 누락되었습니다')
+            );
+
+            if (botComment) {
+              await github.rest.issues.deleteComment({
+                comment_id: botComment.id,
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+              });
+            }
+
+      - name: Documentation-only changes
+        if: steps.check-tests.outputs.source_changed == 'false'
+        run: |
+          echo "ℹ️ 이 PR은 소스 코드 변경이 없으므로 (문서, 설정 등) 테스트가 필요하지 않습니다."
+          echo "✅ Test requirement check passed"
