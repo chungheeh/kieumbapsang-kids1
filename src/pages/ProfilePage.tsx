@@ -11,11 +11,13 @@
  * - 로그아웃 버튼
  */
 
+import React, { useState, useEffect } from 'react';
 import { Card } from '../components/ui/Card';
 import { Button } from '../components/ui/Button';
 import { Badge } from '../components/ui/badge';
 import { Avatar, AvatarImage, AvatarFallback } from '../components/ui/avatar';
 import { FAQ } from '../features/mypage/components/FAQ';
+import { useUser } from '../contexts/UserContext';
 import {
   User,
   Phone,
@@ -23,7 +25,10 @@ import {
   Trophy,
   TrendingUp,
   Flame,
+  Edit,
 } from 'lucide-react';
+import * as Dialog from '@radix-ui/react-dialog';
+import { Input } from '../components/ui/Input';
 
 /**
  * ProfilePage Props 인터페이스
@@ -47,30 +52,104 @@ interface ProfilePageProps {
  * ```
  */
 export function ProfilePage({ onLogout }: ProfilePageProps) {
-  // 사용자 정보
-  const name = '김민수';
-  const age = 12;
-  const height = 145;
-  const weight = 38;
-  const badges = 12;
+  const { userInfo, updateUserInfo } = useUser();
+  const [isProfileEditOpen, setIsProfileEditOpen] = useState(false);
+  const [isGuardianEditOpen, setIsGuardianEditOpen] = useState(false);
 
-  // 보호자 정보
-  const guardianName = '김은정';
-  const guardianRelation = '엄마';
-  const guardianPhone = '010-1234-5678';
+  // 프로필 수정 폼 상태
+  const [profileForm, setProfileForm] = useState({
+    name: '',
+    age: '',
+    height: '',
+    weight: '',
+  });
 
-  // 활동 정보
-  const mealRecords = 42;
-  const streakDays = 5;
+  // 보호자 정보 수정 폼 상태
+  const [guardianForm, setGuardianForm] = useState({
+    name: '',
+    phone: '',
+    relationship: '',
+  });
+
+  // 더미 데이터 초기화 (userInfo가 비어있을 때만)
+  useEffect(() => {
+    if (!userInfo.name) {
+      updateUserInfo({
+        name: '신짱구',
+        age: '5',
+        height: '105',
+        weight: '17',
+        guardian: {
+          name: '봉미선',
+          phone: '010-1234-5678',
+          relationship: '엄마',
+        },
+      });
+    }
+  }, []);
+
+  // userInfo가 변경될 때 폼 상태 업데이트
+  useEffect(() => {
+    setProfileForm({
+      name: userInfo.name || '',
+      age: userInfo.age || '',
+      height: userInfo.height || '',
+      weight: userInfo.weight || '',
+    });
+
+    setGuardianForm({
+      name: userInfo.guardian?.name || '',
+      phone: userInfo.guardian?.phone || '',
+      relationship: userInfo.guardian?.relationship || '',
+    });
+  }, [userInfo]);
 
   // BMI 계산
   const calculateBMI = () => {
+    const height = parseFloat(userInfo.height);
+    const weight = parseFloat(userInfo.weight);
+
+    if (!height || !weight || height <= 0) return '0.0';
+
     const heightM = height / 100;
     const bmi = weight / (heightM * heightM);
     return bmi.toFixed(1);
   };
 
   const bmi = calculateBMI();
+
+  // 프로필 수정 저장
+  const handleProfileSave = () => {
+    updateUserInfo({
+      name: profileForm.name,
+      age: profileForm.age,
+      height: profileForm.height,
+      weight: profileForm.weight,
+    });
+    setIsProfileEditOpen(false);
+  };
+
+  // 보호자 정보 수정 저장
+  const handleGuardianSave = () => {
+    updateUserInfo({
+      guardian: {
+        name: guardianForm.name,
+        phone: guardianForm.phone,
+        relationship: guardianForm.relationship,
+      },
+    });
+    setIsGuardianEditOpen(false);
+  };
+
+  // 활동 정보 (더미 데이터)
+  const mealRecords = 42;
+  const streakDays = 5;
+  const badges = 12;
+
+  const name = userInfo.name || '친구';
+  const age = parseInt(userInfo.age) || 0;
+  const height = parseFloat(userInfo.height) || 0;
+  const weight = parseFloat(userInfo.weight) || 0;
 
   return (
     <div className="space-y-6">
@@ -100,6 +179,15 @@ export function ProfilePage({ onLogout }: ProfilePageProps) {
               <span>배지 {badges}개</span>
             </div>
           </div>
+          <Button
+            size="sm"
+            variant="outline"
+            onClick={() => setIsProfileEditOpen(true)}
+            className="shrink-0"
+          >
+            <Edit className="w-4 h-4 mr-1" />
+            수정
+          </Button>
         </div>
 
         {/* 신체 정보 그리드 */}
@@ -121,7 +209,17 @@ export function ProfilePage({ onLogout }: ProfilePageProps) {
 
       {/* 보호자 정보 */}
       <Card className="p-6 border-2">
-        <h3 className="text-gray-900 mb-4">보호자 정보</h3>
+        <div className="flex items-center justify-between mb-4">
+          <h3 className="text-gray-900">보호자 정보</h3>
+          <Button
+            size="sm"
+            variant="outline"
+            onClick={() => setIsGuardianEditOpen(true)}
+          >
+            <Edit className="w-4 h-4 mr-1" />
+            수정
+          </Button>
+        </div>
         <div className="space-y-3">
           <div className="flex items-center gap-3">
             <div className="w-10 h-10 rounded-full bg-purple-100 flex items-center justify-center">
@@ -130,9 +228,11 @@ export function ProfilePage({ onLogout }: ProfilePageProps) {
             <div className="flex-1">
               <p className="text-sm text-gray-600">이름</p>
               <div className="flex items-center gap-2">
-                <p className="font-semibold text-gray-900">{guardianName}</p>
+                <p className="font-semibold text-gray-900">
+                  {userInfo.guardian?.name || '-'}
+                </p>
                 <Badge variant="secondary" className="text-xs">
-                  {guardianRelation}
+                  {userInfo.guardian?.relationship || '-'}
                 </Badge>
               </div>
             </div>
@@ -143,7 +243,9 @@ export function ProfilePage({ onLogout }: ProfilePageProps) {
             </div>
             <div className="flex-1">
               <p className="text-sm text-gray-600">전화번호</p>
-              <p className="font-semibold text-gray-900">{guardianPhone}</p>
+              <p className="font-semibold text-gray-900">
+                {userInfo.guardian?.phone || '-'}
+              </p>
             </div>
           </div>
         </div>
@@ -186,6 +288,158 @@ export function ProfilePage({ onLogout }: ProfilePageProps) {
         <LogOut className="w-5 h-5 mr-2" />
         로그아웃
       </Button>
+
+      {/* 프로필 수정 모달 */}
+      <Dialog.Root open={isProfileEditOpen} onOpenChange={setIsProfileEditOpen}>
+        <Dialog.Portal>
+          <Dialog.Overlay className="fixed inset-0 bg-black/50 z-50" />
+          <Dialog.Content className="fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 bg-white rounded-2xl p-6 w-[90%] max-w-md z-50 shadow-xl">
+            <Dialog.Title className="text-xl font-bold text-gray-900 mb-4">
+              프로필 수정
+            </Dialog.Title>
+
+            <div className="space-y-4">
+              <div>
+                <label className="block text-sm font-medium text-gray-700 mb-1">
+                  이름
+                </label>
+                <Input
+                  value={profileForm.name}
+                  onChange={(e) =>
+                    setProfileForm({ ...profileForm, name: e.target.value })
+                  }
+                  placeholder="이름을 입력하세요"
+                />
+              </div>
+
+              <div>
+                <label className="block text-sm font-medium text-gray-700 mb-1">
+                  나이
+                </label>
+                <Input
+                  type="number"
+                  value={profileForm.age}
+                  onChange={(e) =>
+                    setProfileForm({ ...profileForm, age: e.target.value })
+                  }
+                  placeholder="나이를 입력하세요"
+                />
+              </div>
+
+              <div>
+                <label className="block text-sm font-medium text-gray-700 mb-1">
+                  키 (cm)
+                </label>
+                <Input
+                  type="number"
+                  value={profileForm.height}
+                  onChange={(e) =>
+                    setProfileForm({ ...profileForm, height: e.target.value })
+                  }
+                  placeholder="키를 입력하세요"
+                />
+              </div>
+
+              <div>
+                <label className="block text-sm font-medium text-gray-700 mb-1">
+                  체중 (kg)
+                </label>
+                <Input
+                  type="number"
+                  value={profileForm.weight}
+                  onChange={(e) =>
+                    setProfileForm({ ...profileForm, weight: e.target.value })
+                  }
+                  placeholder="체중을 입력하세요"
+                />
+              </div>
+            </div>
+
+            <div className="flex gap-3 mt-6">
+              <Button
+                variant="outline"
+                onClick={() => setIsProfileEditOpen(false)}
+                className="flex-1"
+              >
+                취소
+              </Button>
+              <Button onClick={handleProfileSave} className="flex-1">
+                저장
+              </Button>
+            </div>
+          </Dialog.Content>
+        </Dialog.Portal>
+      </Dialog.Root>
+
+      {/* 보호자 정보 수정 모달 */}
+      <Dialog.Root open={isGuardianEditOpen} onOpenChange={setIsGuardianEditOpen}>
+        <Dialog.Portal>
+          <Dialog.Overlay className="fixed inset-0 bg-black/50 z-50" />
+          <Dialog.Content className="fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 bg-white rounded-2xl p-6 w-[90%] max-w-md z-50 shadow-xl">
+            <Dialog.Title className="text-xl font-bold text-gray-900 mb-4">
+              보호자 정보 수정
+            </Dialog.Title>
+
+            <div className="space-y-4">
+              <div>
+                <label className="block text-sm font-medium text-gray-700 mb-1">
+                  보호자 이름
+                </label>
+                <Input
+                  value={guardianForm.name}
+                  onChange={(e) =>
+                    setGuardianForm({ ...guardianForm, name: e.target.value })
+                  }
+                  placeholder="보호자 이름을 입력하세요"
+                />
+              </div>
+
+              <div>
+                <label className="block text-sm font-medium text-gray-700 mb-1">
+                  관계
+                </label>
+                <Input
+                  value={guardianForm.relationship}
+                  onChange={(e) =>
+                    setGuardianForm({
+                      ...guardianForm,
+                      relationship: e.target.value,
+                    })
+                  }
+                  placeholder="관계를 입력하세요 (예: 엄마, 아빠)"
+                />
+              </div>
+
+              <div>
+                <label className="block text-sm font-medium text-gray-700 mb-1">
+                  전화번호
+                </label>
+                <Input
+                  type="tel"
+                  value={guardianForm.phone}
+                  onChange={(e) =>
+                    setGuardianForm({ ...guardianForm, phone: e.target.value })
+                  }
+                  placeholder="전화번호를 입력하세요"
+                />
+              </div>
+            </div>
+
+            <div className="flex gap-3 mt-6">
+              <Button
+                variant="outline"
+                onClick={() => setIsGuardianEditOpen(false)}
+                className="flex-1"
+              >
+                취소
+              </Button>
+              <Button onClick={handleGuardianSave} className="flex-1">
+                저장
+              </Button>
+            </div>
+          </Dialog.Content>
+        </Dialog.Portal>
+      </Dialog.Root>
     </div>
   );
 }
