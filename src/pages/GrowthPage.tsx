@@ -148,7 +148,7 @@ export function GrowthPage() {
             </div>
           </div>
           <Button
-            className="bg-green-500 hover:bg-green-600"
+            className="bg-green-500 hover:bg-green-600 whitespace-nowrap flex-shrink-0"
             onClick={() => setIsDialogOpen(true)}
           >
             기록하기
