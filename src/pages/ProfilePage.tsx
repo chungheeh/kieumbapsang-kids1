@@ -7,8 +7,7 @@
  * - 프로필 카드 (이름, 나이, 키, 체중, BMI)
  * - 보호자 정보
  * - 내 활동 통계
- * - 설정 메뉴
- * - 도움말 메뉴
+ * - 자주 묻는 질문 (FAQ)
  * - 로그아웃 버튼
  */
 
@@ -16,13 +15,9 @@ import { Card } from '../components/ui/Card';
 import { Button } from '../components/ui/Button';
 import { Badge } from '../components/ui/badge';
 import { Avatar, AvatarImage, AvatarFallback } from '../components/ui/avatar';
+import { FAQ } from '../features/mypage/components/FAQ';
 import {
   User,
-  ChevronRight,
-  Settings,
-  Shield,
-  HelpCircle,
-  MessageSquare,
   Phone,
   LogOut,
   Trophy,
@@ -179,54 +174,8 @@ export function ProfilePage({ onLogout }: ProfilePageProps) {
         </div>
       </Card>
 
-      {/* 설정 */}
-      <Card className="p-6 border-2">
-        <h3 className="text-gray-900 mb-4">설정</h3>
-        <div className="space-y-2">
-          <button className="w-full flex items-center justify-between p-3 rounded-lg hover:bg-gray-50 transition-colors">
-            <div className="flex items-center gap-3">
-              <User className="w-5 h-5 text-gray-600" />
-              <span className="text-gray-900">개인정보 설정</span>
-            </div>
-            <ChevronRight className="w-5 h-5 text-gray-400" />
-          </button>
-          <button className="w-full flex items-center justify-between p-3 rounded-lg hover:bg-gray-50 transition-colors">
-            <div className="flex items-center gap-3">
-              <Shield className="w-5 h-5 text-gray-600" />
-              <span className="text-gray-900">계정 보안</span>
-            </div>
-            <ChevronRight className="w-5 h-5 text-gray-400" />
-          </button>
-        </div>
-      </Card>
-
-      {/* 도움말 */}
-      <Card className="p-6 border-2">
-        <h3 className="text-gray-900 mb-4">❓ 도움말</h3>
-        <div className="space-y-2">
-          <button className="w-full flex items-center justify-between p-3 rounded-lg hover:bg-gray-50 transition-colors">
-            <div className="flex items-center gap-3">
-              <HelpCircle className="w-5 h-5 text-gray-600" />
-              <span className="text-gray-900">자주 묻는 질문</span>
-            </div>
-            <ChevronRight className="w-5 h-5 text-gray-400" />
-          </button>
-          <button className="w-full flex items-center justify-between p-3 rounded-lg hover:bg-gray-50 transition-colors">
-            <div className="flex items-center gap-3">
-              <MessageSquare className="w-5 h-5 text-gray-600" />
-              <span className="text-gray-900">문의하기</span>
-            </div>
-            <ChevronRight className="w-5 h-5 text-gray-400" />
-          </button>
-          <button className="w-full flex items-center justify-between p-3 rounded-lg hover:bg-gray-50 transition-colors">
-            <div className="flex items-center gap-3">
-              <Phone className="w-5 h-5 text-gray-600" />
-              <span className="text-gray-900">고객센터</span>
-            </div>
-            <ChevronRight className="w-5 h-5 text-gray-400" />
-          </button>
-        </div>
-      </Card>
+      {/* 자주 묻는 질문 */}
+      <FAQ />
 
       {/* 로그아웃 버튼 */}
       <Button
