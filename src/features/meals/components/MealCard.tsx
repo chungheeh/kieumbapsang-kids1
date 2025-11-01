@@ -47,7 +47,7 @@ export type Meal = {
 type MealCardProps = {
   meal: Meal;
   accentColor: string;
-  onDelete: () => void;
+  onDelete: (meal: Meal) => void;
   onEdit: (meal: Meal) => void;
 };
 
@@ -61,7 +61,7 @@ export const MealCard = memo<MealCardProps>(({
   const [isExpanded, setIsExpanded] = useState(false);
 
   const handleDelete = () => {
-    onDelete();
+    onDelete(meal);
   };
 
   const handleEdit = () => {

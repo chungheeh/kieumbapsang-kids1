@@ -8,40 +8,28 @@ import { ProfilerOnRenderCallback } from 'react';
 
 export interface ProfilerMetrics {
   id: string;
-  phase: 'mount' | 'update';
+  phase: 'mount' | 'update' | 'nested-update';
   actualDuration: number;
   baseDuration: number;
   startTime: number;
   commitTime: number;
-  interactions: Set<any>;
 }
 
 /**
  * 개발 환경에서만 성능 메트릭을 콘솔에 로깅
  */
 export const logProfilerMetrics: ProfilerOnRenderCallback = (
-  id,
-  phase,
-  actualDuration,
-  baseDuration,
-  startTime,
-  commitTime,
-  interactions
+  id: string,
+  phase: 'mount' | 'update' | 'nested-update',
+  actualDuration: number,
+  baseDuration: number,
+  startTime: number,
+  commitTime: number
 ) => {
   // 개발 환경에서만 로깅
   if (process.env.NODE_ENV !== 'development') {
     return;
   }
-
-  const metrics: ProfilerMetrics = {
-    id,
-    phase,
-    actualDuration,
-    baseDuration,
-    startTime,
-    commitTime,
-    interactions,
-  };
 
   // 성능이 저하된 경우 경고 (100ms 이상)
   if (actualDuration > 100) {
@@ -91,13 +79,12 @@ export class PerformanceCollector {
    * Profiler 콜백으로 사용할 수 있는 함수
    */
   collect: ProfilerOnRenderCallback = (
-    id,
-    phase,
-    actualDuration,
-    baseDuration,
-    startTime,
-    commitTime,
-    interactions
+    id: string,
+    phase: 'mount' | 'update' | 'nested-update',
+    actualDuration: number,
+    baseDuration: number,
+    startTime: number,
+    commitTime: number
   ) => {
     const metric: ProfilerMetrics = {
       id,
@@ -106,7 +93,6 @@ export class PerformanceCollector {
       baseDuration,
       startTime,
       commitTime,
-      interactions,
     };
 
     this.metrics.push(metric);
@@ -117,7 +103,7 @@ export class PerformanceCollector {
     }
 
     // 개발 환경에서 로깅도 함께 수행
-    logProfilerMetrics(id, phase, actualDuration, baseDuration, startTime, commitTime, interactions);
+    logProfilerMetrics(id, phase, actualDuration, baseDuration, startTime, commitTime);
   };
 
   /**

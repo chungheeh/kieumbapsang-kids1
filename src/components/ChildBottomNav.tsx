@@ -170,7 +170,7 @@ export const ChildBottomNav: React.FC<ChildBottomNavProps> = ({ className }) => 
           </Link>
         );
       }),
-    [location.pathname]
+    [location.pathname, isActive]
   );
 
   return (
