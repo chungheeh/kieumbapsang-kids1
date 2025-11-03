@@ -16,7 +16,9 @@
       "Bash(task-master list:*)",
       "Bash(task-master show:*)",
       "mcp__sequential-thinking__sequentialthinking",
-      "Bash(npm test:*)"
+      "Bash(npm test:*)",
+      "Bash(FILTER_BRANCH_SQUELCH_WARNING=1 git filter-branch:*)",
+      "Bash(git commit:*)"
     ],
     "deny": [],
     "ask": []
