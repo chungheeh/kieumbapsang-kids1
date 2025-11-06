@@ -1,14 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Sheet, SheetContent, SheetHeader, SheetTitle } from '../ui/sheet';
 import { Button } from '../ui/Button';
-
-interface MealRecord {
-  id: string;
-  time: string;
-  foodName: string;
-  calories: number;
-  grams: number;
-}
+import { MealRecord } from '../RecentMeals';
 
 interface EditMealModalProps {
   open: boolean;
@@ -66,7 +59,7 @@ export const EditMealModal: React.FC<EditMealModalProps> = ({
 
   return (
     <Sheet open={open} onOpenChange={onOpenChange}>
-      <SheetContent side="bottom" className="h-[70vh] rounded-t-3xl">
+      <SheetContent side="bottom" className="h-[70vh] rounded-t-3xl bg-white">
         <SheetHeader>
           <SheetTitle className="text-xl font-bold">식사 정보 수정</SheetTitle>
         </SheetHeader>

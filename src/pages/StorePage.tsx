@@ -254,9 +254,6 @@ export function StorePage() {
                       <MapPin className="w-3 h-3 text-green-600" />
                     </div>
                     <span className="flex-1">{store.address}</span>
-                    <span className="text-xs bg-green-100 text-green-700 px-2 py-1 rounded-full">
-                      {store.distance}
-                    </span>
                   </div>
                   
                   <div className="flex items-center gap-2 text-sm text-gray-600">

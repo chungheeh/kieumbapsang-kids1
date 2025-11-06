@@ -14,7 +14,7 @@ import {
 } from './ui/alert-dialog';
 import { EditMealModal } from './modals/EditMealModal';
 
-interface MealRecord {
+export interface MealRecord {
   id: string;
   time: string;
   foodName: string;
@@ -53,8 +53,22 @@ const initialMeals: MealRecord[] = [
   },
 ];
 
-export const RecentMeals: React.FC = () => {
-  const [meals, setMeals] = useState<MealRecord[]>(initialMeals);
+interface RecentMealsProps {
+  meals?: MealRecord[];
+  onAddMeal?: (meal: MealRecord) => void;
+  onUpdateMeal?: (meal: MealRecord) => void;
+  onDeleteMeal?: (id: string) => void;
+}
+
+export const RecentMeals: React.FC<RecentMealsProps> = ({ 
+  meals: externalMeals,
+  onAddMeal,
+  onUpdateMeal,
+  onDeleteMeal,
+}) => {
+  const [internalMeals, setInternalMeals] = useState<MealRecord[]>(initialMeals);
+  const meals = externalMeals ?? internalMeals;
+  
   const [editingMeal, setEditingMeal] = useState<MealRecord | null>(null);
   const [isEditModalOpen, setIsEditModalOpen] = useState(false);
   const [deletingMealId, setDeletingMealId] = useState<string | null>(null);
@@ -65,13 +79,22 @@ export const RecentMeals: React.FC = () => {
   };
 
   const handleSave = (updatedMeal: MealRecord) => {
-    setMeals(
-      meals.map((meal) => (meal.id === updatedMeal.id ? updatedMeal : meal))
-    );
+    if (onUpdateMeal) {
+      onUpdateMeal(updatedMeal);
+    } else {
+      setInternalMeals(
+        meals.map((meal) => (meal.id === updatedMeal.id ? updatedMeal : meal))
+      );
+    }
+    setIsEditModalOpen(false);
   };
 
   const handleDelete = (id: string) => {
-    setMeals(meals.filter((meal) => meal.id !== id));
+    if (onDeleteMeal) {
+      onDeleteMeal(id);
+    } else {
+      setInternalMeals(meals.filter((meal) => meal.id !== id));
+    }
     setDeletingMealId(null);
   };
 

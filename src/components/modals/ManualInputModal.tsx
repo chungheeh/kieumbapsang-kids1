@@ -1,16 +1,20 @@
-import React, { useState } from 'react';
+import React, { useState, useRef } from 'react';
 import { Sheet, SheetContent, SheetHeader, SheetTitle } from '../ui/sheet';
 import { Button } from '../ui/Button';
 import { Character } from '../Character';
+import { MealRecord } from '../RecentMeals';
+import { Upload, Image as ImageIcon, X } from 'lucide-react';
 
 interface ManualInputModalProps {
   open: boolean;
   onOpenChange: (open: boolean) => void;
+  onSave?: (meal: MealRecord) => void;
 }
 
 export const ManualInputModal: React.FC<ManualInputModalProps> = ({
   open,
   onOpenChange,
+  onSave,
 }) => {
   const [formData, setFormData] = useState({
     foodName: '',
@@ -20,17 +24,74 @@ export const ManualInputModal: React.FC<ManualInputModalProps> = ({
     carbs: '',
     fat: '',
   });
+  const [imagePreview, setImagePreview] = useState<string | null>(null);
+  const [selectedFile, setSelectedFile] = useState<File | null>(null);
+  const fileInputRef = useRef<HTMLInputElement>(null);
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const { name, value } = e.target;
     setFormData(prev => ({ ...prev, [name]: value }));
   };
 
+  const handleImageSelect = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (file) {
+      // 파일 크기 체크 (10MB)
+      if (file.size > 10 * 1024 * 1024) {
+        alert('파일 크기는 10MB 이하여야 합니다.');
+        return;
+      }
+      
+      setSelectedFile(file);
+      
+      // 미리보기 생성
+      const reader = new FileReader();
+      reader.onloadend = () => {
+        setImagePreview(reader.result as string);
+      };
+      reader.readAsDataURL(file);
+    }
+  };
+
+  const handleRemoveImage = () => {
+    setImagePreview(null);
+    setSelectedFile(null);
+    if (fileInputRef.current) {
+      fileInputRef.current.value = '';
+    }
+  };
+
+  const handleImageUploadClick = () => {
+    fileInputRef.current?.click();
+  };
+
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    // TODO: 식사 데이터 저장 로직
-    console.log('Meal added:', formData);
+    
+    if (!formData.foodName || !formData.calories || !formData.grams) {
+      return;
+    }
+
+    // 현재 시간 생성
+    const now = new Date();
+    const timeString = `${now.getHours().toString().padStart(2, '0')}:${now.getMinutes().toString().padStart(2, '0')}`;
+    
+    // 식사 기록 생성
+    const newMeal: MealRecord = {
+      id: `meal-${Date.now()}`,
+      time: timeString,
+      foodName: formData.foodName,
+      calories: parseInt(formData.calories) || 0,
+      grams: parseInt(formData.grams) || 0,
+    };
+
+    // 저장 콜백 호출
+    if (onSave) {
+      onSave(newMeal);
+    }
+
     onOpenChange(false);
+    
     // 폼 초기화
     setFormData({
       foodName: '',
@@ -40,6 +101,11 @@ export const ManualInputModal: React.FC<ManualInputModalProps> = ({
       carbs: '',
       fat: '',
     });
+    setImagePreview(null);
+    setSelectedFile(null);
+    if (fileInputRef.current) {
+      fileInputRef.current.value = '';
+    }
   };
 
   const handleCancel = () => {
@@ -53,11 +119,16 @@ export const ManualInputModal: React.FC<ManualInputModalProps> = ({
       carbs: '',
       fat: '',
     });
+    setImagePreview(null);
+    setSelectedFile(null);
+    if (fileInputRef.current) {
+      fileInputRef.current.value = '';
+    }
   };
 
   return (
     <Sheet open={open} onOpenChange={onOpenChange}>
-      <SheetContent side="bottom" className="h-[90vh] rounded-t-3xl">
+      <SheetContent side="bottom" className="h-[90vh] rounded-t-3xl bg-white">
         <SheetHeader>
           <SheetTitle className="text-xl font-bold">식사 직접 입력</SheetTitle>
         </SheetHeader>
@@ -181,6 +252,61 @@ export const ManualInputModal: React.FC<ManualInputModalProps> = ({
                   />
                 </div>
               </div>
+            </div>
+
+            {/* Photo Upload Section */}
+            <div className="space-y-4">
+              <h3 className="text-sm font-semibold text-gray-700">사진 추가 (선택)</h3>
+              
+              {imagePreview ? (
+                <div className="relative">
+                  <div className="relative w-full h-48 rounded-2xl overflow-hidden border-2 border-gray-200">
+                    <img
+                      src={imagePreview}
+                      alt="음식 사진"
+                      className="w-full h-full object-cover"
+                    />
+                    <button
+                      type="button"
+                      onClick={handleRemoveImage}
+                      className="absolute top-2 right-2 w-8 h-8 bg-red-500 hover:bg-red-600 text-white rounded-full flex items-center justify-center shadow-lg transition-all duration-200 hover:scale-110"
+                    >
+                      <X className="w-4 h-4" />
+                    </button>
+                  </div>
+                  <p className="text-xs text-gray-500 mt-2 text-center">
+                    사진이 선택되었습니다
+                  </p>
+                </div>
+              ) : (
+                <div className="border-2 border-dashed border-gray-300 rounded-2xl p-6 hover:border-green-400 transition-colors duration-200">
+                  <div className="flex flex-col items-center gap-3">
+                    <div className="w-16 h-16 bg-green-100 rounded-xl flex items-center justify-center">
+                      <ImageIcon className="w-8 h-8 text-green-600" />
+                    </div>
+                    <input
+                      ref={fileInputRef}
+                      type="file"
+                      id="photo-upload"
+                      accept="image/*"
+                      className="hidden"
+                      onChange={handleImageSelect}
+                    />
+                    <Button
+                      type="button"
+                      variant="outline"
+                      onClick={handleImageUploadClick}
+                      className="border-2 border-green-300 text-green-700 hover:bg-green-50 hover:border-green-400 rounded-xl"
+                    >
+                      <Upload className="w-4 h-4 mr-2" />
+                      사진 업로드
+                    </Button>
+                    <p className="text-xs text-gray-400 mt-1">
+                      PNG, JPG, GIF 최대 10MB
+                    </p>
+                  </div>
+                </div>
+              )}
             </div>
 
             {/* Quick Tips */}

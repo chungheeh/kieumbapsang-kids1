@@ -3,7 +3,7 @@ import { Character } from '../components/Character';
 import { Button } from '../components/ui/Button';
 import { Plus } from 'lucide-react';
 import { getRandomTip } from '../utils/randomTips';
-import { RecentMeals } from '../components/RecentMeals';
+import { RecentMeals, MealRecord } from '../components/RecentMeals';
 // import { AchievementSection } from '../components/AchievementSection';
 import { ManualInputModal } from '../components/modals/ManualInputModal';
 
@@ -23,9 +23,53 @@ export interface HomePageProps {
  * - RecentMeals (식사 기록)
  * - AchievementSection (성취 배지)
  */
+const initialMeals: MealRecord[] = [
+  {
+    id: "1",
+    time: "12:20",
+    foodName: "김밥",
+    calories: 320,
+    grams: 250,
+  },
+  {
+    id: "2",
+    time: "08:30",
+    foodName: "우유",
+    calories: 130,
+    grams: 200,
+  },
+  {
+    id: "3",
+    time: "19:00",
+    foodName: "라면",
+    calories: 500,
+    grams: 400,
+  },
+  {
+    id: "4",
+    time: "14:15",
+    foodName: "사과",
+    calories: 95,
+    grams: 180,
+  },
+];
+
 export const HomePage: React.FC<HomePageProps> = ({ onNavigateToStore }) => {
   const [isManualInputOpen, setIsManualInputOpen] = useState(false);
+  const [meals, setMeals] = useState<MealRecord[]>(initialMeals);
   const randomTip = useMemo(() => getRandomTip(), []);
+
+  const handleAddMeal = (meal: MealRecord) => {
+    setMeals([meal, ...meals]);
+  };
+
+  const handleUpdateMeal = (updatedMeal: MealRecord) => {
+    setMeals(meals.map(meal => meal.id === updatedMeal.id ? updatedMeal : meal));
+  };
+
+  const handleDeleteMeal = (id: string) => {
+    setMeals(meals.filter(meal => meal.id !== id));
+  };
 
   return (
     <div className="space-y-6 pb-4">
@@ -45,7 +89,12 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigateToStore }) => {
       </div>
 
       {/* Recent Meals */}
-      <RecentMeals />
+      <RecentMeals 
+        meals={meals}
+        onAddMeal={handleAddMeal}
+        onUpdateMeal={handleUpdateMeal}
+        onDeleteMeal={handleDeleteMeal}
+      />
 
       {/* Achievement Badges - 임시 배지 섹션 */}
       <div className="card-rounded p-6">
@@ -82,6 +131,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigateToStore }) => {
       <ManualInputModal
         open={isManualInputOpen}
         onOpenChange={setIsManualInputOpen}
+        onSave={handleAddMeal}
       />
     </div>
   );
