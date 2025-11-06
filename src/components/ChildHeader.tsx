@@ -1,72 +1,13 @@
-/**
- * ChildHeader 컴포넌트
- *
- * Kids Mode 전용 헤더 컴포넌트
- * - Dicebear API를 사용한 귀여운 아바타
- * - 친근한 인사말 + 이모지
- * - 모드 전환 버튼 (기본 모드로 전환)
- * - 밝은 그라데이션 배경
- * - 큰 타이포그래피로 가독성 향상
- */
-
-import React, { useState, useCallback, useMemo } from 'react';
-import { Avatar, AvatarFallback, AvatarImage } from './ui/avatar';
-import { Button } from './ui/Button';
-import { LayoutGrid } from 'lucide-react';
-import { useModeStore } from '../stores/useModeStore';
+import { Avatar, AvatarFallback, AvatarImage } from "./ui/avatar";
+import { Button } from "./ui/Button";
+import { Calendar } from "lucide-react";
+import { useState, useCallback, useMemo } from "react";
 import { useUser } from '../contexts/UserContext';
-import { ConfirmDialog } from './ui/ConfirmDialog';
+import { CalendarViewModal } from "./CalendarViewModal";
 
-/** 다이얼로그 텍스트 상수 */
-const DIALOG_TEXT = {
-  TITLE: '기본 모드로 변경',
-  DESCRIPTION: '밝고 재미있는 키즈 모드를 종료하고\n심플한 기본 모드로 변경하시겠어요?',
-  CONFIRM: '변경하기',
-  CANCEL: '취소',
-} as const;
-
-/** UI 텍스트 상수 */
-const UI_TEXT = {
-  GREETING: '안녕! 👋',
-  MODE_SWITCH_ARIA: '기본 모드로 변경',
-} as const;
-
-/** ChildHeader Props 인터페이스 */
-export interface ChildHeaderProps {
-  /**
-   * 추가 CSS 클래스명
-   * @example "shadow-xl"
-   */
-  className?: string;
-}
-
-/**
- * ChildHeader 컴포넌트
- *
- * Kids Mode에서 사용되는 헤더 컴포넌트로 다음 요소를 포함합니다:
- * - 사용자 아바타 (Dicebear API)
- * - 친근한 인사말 ("안녕! 👋 {이름}야/이")
- * - 기본 모드 전환 버튼 (LayoutGrid 아이콘)
- * - 밝은 그라데이션 배경
- *
- * **주요 기능:**
- * - UserContext에서 사용자 이름 가져오기
- * - Dicebear API로 개인화된 아바타 생성
- * - 모드 전환 버튼 클릭 시 확인 다이얼로그 표시
- * - 확인 시 Kids Mode → Default Mode 전환
- *
- * @param {ChildHeaderProps} props - 컴포넌트 속성
- * @returns {React.ReactElement} ChildHeader UI
- *
- * @example
- * ```tsx
- * <ChildHeader />
- * ```
- */
-export const ChildHeader: React.FC<ChildHeaderProps> = ({ className }) => {
-  const { toggleMode } = useModeStore();
+export function ChildHeader() {
   const { userInfo } = useUser();
-  const [isDialogOpen, setIsDialogOpen] = useState(false);
+  const [showCalendar, setShowCalendar] = useState(false);
 
   /**
    * 사용자 이름 또는 기본값
@@ -121,83 +62,63 @@ export const ChildHeader: React.FC<ChildHeaderProps> = ({ className }) => {
     [userName]
   );
 
-  /**
-   * 모드 전환 버튼 클릭 핸들러
-   * 확인 다이얼로그를 표시합니다.
-   */
-  const handleModeToggle = useCallback(() => {
-    setIsDialogOpen(true);
-  }, []);
-
-  /**
-   * 모드 전환 확인 핸들러
-   * toggleMode를 호출하여 기본 모드로 전환합니다.
-   */
-  const handleConfirm = useCallback(() => {
-    toggleMode();
-  }, [toggleMode]);
-
-  /**
-   * 모드 전환 취소 핸들러
-   */
-  const handleCancel = useCallback(() => {
-    // 다이얼로그만 닫힘, onOpenChange가 처리
-  }, []);
 
   return (
     <>
-      <header
-        className={`bg-gradient-to-r from-green-400 via-emerald-400 to-teal-400 p-4 text-white ${className || ''}`}
-        role="banner"
-      >
+      <header className="bg-gradient-to-br from-green-400 via-emerald-400 to-teal-400 p-6 text-white rounded-b-[2rem] shadow-lg">
         <div className="max-w-6xl mx-auto">
-          <div className="flex items-center justify-between">
-            {/* 왼쪽: 아바타 + 인사말 */}
-            <div className="flex items-center gap-3">
-              <Avatar className="w-12 h-12 border-4 border-white shadow-md">
-                <AvatarImage
-                  src={avatarUrl}
-                  alt={`${userName}의 아바타`}
-                />
-                <AvatarFallback>{avatarFallback}</AvatarFallback>
-              </Avatar>
+          <div className="flex items-center justify-between mb-4">
+            <div className="flex items-center gap-4">
+              <div className="relative">
+                <Avatar className="w-16 h-16 border-4 border-white shadow-lg">
+                  <AvatarImage 
+                    src={avatarUrl}
+                    alt={`${userName}의 아바타`}
+                  />
+                  <AvatarFallback className="bg-yellow-300 text-yellow-800">
+                    {avatarFallback}
+                  </AvatarFallback>
+                </Avatar>
+              </div>
               <div>
-                <p className="text-white/90 text-sm font-medium">
-                  {UI_TEXT.GREETING}
-                </p>
-                <h2 className="text-white text-lg font-bold">
-                  {greetingText}
-                </h2>
+                <p className="text-white/80 text-sm">안녕!</p>
+                <h2 className="text-white text-xl">{greetingText}</h2>
               </div>
             </div>
-
-            {/* 오른쪽: 모드 전환 버튼 */}
+            
             <div className="flex items-center gap-3">
-              <Button
-                size="icon"
-                variant="ghost"
-                className="text-white hover:bg-white/20 hover:scale-110 transition-all duration-200 focus-visible:outline-2 focus-visible:outline-white focus-visible:outline-offset-2"
-                onClick={handleModeToggle}
-                aria-label={UI_TEXT.MODE_SWITCH_ARIA}
+              <Button 
+                size="icon" 
+                variant="ghost" 
+                className="text-white hover:bg-white/20 rounded-full w-12 h-12 hover:scale-105 active:scale-95 transition-transform duration-200"
+                onClick={() => setShowCalendar(true)}
               >
-                <LayoutGrid className="w-5 h-5" aria-hidden="true" />
+                <Calendar className="w-6 h-6" />
               </Button>
             </div>
+          </div>
+
+          {/* Fun Daily Challenge */}
+          <div className="bg-white/20 backdrop-blur-sm rounded-2xl p-4 border-2 border-white/30">
+            <div className="flex items-center justify-between mb-2">
+              <span className="text-white">오늘의 미션</span>
+              <span className="text-white bg-white/20 px-3 py-1 rounded-full text-sm">3/5</span>
+            </div>
+            <div className="w-full bg-white/30 rounded-full h-3 overflow-hidden">
+              <div
+                className="bg-gradient-to-r from-yellow-300 to-yellow-400 h-3 rounded-full transition-all duration-500 shadow-inner"
+                style={{ width: "60%" }}
+              />
+            </div>
+            <p className="text-white/90 text-sm mt-2">채소 2가지 더 먹으면 배지를 받을 수 있어요!</p>
           </div>
         </div>
       </header>
 
-      {/* 모드 전환 확인 다이얼로그 */}
-      <ConfirmDialog
-        open={isDialogOpen}
-        onOpenChange={setIsDialogOpen}
-        title={DIALOG_TEXT.TITLE}
-        description={DIALOG_TEXT.DESCRIPTION}
-        onConfirm={handleConfirm}
-        onCancel={handleCancel}
-        confirmText={DIALOG_TEXT.CONFIRM}
-        cancelText={DIALOG_TEXT.CANCEL}
+      <CalendarViewModal
+        open={showCalendar}
+        onOpenChange={setShowCalendar}
       />
     </>
   );
-};
+}

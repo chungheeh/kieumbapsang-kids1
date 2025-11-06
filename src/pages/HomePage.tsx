@@ -1,63 +1,88 @@
-/**
- * HomePage 컴포넌트 (시안 기반)
- *
- * Kids Mode 메인 페이지
- *
- * **시안 디자인 스펙:**
- * - MealRecords: 오늘의 식사 + 최근 식사 기록
- * - AddMealButton: 3개 추가 방법 버튼
- * - AchievementSection: 배지 시스템
- * - 건강 팁: 랜덤 건강 팁 메시지
- * - 레이아웃: space-y-6 (24px 간격)
- */
-
-import React from 'react';
-import { MealRecords } from '../components/MealRecords';
-import { AddMealButton } from '../components/AddMealButton';
-import { AchievementSection } from '../components/AchievementSection';
-import { HealthTipSection } from '../components/HealthTipSection';
+import React, { useState, useMemo } from 'react';
+import { Character } from '../components/Character';
+import { Button } from '../components/ui/Button';
+import { Plus } from 'lucide-react';
+import { getRandomTip } from '../utils/randomTips';
+import { RecentMeals } from '../components/RecentMeals';
+// import { AchievementSection } from '../components/AchievementSection';
+import { ManualInputModal } from '../components/modals/ManualInputModal';
 
 /**
  * HomePage Props 인터페이스
  */
 export interface HomePageProps {
-  /**
-   * 가맹점 페이지로 이동하는 콜백
-   */
   onNavigateToStore?: () => void;
 }
 
 /**
- * HomePage 컴포넌트
- *
- * Kids Mode의 메인 페이지로 다음 섹션들을 포함합니다:
- * 1. MealRecords - 식사 기록
- * 2. AddMealButton - 식사 추가 버튼
- * 3. AchievementSection - 배지 시스템
- * 4. 건강 팁 - 랜덤 건강 팁
- *
- * @param {HomePageProps} props - 컴포넌트 속성
- * @returns {React.ReactElement} HomePage UI
- *
- * @example
- * ```tsx
- * <HomePage onNavigateToStore={() => navigate('/stores')} />
- * ```
+ * HomePage 컴포넌트 - 키즈모드 메인 페이지
+ * 
+ * 새 디자인 적용:
+ * - 캐릭터와 랜덤 팁
+ * - 직접 추가 버튼
+ * - RecentMeals (식사 기록)
+ * - AchievementSection (성취 배지)
  */
 export const HomePage: React.FC<HomePageProps> = ({ onNavigateToStore }) => {
+  const [isManualInputOpen, setIsManualInputOpen] = useState(false);
+  const randomTip = useMemo(() => getRandomTip(), []);
+
   return (
-    <div className="space-y-6">
-      {/* 식사 기록 (오늘 + 최근) */}
-      <MealRecords />
+    <div className="space-y-6 pb-4">
+      {/* Welcome Character & Add Meal Button */}
+      <div className="flex items-center justify-between gap-4">
+        <Character 
+          name="bunny"
+          message={randomTip}
+        />
+        <Button
+          onClick={() => setIsManualInputOpen(true)}
+          className="gradient-green text-white rounded-2xl h-11 px-6 shadow-lg btn-animation flex-shrink-0"
+        >
+          <Plus className="w-5 h-5 mr-1" />
+          직접추가
+        </Button>
+      </div>
 
-      {/* 식사 추가 버튼 */}
-      <AddMealButton onNavigateToStore={onNavigateToStore} />
+      {/* Recent Meals */}
+      <RecentMeals />
 
-      {/* 배지 섹션 */}
-      <AchievementSection />
+      {/* Achievement Badges - 임시 배지 섹션 */}
+      <div className="card-rounded p-6">
+        <h3 className="text-xl font-semibold text-gray-900 mb-4">나의 배지 🏆</h3>
+        <div className="grid grid-cols-3 gap-4">
+          <div className="text-center">
+            <div className="w-20 h-20 mx-auto bg-gradient-to-br from-yellow-300 to-yellow-500 rounded-full flex items-center justify-center shadow-lg">
+              <span className="text-3xl">⭐</span>
+            </div>
+            <p className="mt-2 text-sm text-gray-600">첫 식사</p>
+          </div>
+          <div className="text-center">
+            <div className="w-20 h-20 mx-auto bg-gray-200 rounded-full flex items-center justify-center">
+              <span className="text-3xl opacity-30">🎯</span>
+            </div>
+            <p className="mt-2 text-sm text-gray-400">7일 연속</p>
+          </div>
+          <div className="text-center">
+            <div className="w-20 h-20 mx-auto bg-gray-200 rounded-full flex items-center justify-center">
+              <span className="text-3xl opacity-30">💪</span>
+            </div>
+            <p className="mt-2 text-sm text-gray-400">건강 챔피언</p>
+          </div>
+        </div>
+      </div>
 
-      {/* 건강 팁 */}
-      <HealthTipSection />
+      {/* Health Tip Section */}
+      <div className="bg-gradient-to-r from-blue-50 to-green-50 rounded-3xl p-6">
+        <h3 className="text-lg font-semibold text-gray-900 mb-3">💡 오늘의 건강 팁</h3>
+        <p className="text-gray-700">{randomTip}</p>
+      </div>
+
+      {/* Manual Input Modal */}
+      <ManualInputModal
+        open={isManualInputOpen}
+        onOpenChange={setIsManualInputOpen}
+      />
     </div>
   );
 };

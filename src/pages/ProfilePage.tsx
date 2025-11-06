@@ -11,13 +11,16 @@
  * - 로그아웃 버튼
  */
 
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { Card } from '../components/ui/Card';
 import { Button } from '../components/ui/Button';
 import { Badge } from '../components/ui/badge';
 import { Avatar, AvatarImage, AvatarFallback } from '../components/ui/avatar';
 import { FAQ } from '../features/mypage/components/FAQ';
 import { useUser } from '../contexts/UserContext';
+import { useModeStore } from '../stores/useModeStore';
+import { ConfirmDialog } from '../components/ui/ConfirmDialog';
 import {
   User,
   Phone,
@@ -26,6 +29,7 @@ import {
   TrendingUp,
   Flame,
   Edit,
+  LayoutGrid,
 } from 'lucide-react';
 import * as Dialog from '@radix-ui/react-dialog';
 import { Input } from '../components/ui/Input';
@@ -53,8 +57,11 @@ interface ProfilePageProps {
  */
 export function ProfilePage({ onLogout }: ProfilePageProps) {
   const { userInfo, updateUserInfo } = useUser();
+  const { toggleMode } = useModeStore();
+  const navigate = useNavigate();
   const [isProfileEditOpen, setIsProfileEditOpen] = useState(false);
   const [isGuardianEditOpen, setIsGuardianEditOpen] = useState(false);
+  const [isModeDialogOpen, setIsModeDialogOpen] = useState(false);
 
   // 프로필 수정 폼 상태
   const [profileForm, setProfileForm] = useState({
@@ -140,6 +147,16 @@ export function ProfilePage({ onLogout }: ProfilePageProps) {
     });
     setIsGuardianEditOpen(false);
   };
+
+  // 모드 변경 핸들러
+  const handleModeChange = useCallback(() => {
+    toggleMode();
+    navigate('/home');
+  }, [toggleMode, navigate]);
+
+  const handleModeCancel = useCallback(() => {
+    // 다이얼로그만 닫힘
+  }, []);
 
   // 활동 정보 (더미 데이터)
   const mealRecords = 42;
@@ -279,6 +296,18 @@ export function ProfilePage({ onLogout }: ProfilePageProps) {
       {/* 자주 묻는 질문 */}
       <FAQ />
 
+      {/* 모드 변경 버튼 */}
+      <Card className="p-4 border-2">
+        <Button
+          variant="outline"
+          className="w-full h-12 border-2 border-gray-300 text-gray-700 hover:bg-gray-50 hover:border-gray-400"
+          onClick={() => setIsModeDialogOpen(true)}
+        >
+          <LayoutGrid className="w-5 h-5 mr-2" />
+          기본 모드로 변경
+        </Button>
+      </Card>
+
       {/* 로그아웃 버튼 */}
       <Button
         variant="outline"
@@ -288,6 +317,18 @@ export function ProfilePage({ onLogout }: ProfilePageProps) {
         <LogOut className="w-5 h-5 mr-2" />
         로그아웃
       </Button>
+
+      {/* 모드 변경 확인 다이얼로그 */}
+      <ConfirmDialog
+        open={isModeDialogOpen}
+        onOpenChange={setIsModeDialogOpen}
+        title="기본 모드로 변경"
+        description="심플한 기본 모드로 변경됩니다. 정보를 좀 더 깔끔하게 볼 수 있어요."
+        onConfirm={handleModeChange}
+        onCancel={handleModeCancel}
+        confirmText="변경"
+        cancelText="취소"
+      />
 
       {/* 프로필 수정 모달 */}
       <Dialog.Root open={isProfileEditOpen} onOpenChange={setIsProfileEditOpen}>

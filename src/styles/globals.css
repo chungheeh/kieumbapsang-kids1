@@ -1,0 +1,213 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-size: 16px;
+  --background: #FEFDFB;
+  --foreground: #2D3748;
+  --card: #ffffff;
+  --card-foreground: #2D3748;
+  --popover: #ffffff;
+  --popover-foreground: #2D3748;
+  --primary: #10B981;
+  --primary-foreground: #ffffff;
+  --secondary: #FEF3C7;
+  --secondary-foreground: #92400E;
+  --muted: #F3F4F6;
+  --muted-foreground: #6B7280;
+  --accent: #DBEAFE;
+  --accent-foreground: #1E40AF;
+  --destructive: #EF4444;
+  --destructive-foreground: #ffffff;
+  --border: rgba(203, 213, 225, 0.5);
+  --input: transparent;
+  --input-background: #F9FAFB;
+  --switch-background: #CBD5E1;
+  --font-weight-medium: 600;
+  --font-weight-normal: 400;
+  --ring: #10B981;
+  --chart-1: #F59E0B;
+  --chart-2: #10B981;
+  --chart-3: #3B82F6;
+  --chart-4: #8B5CF6;
+  --chart-5: #EC4899;
+  --radius: 1rem;
+  --sidebar: #F9FAFB;
+  --sidebar-foreground: #2D3748;
+  --sidebar-primary: #10B981;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #ECFDF5;
+  --sidebar-accent-foreground: #065F46;
+  --sidebar-border: #E5E7EB;
+  --sidebar-ring: #10B981;
+}
+
+.dark {
+  --background: oklch(0.145 0 0);
+  --foreground: oklch(0.985 0 0);
+  --card: oklch(0.145 0 0);
+  --card-foreground: oklch(0.985 0 0);
+  --popover: oklch(0.145 0 0);
+  --popover-foreground: oklch(0.985 0 0);
+  --primary: oklch(0.985 0 0);
+  --primary-foreground: oklch(0.205 0 0);
+  --secondary: oklch(0.269 0 0);
+  --secondary-foreground: oklch(0.985 0 0);
+  --muted: oklch(0.269 0 0);
+  --muted-foreground: oklch(0.708 0 0);
+  --accent: oklch(0.269 0 0);
+  --accent-foreground: oklch(0.985 0 0);
+  --destructive: oklch(0.396 0.141 25.723);
+  --destructive-foreground: oklch(0.637 0.237 25.331);
+  --border: oklch(0.269 0 0);
+  --input: oklch(0.269 0 0);
+  --ring: oklch(0.439 0 0);
+  --font-weight-medium: 500;
+  --font-weight-normal: 400;
+  --chart-1: oklch(0.488 0.243 264.376);
+  --chart-2: oklch(0.696 0.17 162.48);
+  --chart-3: oklch(0.769 0.188 70.08);
+  --chart-4: oklch(0.627 0.265 303.9);
+  --chart-5: oklch(0.645 0.246 16.439);
+  --sidebar: oklch(0.205 0 0);
+  --sidebar-foreground: oklch(0.985 0 0);
+  --sidebar-primary: oklch(0.488 0.243 264.376);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.269 0 0);
+  --sidebar-accent-foreground: oklch(0.985 0 0);
+  --sidebar-border: oklch(0.269 0 0);
+  --sidebar-ring: oklch(0.439 0 0);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+  }
+
+  /* 키즈모드 전용 스타일 */
+  .kids-mode {
+    @apply bg-gradient-to-br from-green-50 via-blue-50 to-purple-50;
+  }
+
+  /* 버튼 애니메이션 */
+  .btn-animation {
+    @apply hover:scale-105 active:scale-95 transition-transform duration-200;
+  }
+
+  /* 카드 스타일 */
+  .card-rounded {
+    @apply rounded-3xl shadow-lg bg-white;
+  }
+
+  /* 그라데이션 배경들 */
+  .gradient-green {
+    @apply bg-gradient-to-br from-green-400 to-emerald-500;
+  }
+  
+  .gradient-blue {
+    @apply bg-gradient-to-br from-blue-400 to-cyan-500;
+  }
+  
+  .gradient-purple {
+    @apply bg-gradient-to-br from-purple-400 to-pink-500;
+  }
+  
+  .gradient-orange {
+    @apply bg-gradient-to-br from-orange-400 to-yellow-500;
+  }
+  
+  .gradient-welcome {
+    @apply bg-gradient-to-b from-green-50 via-emerald-50 to-teal-50;
+  }
+  
+  /* 캐릭터 애니메이션 */
+  @keyframes bounce {
+    0%, 100% {
+      transform: translateY(-25%);
+      animation-timing-function: cubic-bezier(0.8, 0, 1, 1);
+    }
+    50% {
+      transform: translateY(0);
+      animation-timing-function: cubic-bezier(0, 0, 0.2, 1);
+    }
+  }
+  
+  .character-bounce {
+    animation: bounce 2s infinite;
+  }
+}
+
+@layer components {
+  /* 네비게이션 탭 스타일 */
+  .nav-tab {
+    @apply flex flex-col items-center gap-2 h-auto py-3 rounded-2xl transition-all duration-300;
+  }
+  
+  .nav-tab-active {
+    @apply shadow-lg scale-105;
+  }
+  
+  /* 모달 스타일 */
+  .modal-content {
+    @apply bg-white rounded-3xl p-6 shadow-2xl;
+  }
+  
+  /* 입력 필드 스타일 */
+  .input-field {
+    @apply w-full px-4 py-3 rounded-2xl border-2 border-gray-200 focus:border-green-500 focus:outline-none transition-colors;
+  }
+  
+  /* 뱃지 스타일 */
+  .badge-gradient {
+    @apply bg-gradient-to-r from-amber-400 via-orange-400 to-yellow-400 text-white px-3 py-1.5 rounded-full shadow-md text-sm whitespace-nowrap;
+  }
+}
+
+@layer utilities {
+  /* 텍스트 스타일 */
+  .text-gradient {
+    @apply bg-gradient-to-r from-green-600 to-blue-600 bg-clip-text text-transparent;
+  }
+  
+  /* 포커스 스타일 */
+  .focus-ring {
+    @apply focus:outline-none focus:ring-2 focus:ring-green-500 focus:ring-offset-2;
+  }
+  
+  /* 트랜지션 */
+  .transition-smooth {
+    @apply transition-all duration-300 ease-in-out;
+  }
+}
+
+/* Number input spinner styling */
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+  opacity: 1;
+  height: 24px;
+  cursor: pointer;
+}
+
+input[type="number"]::-webkit-inner-spin-button:hover,
+input[type="number"]::-webkit-outer-spin-button:hover {
+  background-color: rgba(0, 0, 0, 0.05);
+}
+
+/* Character bounce animation */
+.character-bounce {
+  animation: bounce 2s ease-in-out infinite;
+}
+
+@keyframes bounce {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}

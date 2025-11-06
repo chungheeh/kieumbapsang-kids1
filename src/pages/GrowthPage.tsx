@@ -1,289 +1,176 @@
-/**
- * GrowthPage 컴포넌트 (시안 기반)
- *
- * Kids Mode 성장기록 페이지
- *
- * **시안 디자인 스펙:**
- * - 현재 측정값: 키, 체중, BMI (3열 그리드)
- * - 새로운 측정 기록 버튼 및 다이얼로그
- * - GrowthCharts: 성장 차트 슬라이더
- * - 성장 마일스톤: 3개 마일스톤
- * - 건강 팁: 3개 팁
- */
+import { Card } from "../components/ui/Card";
+import { Character } from "../components/Character";
+import { useMemo } from "react";
+import { getRandomTip } from "../utils/randomTips";
 
-import { useState } from 'react';
-import { Card } from '../components/ui/Card';
-import { Button } from '../components/ui/Button';
-import { Badge } from '../components/ui/badge';
-import { Input } from '../components/ui/Input';
-import { Label } from '../components/ui/label';
-import {
-  Dialog,
-  DialogContent,
-  DialogDescription,
-  DialogHeader,
-  DialogTitle,
-} from '../components/ui/dialog';
-import {
-  TrendingUp,
-  Ruler,
-  Weight,
-  Calendar,
-  Plus,
-  Award,
-  Save,
-} from 'lucide-react';
-import { GrowthCharts } from '../components/GrowthCharts';
 
-/**
- * 성장 마일스톤 데이터
- */
-const milestones = [
-  {
-    date: '2025-10',
-    title: '건강한 성장 구간 진입',
-    description: 'BMI가 정상 범위에 도달했어요',
-    icon: Award,
-    color: '#10B981',
-  },
-  {
-    date: '2025-07',
-    title: '5cm 성장',
-    description: '지난 6개월 동안 쑥쑥 자랐어요',
-    icon: TrendingUp,
-    color: '#3B82F6',
-  },
-  {
-    date: '2025-04',
-    title: '체중 안정화',
-    description: '건강한 체중을 유지하고 있어요',
-    icon: Weight,
-    color: '#8B5CF6',
-  },
-];
-
-/**
- * GrowthPage 컴포넌트
- *
- * Kids Mode에서 아이의 성장 기록을 확인하고 관리하는 페이지입니다.
- * 키, 체중, BMI 정보와 성장 차트, 마일스톤, 건강 팁을 제공합니다.
- *
- * @returns {React.ReactElement} GrowthPage UI
- *
- * @example
- * ```tsx
- * <GrowthPage />
- * ```
- */
 export function GrowthPage() {
-  const [isDialogOpen, setIsDialogOpen] = useState(false);
-  const [newHeight, setNewHeight] = useState('');
-  const [newWeight, setNewWeight] = useState('');
-
-  /**
-   * 새로운 측정값 저장 핸들러
-   */
-  const handleAddMeasurement = () => {
-    // TODO: 측정값 저장 로직
-    console.log('Height:', newHeight, 'Weight:', newWeight);
-    setIsDialogOpen(false);
-    setNewHeight('');
-    setNewWeight('');
+  const randomTip = useMemo(() => getRandomTip(), []);
+  // BMI 계산에 필요한 데이터 (실제로는 사용자 입력에서 가져옴)
+  const height = 145; // cm
+  const weight = 38; // kg
+  const bmi = (weight / Math.pow(height / 100, 2)).toFixed(1);
+  
+  // BMI 상태 판정
+  const getBMIStatus = (bmiValue: number) => {
+    if (bmiValue < 18.5) return { status: "저체중", color: "#60A5FA", position: 15 };
+    if (bmiValue < 23) return { status: "정상", color: "#34D399", position: 45 };
+    if (bmiValue < 25) return { status: "과체중", color: "#FBBF24", position: 75 };
+    return { status: "비만", color: "#F87171", position: 90 };
   };
+
+  // 평균 체중 계산 (간단한 예시)
+  const averageWeight = Math.round((height - 100) * 0.9);
+
+  const bmiStatus = getBMIStatus(Number(bmi));
 
   return (
     <div className="space-y-6">
       {/* Page Header */}
-      <div className="text-center">
+      <div className="text-center mb-4">
         <h1 className="text-gray-900 mb-2">성장 기록</h1>
-        <p className="text-gray-600">내가 얼마나 자랐는지 확인해봐요!</p>
+        <p className="text-gray-600">나의 건강 상태를 확인해봐요!</p>
       </div>
 
-      {/* Current Stats */}
-      <div className="grid grid-cols-3 gap-4">
-        <Card className="p-4 border-2 bg-gradient-to-br from-blue-50 to-blue-100">
-          <div className="flex flex-col items-center text-center">
-            <div className="w-12 h-12 bg-blue-500 rounded-full flex items-center justify-center mb-2">
-              <Ruler className="w-6 h-6 text-white" />
-            </div>
-            <p className="text-sm text-gray-600 mb-1">현재 키</p>
-            <p className="text-2xl text-gray-900 font-semibold">145cm</p>
-            <Badge className="mt-2 bg-blue-500 text-white">+2cm</Badge>
-          </div>
-        </Card>
+      {/* BMI 분석 카드 */}
+      <Card className="p-8 border-0 shadow-xl bg-white rounded-3xl">
+        <h2 className="text-gray-900 mb-8 text-2xl">BMI 분석</h2>
 
-        <Card className="p-4 border-2 bg-gradient-to-br from-purple-50 to-purple-100">
-          <div className="flex flex-col items-center text-center">
-            <div className="w-12 h-12 bg-purple-500 rounded-full flex items-center justify-center mb-2">
-              <Weight className="w-6 h-6 text-white" />
-            </div>
-            <p className="text-sm text-gray-600 mb-1">현재 체중</p>
-            <p className="text-2xl text-gray-900 font-semibold">38kg</p>
-            <Badge className="mt-2 bg-purple-500 text-white">+1kg</Badge>
-          </div>
-        </Card>
-
-        <Card className="p-4 border-2 bg-gradient-to-br from-green-50 to-green-100">
-          <div className="flex flex-col items-center text-center">
-            <div className="w-12 h-12 bg-green-500 rounded-full flex items-center justify-center mb-2">
-              <TrendingUp className="w-6 h-6 text-white" />
-            </div>
-            <p className="text-sm text-gray-600 mb-1">BMI</p>
-            <p className="text-2xl text-gray-900 font-semibold">18.1</p>
-            <Badge className="mt-2 bg-green-500 text-white">정상</Badge>
-          </div>
-        </Card>
-      </div>
-
-      {/* Add New Measurement */}
-      <Card className="p-6 border-2 border-dashed border-green-300 bg-green-50">
-        <div className="flex items-center justify-between">
-          <div className="flex items-center gap-3">
-            <div className="w-12 h-12 bg-green-500 rounded-full flex items-center justify-center">
-              <Plus className="w-6 h-6 text-white" />
-            </div>
-            <div>
-              <h3 className="text-gray-900">새로운 측정 기록하기</h3>
-              <p className="text-sm text-gray-600">한 달에 한 번 키와 체중을 재보세요</p>
-            </div>
-          </div>
-          <Button
-            className="bg-green-500 hover:bg-green-600 whitespace-nowrap flex-shrink-0"
-            onClick={() => setIsDialogOpen(true)}
-          >
-            기록하기
-          </Button>
+        {/* BMI 결과 */}
+        <div className="text-center mb-8">
+          <p className="text-gray-600 mb-3">
+            신체질량지수(BMI)는{" "}
+            <span className="text-4xl mx-2" style={{ color: bmiStatus.color }}>
+              {bmi}
+            </span>
+            로{" "}
+            <span className="text-2xl" style={{ color: bmiStatus.color }}>
+              '{bmiStatus.status}'
+            </span>{" "}
+            입니다.
+          </p>
+          <p className="text-gray-600 text-lg">
+            평균체중은{" "}
+            <span className="text-2xl mx-1">{averageWeight} kg</span> 입니다.
+          </p>
         </div>
-      </Card>
 
-      {/* Growth Charts Slider */}
-      <GrowthCharts />
-
-      {/* Growth Milestones */}
-      <Card className="p-6 border-2">
-        <h3 className="text-gray-900 mb-4 flex items-center gap-2">
-          <Award className="w-5 h-5 text-yellow-600" />
-          성장 마일스톤
-        </h3>
-        <div className="space-y-4">
-          {milestones.map((milestone, index) => (
+        {/* BMI 그라데이션 바 */}
+        <div className="mb-8">
+          <div className="relative h-16 rounded-full overflow-hidden shadow-lg mb-4">
             <div
-              key={index}
-              className="flex gap-4 p-4 border-2 border-gray-100 rounded-xl hover:border-green-200 hover:bg-green-50/50 transition-all"
+              className="absolute inset-0"
+              style={{
+                background:
+                  "linear-gradient(to right, #60A5FA 0%, #34D399 25%, #34D399 50%, #FBBF24 75%, #F87171 100%)",
+              }}
+            ></div>
+            {/* BMI 인디케이터 */}
+            <div
+              className="absolute top-1/2 -translate-y-1/2 transition-all duration-500"
+              style={{ left: `${bmiStatus.position}%` }}
             >
-              <div
-                className="w-12 h-12 rounded-full flex items-center justify-center flex-shrink-0"
-                style={{ backgroundColor: `${milestone.color}20` }}
-              >
-                <milestone.icon className="w-6 h-6" style={{ color: milestone.color }} />
-              </div>
-              <div className="flex-1">
-                <div className="flex items-center gap-2 mb-1">
-                  <h4 className="text-gray-900">{milestone.title}</h4>
-                  <Badge variant="secondary" className="text-xs">
-                    <Calendar className="w-3 h-3 mr-1" />
-                    {milestone.date}
-                  </Badge>
-                </div>
-                <p className="text-sm text-gray-600">{milestone.description}</p>
+              <div className="relative -translate-x-1/2">
+                <div className="w-0 h-0 border-l-[12px] border-r-[12px] border-t-[16px] border-l-transparent border-r-transparent border-t-gray-800"></div>
               </div>
             </div>
-          ))}
+          </div>
+
+          {/* BMI 범위 라벨 */}
+          <div className="flex justify-between text-sm px-1">
+            <div className="text-center" style={{ width: "25%" }}>
+              <p className="text-blue-400">저체중</p>
+            </div>
+            <div className="text-center" style={{ width: "25%" }}>
+              <p className="text-emerald-400">정상</p>
+            </div>
+            <div className="text-center" style={{ width: "25%" }}>
+              <p className="text-yellow-400">과체중</p>
+            </div>
+            <div className="text-center" style={{ width: "25%" }}>
+              <p className="text-red-400">비만</p>
+            </div>
+          </div>
+
+          {/* BMI 수치 */}
+          <div className="flex justify-between text-xs text-gray-500 px-1 mt-2">
+            <span>0</span>
+            <span>18.5</span>
+            <span>23</span>
+            <span>25</span>
+            <span>30+</span>
+          </div>
+        </div>
+
+        {/* 키와 체중 표시 */}
+        <div className="grid grid-cols-2 gap-6">
+          <div className="text-center p-6 bg-gradient-to-br from-blue-50 to-cyan-50 rounded-3xl">
+            <p className="text-5xl text-gray-900 mb-2">{height} cm</p>
+            <p className="text-gray-600">키</p>
+          </div>
+          <div className="text-center p-6 bg-gradient-to-br from-purple-50 to-pink-50 rounded-3xl">
+            <p className="text-5xl text-gray-900 mb-2">{weight} kg</p>
+            <p className="text-gray-600">체중</p>
+          </div>
         </div>
       </Card>
 
-      {/* Growth Tips */}
-      <Card className="p-6 border-2 bg-gradient-to-br from-yellow-50 to-orange-50">
-        <h3 className="text-gray-900 mb-4">🌱 건강하게 자라는 팁</h3>
+      {/* Welcome Character */}
+      <Character 
+        name="carrot"
+        message={randomTip}
+      />
+
+      {/* 건강하게 자라는 팁 */}
+      <Card className="p-6 border-0 shadow-lg bg-gradient-to-br from-yellow-50 to-orange-50 rounded-3xl">
+        <h3 className="text-gray-900 mb-5">건강하게 자라는 팁</h3>
         <div className="space-y-3">
-          <div className="flex items-start gap-3">
-            <div className="w-8 h-8 bg-green-500 rounded-full flex items-center justify-center flex-shrink-0 text-white">
+          <div className="flex items-start gap-3 bg-white/70 p-4 rounded-2xl hover:bg-white/90 transition-all">
+            <div className="w-8 h-8 bg-gradient-to-br from-green-400 to-emerald-500 rounded-full flex items-center justify-center flex-shrink-0 text-white text-sm shadow-md">
               1
             </div>
             <div>
               <h4 className="text-gray-900 mb-1">균형 잡힌 식사</h4>
-              <p className="text-sm text-gray-600">고기, 채소, 과일을 골고루 먹어요</p>
+              <p className="text-sm text-gray-600">
+                고기, 채소, 과일을 골고루 먹어보자!
+              </p>
             </div>
           </div>
-          <div className="flex items-start gap-3">
-            <div className="w-8 h-8 bg-blue-500 rounded-full flex items-center justify-center flex-shrink-0 text-white">
+          <div className="flex items-start gap-3 bg-white/70 p-4 rounded-2xl hover:bg-white/90 transition-all">
+            <div className="w-8 h-8 bg-gradient-to-br from-blue-400 to-cyan-500 rounded-full flex items-center justify-center flex-shrink-0 text-white text-sm shadow-md">
               2
             </div>
             <div>
               <h4 className="text-gray-900 mb-1">충분한 수면</h4>
               <p className="text-sm text-gray-600">
-                성장호르몬은 자는 동안 나와요 (9-10시간)
+                매일 9-10시간 푹 자보자! 자는 동안 쑥쑥 자란다구~
               </p>
             </div>
           </div>
-          <div className="flex items-start gap-3">
-            <div className="w-8 h-8 bg-purple-500 rounded-full flex items-center justify-center flex-shrink-0 text-white">
+          <div className="flex items-start gap-3 bg-white/70 p-4 rounded-2xl hover:bg-white/90 transition-all">
+            <div className="w-8 h-8 bg-gradient-to-br from-purple-400 to-pink-500 rounded-full flex items-center justify-center flex-shrink-0 text-white text-sm shadow-md">
               3
             </div>
             <div>
-              <h4 className="text-gray-900 mb-1">규칙적인 운동</h4>
+              <h4 className="text-gray-900 mb-1">신나게 운동</h4>
               <p className="text-sm text-gray-600">
-                줄넘기, 농구 같은 운동이 키 크는데 좋아요
+                줄넘기, 농구 같은 운동을 자주 해보자!
+              </p>
+            </div>
+          </div>
+          <div className="flex items-start gap-3 bg-white/70 p-4 rounded-2xl hover:bg-white/90 transition-all">
+            <div className="w-8 h-8 bg-gradient-to-br from-orange-400 to-red-500 rounded-full flex items-center justify-center flex-shrink-0 text-white text-sm shadow-md">
+              4
+            </div>
+            <div>
+              <h4 className="text-gray-900 mb-1">물 많이 마시기</h4>
+              <p className="text-sm text-gray-600">
+                하루에 물 6-8컵 마시면 건강해진다!
               </p>
             </div>
           </div>
         </div>
       </Card>
-
-      {/* Add Measurement Dialog */}
-      <Dialog open={isDialogOpen} onOpenChange={setIsDialogOpen}>
-        <DialogContent className="sm:max-w-[425px]">
-          <DialogHeader>
-            <DialogTitle>새로운 측정 기록하기</DialogTitle>
-            <DialogDescription>키와 체중을 입력해주세요.</DialogDescription>
-          </DialogHeader>
-          <div className="space-y-4">
-            <div className="flex items-center gap-3">
-              <div className="w-12 h-12 bg-blue-500 rounded-full flex items-center justify-center mb-2">
-                <Ruler className="w-6 h-6 text-white" />
-              </div>
-              <div className="flex-1">
-                <Label htmlFor="height" className="text-sm text-gray-600 mb-1">
-                  키 (cm)
-                </Label>
-                <Input
-                  id="height"
-                  type="number"
-                  value={newHeight}
-                  onChange={(e) => setNewHeight(e.target.value)}
-                  className="w-full"
-                />
-              </div>
-            </div>
-            <div className="flex items-center gap-3">
-              <div className="w-12 h-12 bg-purple-500 rounded-full flex items-center justify-center mb-2">
-                <Weight className="w-6 h-6 text-white" />
-              </div>
-              <div className="flex-1">
-                <Label htmlFor="weight" className="text-sm text-gray-600 mb-1">
-                  체중 (kg)
-                </Label>
-                <Input
-                  id="weight"
-                  type="number"
-                  value={newWeight}
-                  onChange={(e) => setNewWeight(e.target.value)}
-                  className="w-full"
-                />
-              </div>
-            </div>
-          </div>
-          <div className="mt-4">
-            <Button
-              className="bg-green-500 hover:bg-green-600"
-              onClick={handleAddMeasurement}
-            >
-              <Save className="w-4 h-4 mr-2" />
-              저장하기
-            </Button>
-          </div>
-        </DialogContent>
-      </Dialog>
     </div>
   );
 }

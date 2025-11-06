@@ -44,12 +44,12 @@ const KidsLayout = ({ children }) => {
   const location = useLocation();
 
   return (
-    <div className="min-h-screen flex flex-col bg-gradient-to-b from-green-50 to-blue-50">
+    <div className="min-h-screen flex flex-col kids-mode">
       {/* Kids Mode 헤더 */}
       <ChildHeader />
 
       {/* 메인 콘텐츠 영역 */}
-      <main className="flex-grow pt-4 pb-24 px-4">
+      <main className="flex-grow pt-4 pb-28 px-4">
         <div className="max-w-lg mx-auto">
           {children}
         </div>

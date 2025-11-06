@@ -56,6 +56,29 @@
     --radius-md: theme('borderRadius.md');
     --radius-lg: theme('borderRadius.lg');
     --radius-xl: theme('borderRadius.xl');
+    
+    /* New Design System Variables */
+    --background: #FEFDFB;
+    --foreground: #2D3748;
+    --card: #ffffff;
+    --card-foreground: #2D3748;
+    --popover: #ffffff;
+    --popover-foreground: #2D3748;
+    --primary: #10B981;
+    --primary-foreground: #ffffff;
+    --secondary: #FEF3C7;
+    --secondary-foreground: #92400E;
+    --muted: #F3F4F6;
+    --muted-foreground: #6B7280;
+    --accent: #DBEAFE;
+    --accent-foreground: #1E40AF;
+    --destructive: #EF4444;
+    --destructive-foreground: #ffffff;
+    --border: rgba(203, 213, 225, 0.5);
+    --input: transparent;
+    --input-background: #F9FAFB;
+    --ring: #10B981;
+    --radius: 1rem;
   }
 
   /* Dark Mode */
@@ -103,4 +126,80 @@ body {
 code {
   font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
     monospace;
+}
+
+/* 키즈모드 전용 스타일 */
+.kids-mode {
+  @apply bg-gradient-to-br from-green-50 via-blue-50 to-purple-50;
+}
+
+/* 버튼 애니메이션 */
+.btn-animation {
+  @apply hover:scale-105 active:scale-95 transition-transform duration-200;
+}
+
+/* 카드 스타일 */
+.card-rounded {
+  @apply rounded-3xl shadow-lg bg-white;
+}
+
+/* 그라데이션 배경들 */
+.gradient-green {
+  @apply bg-gradient-to-br from-green-400 to-emerald-500;
+}
+
+.gradient-blue {
+  @apply bg-gradient-to-br from-blue-400 to-cyan-500;
+}
+
+.gradient-purple {
+  @apply bg-gradient-to-br from-purple-400 to-pink-500;
+}
+
+.gradient-orange {
+  @apply bg-gradient-to-br from-orange-400 to-yellow-500;
+}
+
+.gradient-welcome {
+  @apply bg-gradient-to-b from-green-50 via-emerald-50 to-teal-50;
+}
+
+/* 캐릭터 애니메이션 */
+@keyframes bounce {
+  0%, 100% {
+    transform: translateY(-25%);
+    animation-timing-function: cubic-bezier(0.8, 0, 1, 1);
+  }
+  50% {
+    transform: translateY(0);
+    animation-timing-function: cubic-bezier(0, 0, 0.2, 1);
+  }
+}
+
+.character-bounce {
+  animation: bounce 2s infinite;
+}
+
+/* 네비게이션 탭 스타일 */
+.nav-tab {
+  @apply flex flex-col items-center gap-2 h-auto py-3 rounded-2xl transition-all duration-300;
+}
+
+.nav-tab-active {
+  @apply shadow-lg scale-105;
+}
+
+/* 모달 스타일 */
+.modal-content {
+  @apply bg-white rounded-3xl p-6 shadow-2xl;
+}
+
+/* 입력 필드 스타일 */
+.input-field {
+  @apply w-full px-4 py-3 rounded-2xl border-2 border-gray-200 focus:border-green-500 focus:outline-none transition-colors;
+}
+
+/* 뱃지 스타일 */
+.badge-gradient {
+  @apply bg-gradient-to-r from-amber-400 via-orange-400 to-yellow-400 text-white px-3 py-1.5 rounded-full shadow-md text-sm whitespace-nowrap;
 }
