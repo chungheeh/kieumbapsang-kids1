@@ -20,6 +20,7 @@ export interface MealRecord {
   foodName: string;
   calories: number;
   grams: number;
+  date?: string; // YYYY-MM-DD 형식의 날짜 (선택적)
 }
 
 const initialMeals: MealRecord[] = [

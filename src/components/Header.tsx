@@ -71,6 +71,7 @@ export interface HeaderProps {
 export const Header: React.FC<HeaderProps> = ({ className }) => {
   const { isKidsMode, toggleMode } = useModeStore();
   const [isDialogOpen, setIsDialogOpen] = useState(false);
+  const [logoError, setLogoError] = useState(false);
 
   /**
    * 모드 전환 아이콘 클릭 핸들러
@@ -126,7 +127,18 @@ export const Header: React.FC<HeaderProps> = ({ className }) => {
     >
       <div className="px-4 py-3 flex items-center justify-between max-w-lg mx-auto">
         {/* 로고 */}
-        <span className="text-lg font-bold text-neutral-900">{UI_TEXT.LOGO}</span>
+        <Link to="/" className="flex items-center gap-2 hover:opacity-80 transition-opacity">
+          {logoError ? (
+            <span className="text-lg font-bold text-neutral-900">{UI_TEXT.LOGO}</span>
+          ) : (
+            <img 
+              src="/favicon.ico" 
+              alt={UI_TEXT.LOGO}
+              className="h-8 w-auto"
+              onError={() => setLogoError(true)}
+            />
+          )}
+        </Link>
 
         {/* 오른쪽 버튼 그룹 */}
         <div className="flex items-center gap-1">

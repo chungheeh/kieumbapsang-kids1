@@ -72,9 +72,10 @@ export const ManualInputModal: React.FC<ManualInputModalProps> = ({
       return;
     }
 
-    // 현재 시간 생성
+    // 현재 시간 및 날짜 생성
     const now = new Date();
     const timeString = `${now.getHours().toString().padStart(2, '0')}:${now.getMinutes().toString().padStart(2, '0')}`;
+    const dateString = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
     
     // 식사 기록 생성
     const newMeal: MealRecord = {
@@ -83,6 +84,7 @@ export const ManualInputModal: React.FC<ManualInputModalProps> = ({
       foodName: formData.foodName,
       calories: parseInt(formData.calories) || 0,
       grams: parseInt(formData.grams) || 0,
+      date: dateString,
     };
 
     // 저장 콜백 호출
